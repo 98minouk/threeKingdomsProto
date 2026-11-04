@@ -1,0 +1,136 @@
+{
+ "source": "AIGen/1031/fx_sb — gpt-image-2.5-sunburst (docs/29 §31·§32), 연결 §33 · 약·중 §36",
+ "sheets": {
+  "hit": {
+   "cell": [
+    64,
+    64
+   ],
+   "frames": 5,
+   "anchor": [
+    32,
+    32
+   ],
+   "ms": [
+    50,
+    60,
+    70,
+    80,
+    70
+   ],
+   "outlineBaked": true
+  },
+  "slash": {
+   "cell": [
+    96,
+    64
+   ],
+   "frames": 3,
+   "anchor": [
+    48,
+    32
+   ],
+   "ms": [
+    50,
+    80,
+    70
+   ],
+   "outlineBaked": true
+  },
+  "bolt": {
+   "cell": [
+    96,
+    64
+   ],
+   "frames": 4,
+   "anchor": [
+    4,
+    32
+   ],
+   "ms": [
+    40,
+    50,
+    50,
+    60
+   ],
+   "outlineBaked": true,
+   "impactAnchor": [
+    81,
+    32
+   ]
+  },
+  "hook": {
+   "cell": [
+    96,
+    80
+   ],
+   "frames": 3,
+   "anchor": [
+    48,
+    40
+   ],
+   "ms": [
+    60,
+    80,
+    70
+   ],
+   "outlineBaked": true
+  },
+  "dust": {
+   "cell": [
+    104,
+    32
+   ],
+   "frames": 5,
+   "anchor": [
+    100,
+    31
+   ],
+   "ms": [
+    50,
+    60,
+    70,
+    70,
+    60
+   ],
+   "outlineBaked": false
+  },
+  "weak": {
+   "cell": [
+    64,
+    64
+   ],
+   "frames": 4,
+   "anchor": [
+    32,
+    32
+   ],
+   "ms": [
+    50,
+    50,
+    60,
+    70
+   ],
+   "outlineBaked": true
+  },
+  "mid": {
+   "cell": [
+    64,
+    64
+   ],
+   "frames": 5,
+   "anchor": [
+    32,
+    32
+   ],
+   "ms": [
+    40,
+    50,
+    70,
+    60,
+    60
+   ],
+   "outlineBaked": true
+  }
+ }
+}

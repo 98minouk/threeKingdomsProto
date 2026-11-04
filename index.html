@@ -116,46 +116,6 @@
   /* 배경 사진 위에 까는 막 — 부대 칩 대비를 지킨다 */
   --scrim:rgba(18,13,16,.62);
 }
-/* 라이트는 **죽간묵(竹簡墨)** — 흑칠의 짝. 대나무 죽간에 먹으로 쓰고 주인(朱印)을 하나 찍는다.
-   다크가 '칠기 위의 금·주홍'이면 라이트는 '죽간 위의 먹·주인'이다. 같은 한나라 재료다. */
-:root[data-theme="light"]{
-  --ink:#cdbf9e; --ink2:#dbcfb0; --paper:#f2ead4; --paperhi:#fcf7e8;
-  --line:#a8946e; --line2:#8a7654; --line3:#bfae8b;
-  --tx:#191410; --tx2:#4a4033; --tx3:#574c3b;   /* v3.157 QW4 — 옛 #6e6250 은 --ink 위 3.27:1. 4.6:1 이상 */
-  --vermilion:#c0281c; --gold:#9a6c08; --jade:#1f6b54; --indigo:#2c4f96; --violet:#6a3d8f;
-  --navy:#1c6481;   /* 수군 (N4) — 죽간 위의 물빛 먹. 석청(#2c4f96)·옥(#1f6b54)과 색상으로 갈린다 */
-  /* 라이트의 강조색은 어두우므로 위에 얹는 글자는 밝아야 한다.
-     `--paperhi`(#fcf7e8) 로는 제일 밝은 강조색인 금니 위에서 4.34 로 AA 를 못 넘는다 —
-     한 단계만 더 올려 4.57 을 만든다 (순백은 쓰지 않는다, 죽간의 온기를 잃는다). */
-  --onacc:#fffdf8;
-  /* 라이트는 명암 방향이 뒤집힌다 — 죽간 위에 먹으로 그린 지도.
-     🔥 v3.48 — 다크와 같이 **땅을 바탕 쪽으로 눌렀다.** 여기서도 폭이 너무 넓어
-        기복이 화면을 지배했다. 죽간 바탕(--land)에서 한 뼘만 내려간다. */
-  --r-low:#eae1cb; --r-high:#c2b092; --r-sea:#c3d0d8; --r-steps:4;
-  --water:#2f8a72; --land:#efe7d2;
-  --fog:#b3ab95; --fog2:#d8d2c0;   /* 라이트 구름 — 화선지 위에 얹힌 옅은 운무 */
-  --cloud-hi:#f3eee2; --cloud-lo:#b8b2a2;
-  /* 라이트는 반대 — 땅이 밝으므로 길이 **어두워야** 한다. 금니의 어두운 짝을 쓴다 */
-  --road:#8a6410;
-  --shade-dk:#3b3027; --shade-lt:#ffffff;   /* 등고 음영 — 죽간 위: 그늘은 먹, 볕은 흰빛 */
-  /* 지도 위 패널 — 라이트는 **옛 값 그대로** (죽간 톤이 이미 지도와 한 가족이다) */
-  --map-panel:var(--ink2); --map-panel-line:var(--line); --map-panel-dark:var(--ink2);
-  --map-front:#3b3027; --map-inner:#6e5f4a;   /* v3.121 — 국경은 먹선 */
-  --map-node:#3b3027;
-  /* ⚠️ 글자색은 **반드시 다시 준다.** 같은 :root 위라 안 주면 다크의 흰 먹(#ece5d5)을 물려받아
-     밝은 죽간 위에서 내 성 이름표가 흰 덩어리가 된다 (구워서 잡았다) */
-  --map-lbl:var(--tx); --map-lbl2:var(--tx3);
-  /* 죽간(--land 0.90) 위에서는 면을 **끌어올린다.** 다크의 0.36 을 그대로 쓰면
-     화선지에 먹칠한 것처럼 무거워진다 (실측으로 확인하고 갈랐다). */
-  --map-lum:.62;
-  --map-wash:0; --map-rim:1.15;
-  --neutral:#6e6459;
-  /* 금니를 그대로 쓰면 땅 위 3.77. 한 단계 어둡게 눌러 5.21 을 만든다 (4.53 은 문턱에 너무 붙는다) */
-  --mapwarn:#7d5806;
-  --wall:#b7a889; --foefill:#f6ddd6; --myfill:#dbe9e0;
-  --hitfill:#efc7bd; --pickfill:#cbe3d6;
-  --scrim:rgba(242,234,212,.58);
-}
 /* ═══ 픽셀 한글 폰트 — 번들 (Galmuri11, OFL-1.1, galmuri.quiple.dev)
    시스템에는 픽셀 한글 폰트가 없다. 예전 스택은 결국 맑은 고딕으로 폴백돼
    "픽셀 게임"이 아니라 일반 웹페이지처럼 보였다. 로컬 번들이라 file:// 에서도 뜬다. */
@@ -230,7 +190,7 @@ html.noanim .mask,html.noanim .advtop,html.noanim .ask,html.noanim #pmenu,html.n
 /* ☰ 는 PC 에도 있다 (v3.145 · 기존 단추는 그대로 두고 메뉴를 더한다) */
 .hdl{display:none}
 html.tab .hdl{display:block}
-html.tab #bLog,html.tab #bTheme,html.tab #bHelp,html.tab .foot{display:none}
+html.tab #bLog,html.tab #bHelp,html.tab .foot{display:none}
 html.tab header{height:48px;border-bottom-width:2px}
 html.tab .hcell{padding:2px 9px}
 html.tab .hcell .lb{font-size:11px;line-height:1.2;letter-spacing:0;white-space:nowrap}
@@ -1355,8 +1315,14 @@ img.por,img.por-lg{object-fit:cover;object-position:50% 18%;image-rendering:auto
 .dg1{padding:8px 12px;font-size:15px;line-height:1.5;border-bottom:1px solid var(--line)}
 .dgh{padding:7px 12px;font-size:13.5px;font-weight:800;letter-spacing:1px;color:var(--gold);background:var(--paper);border-bottom:1px solid var(--line)}
 .choice.dgc{grid-template-columns:1.5fr 1fr 1fr}   /* 확인 · 하나씩 · 매달 받지 않기 — 한 줄로 (세로로 쌓으면 확인이 밀린다) */
-.choice.dgc button{text-align:center;padding:13px 10px}
-@media(max-width:620px){ .choice.dgc{grid-template-columns:1fr} }
+.choice.dgc button{text-align:center;padding:12px 10px;min-height:44px}
+.choice.dgc.dgc4{grid-template-columns:1.5fr 1fr 1fr 1fr}
+.dgl.dgl4{max-height:min(26vh,200px);max-height:min(26dvh,200px);margin-bottom:12px}
+.dgl.dgtl .dgh{padding:4px 12px}
+.dgl.dgtl{max-height:min(30vh,240px);max-height:min(30dvh,240px);margin:0 0 8px;border-color:var(--vermilion)}   /* 이어서 확인(M)은 접힌 월보 스크롤 밑에 묻히면 안 된다 — 따로 두고 늘 보인다 */
+.dgt{padding:5px 12px 6px;font-size:14.5px;line-height:1.55;color:var(--tx2);border-bottom:1px solid var(--line);border-left:3px solid var(--vermilion)}
+.dgt b{color:var(--vermilion);margin-right:6px}
+@media(max-width:620px){ .choice.dgc,.choice.dgc.dgc4{grid-template-columns:1fr} }
 .dgm{color:var(--tx3);font-size:13.5px}
 .dgs{color:var(--tx3);font-size:13.5px;float:right}
 
@@ -1628,8 +1594,7 @@ html.touch .footbtn.touchonly{display:inline-flex}
 /* 성벽은 덮개로. 배경을 완전히 가리지 않도록 반투명 */
 .cell2.wall::after{content:"";position:absolute;inset:0;background:var(--wall);opacity:.72;
   box-shadow:inset 0 0 0 2px var(--line2);pointer-events:none}
-/* 성문이 깨진 뒤 — 성벽은 서 있고 **보정만 사라졌다.** 덮개를 지우면 "성벽이 없어졌다"로 읽힌다 */
-.cell2.wall.broken::after{opacity:.34;box-shadow:inset 0 0 0 2px var(--vermilion)}
+/* (v3.168) `.wall.broken` 반투명 덮개는 폐기 — 성문이 0 이 되면 성벽이 무너진다(잔해). 상태는 `wallState()` 가 그린다 (05 §0.5-D-1) */
 /* 유리한 땅 (v3.34) — 지형 계수가 걸리는 **수비 시작행**. 성벽이 없어도(산악·관문) 표시한다.
    ⚠️ 성벽 덮개(.72)보다 훨씬 옅다 — 여기는 배경 그림이 보여야 "어떤 땅인지"가 읽힌다.
    ⚠️ `::after` 를 성벽과 공유하지 않는다 — 둘 다 걸리면(성벽+험지) 겹쳐서 배경이 죽는다.
@@ -1661,7 +1626,7 @@ html.touch .footbtn.touchonly{display:inline-flex}
    ⚠️ 가로는 셀 폭을 크게 넘기지 않는다 — 옆 부대끼리 가린다. */
 /* 🔥 (1011) `.unit` 은 **쌓임 맥락을 만들지 않는다** — `transform`·`z-index` 가 없다(가운데 맞춤은 음수 margin).
    맥락이 있으면 막대가 자기 토큰 안에 갇혀, 앞줄 인물이 뒷줄 막대·숫자를 덮는다. 줄 번호 `--zr` 는 fitGrid 가 박는다. */
-.unit{position:absolute;left:50%;bottom:0;margin-left:calc(var(--tok) / -2);
+.unit{position:absolute;left:50%;bottom:0;margin-left:calc(var(--tok) / -2 + var(--vx, 0px));   /* --vx = 기병 겹침 퍼짐(g3Spread · docs/29 §35) — 칸 안에서 가로로만 */
   width:var(--tok);height:var(--tok);cursor:pointer}
 /* 소속 고리 — 접지는 **에셋의 알파 그림자**가 이미 한다. 여기는 소속만 진다.
    면을 채우면 부대가 받침대에 올라선 것처럼 보이므로 테두리만 남긴다 (목업 검증). */
@@ -1702,7 +1667,7 @@ html.touch .footbtn.touchonly{display:inline-flex}
    ⚠️ **삼각형을 쓰면 안 된다.** 토큰 꼭대기에는 이미 `.face`(▲▼ 정면 표식)가 있어서
       같은 자리에 같은 모양이 둘 겹친다 — 실측으로 겹쳤다. 마름모로 갈라 둔다. */
 .unit.sel2::after, .unit.insp::after{content:"◆";position:absolute;left:50%;
-  bottom:calc(100% * var(--uh, .9) + 9% + var(--bh, 12px) + 3px);font-size:calc(var(--tok) * .17);line-height:1;
+  bottom:calc(100% * var(--uh, .9) + 2%);font-size:calc(var(--tok) * .17);line-height:1;
   color:var(--gold);text-shadow:0 1px 0 #000, 0 0 5px rgba(0,0,0,.9);
   pointer-events:none;z-index:calc(var(--zr, 0) + 100);animation:selbob .9s ease-in-out infinite}
 .unit.insp::after{color:var(--vermilion)}
@@ -1717,19 +1682,23 @@ html.touch .footbtn.touchonly{display:inline-flex}
    줄마다 다르다 — 뒷줄 칸이 94px 인데 이름·막대가 앞줄 폭 139px 로 그려져
    **옆 칸을 50px 침범했다.** 위 주석이 말한 바로 그 사고다. 규칙은 맞았고 변수가 틀렸다.
    `fitGrid` 가 칸마다 `--cw` 를 박는다. */
-.unit .un{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);
-  width:var(--cw, var(--cs));font-size:12px;font-weight:800;line-height:1.15;text-align:left;
+.unit .un{position:absolute;left:calc(50% + var(--tok) * .27);bottom:calc(var(--bh) + 5px);width:max(48px, calc(var(--tok) * .5));
+  font-size:12px;font-weight:800;line-height:1.15;text-align:center;color:#fff;   /* 라이트에서 먹 글자 + 먹 테두리가 뭉개져 흰색으로 */
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:calc(var(--zr, 0) + 100);
   text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 2px 3px rgba(0,0,0,.95)}
+/* (1030 · 96px 배치) 이름표·병력 막대는 **인물 옆 발 높이, 등 뒤쪽**에 앉는다 — 공격측은 오른쪽을 보므로 왼쪽, 수비측은 오른쪽. 머리 위·발 아래는 같은 열 앞뒤 인물을 덮었다
+   (시안 A 발 아래: 앞줄 머리를 막대가 가림 · 시안 B 옆: 안 가림 → B 채택, AIGen/1030/ms96_layout). 세로로는 이름 위 · 막대 아래. */
+.unit[data-u^="atk"] .un{left:auto;right:calc(50% + var(--tok) * .27)}
 .unit .ut{display:none}          /* 병종·사기는 고른 부대 패널이 진다 */
 /* ⚠️ `flex:0 0 auto` — 칩이 세로 flex 라 예산이 빠듯하면 **체력바가 먼저 눌린다**
    (v3.37 에서 실측 6px → 2px). 막대는 정보라 줄어들면 안 된다. */
 /* 🔥 (1011) 병력 막대는 **인물 머리 위에 뜬다** — 발밑이 아니다. 폭은 토큰의 .6배(칸 폭 이하), 진영색 테두리(아군 청록 · 적 주색).
    z = 전 격자 인물(`--zr`) 위 — 앞줄 인물이 뒷줄 막대·숫자를 못 가린다. */
 .unit{--bh:12px}
-.unit .uh{position:absolute;left:50%;bottom:calc(100% * var(--uh, .9) + 4%);transform:translateX(-50%);
-  width:min(var(--cw, var(--cs)), calc(var(--tok) * .6));height:var(--bh);z-index:calc(var(--zr, 0) + 100);
+.unit .uh{position:absolute;left:calc(50% + var(--tok) * .27);bottom:3px;
+  width:max(48px, calc(var(--tok) * .5));height:var(--bh);z-index:calc(var(--zr, 0) + 100);
   background:var(--ink);border:1px solid var(--jade);box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.unit[data-u^="atk"] .uh{left:auto;right:calc(50% + var(--tok) * .27)}
 .unit.foe .uh{border-color:var(--vermilion)}
 .unit .uh i{display:block;height:100%}
 /* 궤멸선 눈금 — 이 아래로 내려가면 부대가 전장을 뜬다 */
@@ -2178,7 +2147,6 @@ html.touch #tbar button{min-height:44px;padding:3px 16px}   /* 터치 44px (v3.1
   <div class="hsp"></div>
   <button class="hbtn" id="bMenu" title="메뉴 — 세이브 · 옵션 · 메인메뉴">☰</button>
   <button class="hbtn" id="bLog" title="기록·경보 패널 접기/펴기">▤</button>
-  <button class="hbtn" id="bTheme" title="테마 전환">◐</button>
   <button class="hbtn" id="bHelp" title="도움말">?</button>
   <button id="btnTurn">턴 종료 ▶</button>
 </header>
@@ -2371,7 +2339,7 @@ html.touch #tbar button{min-height:44px;padding:3px 16px}   /* 터치 44px (v3.1
 "use strict";
 const CITIES = [{"i":"luoyang","n":"낙양","h":"洛陽","r":"사예","t":"capital","p":1100827,"x":112.6243,"y":34.7183,"d":["hedong","henei","hongnong","hulao","shangdang","tongguan","wan","yingchuan"],"b":[77,66,57,88,70,20000,59000,18000]},{"i":"changan","n":"장안","h":"長安","r":"사예","t":"capital","p":285574,"x":108.8735,"y":34.2972,"d":["anding","fengyi","fufeng","hedong","sanguan","shangyong","tongguan"],"b":[52,43,61,88,70,13000,39000,12000]},{"i":"henei","n":"하내","h":"河內","r":"사예","t":"plain","p":801558,"x":113.3269,"y":35.0541,"d":["chenliu","hedong","luoyang","puyang","shangdang","taiyuan","ye","yingchuan"],"b":[44,41,48,45,70,12000,37000,10000]},{"i":"hedong","n":"하동","h":"河東","r":"사예","t":"mountain","p":570803,"x":111.1698,"y":35.1718,"d":["changan","fengyi","henei","hongnong","luoyang","shangdang","shangjun","taiyuan","xihe"],"b":[37,35,49,62,70,11000,32000,9000]},{"i":"ye","n":"업","h":"鄴","r":"기주","t":"capital","p":695606,"x":114.4066,"y":36.2756,"d":["handan","henei","julu","pingyuan","puyang","qinghe","shangdang"],"b":[67,56,58,88,70,17000,50000,16000]},{"i":"bohai","n":"발해","h":"渤海","r":"기주","t":"plain","p":1106500,"x":116.7218,"y":38.085,"d":["hejian","ji","jinan","linzi","pingyuan","youbeiping","zhuojun"],"b":[52,48,47,45,70,15000,43000,12000]},{"i":"zhongshan","n":"중산","h":"中山","r":"기주","t":"plain","p":658195,"x":114.9905,"y":38.5159,"d":["changshan","daijun","hejian","julu","shanggu","yanmen","zhuojun"],"b":[40,37,49,45,70,11000,33000,10000]},{"i":"changshan","n":"상산","h":"常山","r":"기주","t":"mountain","p":631184,"x":114.4612,"y":37.8231,"d":["handan","julu","taiyuan","yanmen","zhongshan"],"b":[39,36,49,62,70,11000,32000,9000]},{"i":"hejian","n":"하간","h":"河間","r":"기주","t":"plain","p":634421,"x":116.1905,"y":38.1551,"d":["bohai","julu","pingyuan","qinghe","zhongshan","zhuojun"],"b":[39,37,49,45,70,11000,33000,9000]},{"i":"julu","n":"거록","h":"鉅鹿","r":"기주","t":"plain","p":602096,"x":114.8421,"y":37.4972,"d":["changshan","handan","hejian","qinghe","ye","zhongshan"],"b":[38,36,49,45,70,11000,32000,9000]},{"i":"zhuojun","n":"탁군","h":"涿郡","r":"유주","t":"plain","p":633754,"x":115.9688,"y":39.4868,"d":["bohai","hejian","ji","shanggu","zhongshan"],"b":[39,37,49,45,70,11000,33000,9000]},{"i":"ji","n":"계","h":"薊","r":"유주","t":"plain","p":280600,"x":116.3647,"y":39.8771,"d":["bohai","shanggu","youbeiping","yuyang","zhuojun"],"b":[26,24,51,45,70,7000,22000,6000]},{"i":"youbeiping","n":"우북평","h":"右北平","r":"유주","t":"mountain","p":53475,"x":118.1623,"y":39.8313,"d":["bohai","donglai","ji","liaodong","linzi","yuyang"],"b":[11,11,53,62,70,3000,10000,3000]},{"i":"liaodong","n":"요동","h":"遼東","r":"유주","t":"plain","p":81714,"x":123.1866,"y":41.2631,"d":["donglai","youbeiping"],"b":[14,13,53,45,70,4000,12000,3000]},{"i":"taiyuan","n":"태원","h":"太原","r":"병주","t":"mountain","p":200124,"x":112.4871,"y":37.7199,"d":["changshan","handan","hedong","henei","shangdang","xihe","yanmen"],"b":[22,21,51,62,70,6000,19000,5000]},{"i":"yanmen","n":"안문","h":"雁門","r":"병주","t":"mountain","p":249000,"x":112.728,"y":39.2406,"d":["changshan","daijun","shangjun","taiyuan","wuyuan","xihe","zhongshan"],"b":[24,23,51,62,70,7000,21000,6000]},{"i":"wuyuan","n":"오원","h":"五原","r":"병주","t":"plain","p":22957,"x":109.7603,"y":40.6215,"d":["daijun","shangjun","wuwei","yanmen"],"b":[7,7,54,45,70,2000,6000,2000]},{"i":"pingyuan","n":"평원","h":"平原","r":"청주","t":"plain","p":1002658,"x":116.4269,"y":37.0886,"d":["bohai","hejian","jibei","jinan","linzi","qinghe","ye"],"b":[49,46,47,45,70,14000,41000,12000]},{"i":"linzi","n":"임치","h":"臨淄","r":"청주","t":"plain","p":491765,"x":118.353,"y":36.8815,"d":["beihai","bohai","donglai","jinan","pingyuan","taishan","youbeiping"],"b":[34,32,49,45,70,10000,29000,8000]},{"i":"beihai","n":"북해","h":"北海","r":"청주","t":"plain","p":853604,"x":118.8031,"y":36.7273,"d":["donglai","langya","linzi","taishan"],"b":[45,42,48,45,70,13000,38000,11000]},{"i":"donglai","n":"동래","h":"東萊","r":"청주","t":"river","p":484393,"x":120.6766,"y":37.6289,"d":["beihai","donghai","guangling","langya","liaodong","linzi","youbeiping"],"b":[34,32,49,52,70,10000,29000,8000]},{"i":"chenliu","n":"진류","h":"陳留","r":"연주","t":"plain","p":869433,"x":114.5278,"y":34.6711,"d":["chenguo","dingtao","henei","hulao","liangguo","puyang","shanyang","xuchang","yingchuan"],"b":[46,43,48,45,70,13000,39000,11000]},{"i":"puyang","n":"복양","h":"濮陽","r":"연주","t":"river","p":603393,"x":114.9781,"y":35.6161,"d":["chenliu","dingtao","henei","jibei","qinghe","shanyang","taishan","ye"],"b":[38,36,49,52,70,11000,32000,9000]},{"i":"taishan","n":"태산","h":"泰山","r":"연주","t":"mountain","p":437317,"x":117.392,"y":36.2081,"d":["beihai","jibei","jinan","langya","linzi","pengcheng","puyang","shanyang"],"b":[32,30,50,62,70,9000,27000,8000]},{"i":"shanyang","n":"산양","h":"山陽","r":"연주","t":"plain","p":606091,"x":116.1045,"y":35.1457,"d":["chenliu","dingtao","jibei","langya","liangguo","pengcheng","puyang","qiao","taishan"],"b":[38,36,49,45,70,11000,32000,9000]},{"i":"runan","n":"여남","h":"汝南","r":"예주","t":"plain","p":2100788,"x":114.5661,"y":33.1554,"d":["chenguo","jiangxia","pengcheng","qiao","shouchun","wan","xinye","xuchang"],"b":[71,66,44,45,70,20000,59000,17000]},{"i":"yingchuan","n":"영천","h":"潁川","r":"예주","t":"plain","p":1436513,"x":113.4613,"y":34.1615,"d":["chenguo","chenliu","henei","luoyang","wan","xuchang"],"b":[59,55,46,45,70,17000,50000,14000]},{"i":"xuchang","n":"허창","h":"許昌","r":"예주","t":"capital","p":350000,"x":114.0243,"y":33.9932,"d":["chenguo","chenliu","runan","wan","yingchuan"],"b":[55,45,60,88,70,14000,41000,13000]},{"i":"qiao","n":"초","h":"譙","r":"예주","t":"plain","p":251393,"x":116.6805,"y":33.9973,"d":["chenguo","liangguo","pengcheng","runan","shanyang","shouchun","xiapi"],"b":[25,23,51,45,70,7000,21000,6000]},{"i":"xiapi","n":"하비","h":"下邳","r":"서주","t":"river","p":611083,"x":117.8828,"y":34.1161,"d":["donghai","guangling","jianye","pengcheng","qiao","shouchun"],"b":[38,36,49,52,70,11000,32000,9000]},{"i":"pengcheng","n":"팽성","h":"彭城","r":"서주","t":"plain","p":493027,"x":117.1991,"y":34.2388,"d":["donghai","langya","qiao","runan","shanyang","taishan","xiapi"],"b":[34,32,49,45,70,10000,29000,8000]},{"i":"guangling","n":"광릉","h":"廣陵","r":"서주","t":"river","p":410190,"x":119.421,"y":32.4267,"d":["donghai","donglai","jianye","wujun","xiapi"],"b":[31,29,50,52,70,9000,26000,7000]},{"i":"wan","n":"완","h":"宛","r":"형주","t":"plain","p":2439618,"x":112.5347,"y":32.9954,"d":["hongnong","luoyang","runan","shangyong","xiangyang","xinye","xuchang","yingchuan"],"b":[77,72,43,45,70,22000,65000,18000]},{"i":"xiangyang","n":"양양","h":"襄陽","r":"형주","t":"capital","p":400000,"x":112.1531,"y":32.0186,"d":["hanzhong","jiangling","jiangxia","shangyong","wan","xinye","yongan"],"b":[57,47,60,88,70,14000,42000,14000]},{"i":"jiangling","n":"강릉","h":"江陵","r":"형주","t":"river","p":747604,"x":112.1859,"y":30.3495,"d":["changsha","jiangxia","wuling","xiangyang","yongan"],"b":[42,40,48,52,70,12000,36000,10000]},{"i":"jiangxia","n":"강하","h":"江夏","r":"형주","t":"river","p":265464,"x":114.7786,"y":30.8371,"d":["changsha","hefei","jiangling","lujiang","runan","shouchun","xiangyang","xinye","yuzhang"],"b":[25,24,51,52,70,7000,22000,6000]},{"i":"changsha","n":"장사","h":"長沙","r":"형주","t":"plain","p":1059372,"x":112.9882,"y":28.2239,"d":["guiyang","jiangling","jiangxia","lingling","wuling","yuzhang"],"b":[50,47,47,45,70,14000,42000,12000]},{"i":"guiyang","n":"계양","h":"桂陽","r":"형주","t":"mountain","p":501403,"x":113.015,"y":25.7702,"d":["cangwu","changsha","lingling","nanhai","yuzhang"],"b":[35,32,49,62,70,10000,29000,8000]},{"i":"jianye","n":"건업","h":"建業","r":"양주","t":"capital","p":630545,"x":118.7718,"y":32.0576,"d":["danyang","guangling","hefei","shouchun","wujun","xiapi","yuzhang"],"b":[65,54,59,88,70,16000,49000,15000]},{"i":"wujun","n":"오군","h":"吳郡","r":"양주","t":"river","p":700782,"x":120.6024,"y":31.3067,"d":["danyang","guangling","jianye","kuaiji"],"b":[41,38,48,52,70,11000,34000,10000]},{"i":"kuaiji","n":"회계","h":"會稽","r":"양주","t":"river","p":481196,"x":120.5887,"y":29.9978,"d":["danyang","wujun","yuzhang"],"b":[34,32,50,52,70,10000,29000,8000]},{"i":"yuzhang","n":"예장","h":"豫章","r":"양주","t":"river","p":1668906,"x":115.8955,"y":28.6773,"d":["changsha","danyang","guiyang","jiangxia","jianye","kuaiji","lujiang","nanhai"],"b":[63,59,45,52,70,18000,53000,15000]},{"i":"shouchun","n":"수춘","h":"壽春","r":"양주","t":"river","p":432426,"x":116.7774,"y":32.5764,"d":["chenguo","hefei","jiangxia","jianye","lujiang","qiao","runan","xiapi"],"b":[32,30,50,52,70,9000,27000,8000]},{"i":"hefei","n":"합비","h":"合肥","r":"양주","t":"river","p":300000,"x":117.2815,"y":31.8625,"d":["danyang","jiangxia","jianye","lujiang","shouchun"],"b":[27,25,51,52,70,8000,23000,6000]},{"i":"chengdu","n":"성도","h":"成都","r":"익주","t":"capital","p":1350476,"x":104.0817,"y":30.6663,"d":["guanghan","jiangzhou","jincheng","longxi","mianzhu","qianwei","yangping"],"b":[83,71,56,88,70,21000,64000,20000]},{"i":"jiangzhou","n":"강주","h":"江州","r":"익주","t":"mountain","p":1086049,"x":106.5365,"y":29.5842,"d":["basi","chengdu","guanghan","qianwei","wuling","yongan","yuesui","zangke"],"b":[51,48,47,62,70,15000,43000,12000]},{"i":"guanghan","n":"광한","h":"廣漢","r":"익주","t":"plain","p":509438,"x":104.2843,"y":30.9945,"d":["basi","chengdu","jiange","jiangzhou","longxi","mianzhu"],"b":[35,33,49,45,70,10000,30000,8000]},{"i":"hanzhong","n":"한중","h":"漢中","r":"익주","t":"mountain","p":267402,"x":107.0332,"y":33.0704,"d":["anding","basi","jiange","sanguan","shangyong","tianshui","wudu","xiangyang","yangping","yongan"],"b":[25,24,51,62,70,7000,22000,6000]},{"i":"yongan","n":"영안","h":"永安","r":"익주","t":"mountain","p":120000,"x":109.574,"y":31.0744,"d":["basi","hanzhong","jiangling","jiangzhou","shangyong","wuling","xiangyang"],"b":[17,16,52,62,70,5000,14000,4000]},{"i":"tianshui","n":"천수","h":"天水","r":"량주","t":"mountain","p":130138,"x":105.3841,"y":34.7398,"d":["anding","hanzhong","longxi","sanguan","wudu"],"b":[18,17,52,62,70,5000,15000,4000]},{"i":"anding","n":"안정","h":"安定","r":"량주","t":"mountain","p":29060,"x":107.3593,"y":35.5229,"d":["changan","fengyi","fufeng","hanzhong","jincheng","longxi","shangjun","tianshui","wudu","wuwei"],"b":[8,8,54,62,70,2000,7000,2000]},{"i":"wuwei","n":"무위","h":"武威","r":"량주","t":"plain","p":34226,"x":102.6377,"y":37.928,"d":["anding","jincheng","shangjun","wuyuan","zhangye"],"b":[9,8,54,45,70,2000,7000,2000]},{"i":"nanhai","n":"남해","h":"南海","r":"교주","t":"river","p":250282,"x":113.2526,"y":23.1252,"d":["cangwu","guiyang","hepu","yuzhang"],"b":[25,23,51,52,70,7000,21000,6000]},{"i":"mianzhu","n":"면죽","h":"綿竹","r":"익주","t":"plain","p":150000,"x":104.4201,"y":31.2367,"d":["basi","chengdu","guanghan","jiange","longxi","wudu"],"b":[19,18,52,45,70,5000,16000,5000]},{"i":"basi","n":"파서","h":"巴西","r":"익주","t":"mountain","p":350000,"x":105.9782,"y":31.5768,"d":["guanghan","hanzhong","jiangzhou","mianzhu","wudu","yongan"],"b":[29,27,50,62,70,8000,24000,7000]},{"i":"qianwei","n":"건위","h":"犍為","r":"익주","t":"plain","p":411378,"x":103.8964,"y":30.1924,"d":["chengdu","jiangzhou","jincheng","yuesui"],"b":[31,29,50,45,70,9000,26000,7000]},{"i":"wudu","n":"무도","h":"武都","r":"익주","t":"mountain","p":81728,"x":105.6588,"y":33.7806,"d":["anding","basi","hanzhong","longxi","mianzhu","tianshui","yangping"],"b":[14,13,53,62,70,4000,12000,3000]},{"i":"shangyong","n":"상용","h":"上庸","r":"익주","t":"mountain","p":100000,"x":110.1364,"y":32.2026,"d":["changan","fufeng","hanzhong","hongnong","wan","xiangyang","xinye","yongan"],"b":[16,15,52,62,70,5000,14000,4000]},{"i":"yizhoujun","n":"건녕","h":"建寧","r":"남중","t":"forest","p":110802,"x":102.7487,"y":24.7111,"d":["jiaozhi","yongchang","yuesui","zangke"],"b":[16,15,52,45,70,5000,14000,4000]},{"i":"yongchang","n":"영창","h":"永昌","r":"남중","t":"forest","p":1897344,"x":99.2279,"y":25.1875,"d":["yizhoujun","yuesui"],"b":[68,63,44,45,70,19000,57000,16000]},{"i":"zangke","n":"장가","h":"牂柯","r":"남중","t":"forest","p":267253,"x":107.7728,"y":26.7947,"d":["cangwu","hepu","jiangzhou","jiaozhi","lingling","wuling","yizhoujun","yuesui"],"b":[25,24,51,45,70,7000,22000,6000]},{"i":"yuesui","n":"월수","h":"越巂","r":"남중","t":"mountain","p":623418,"x":102.2676,"y":27.8864,"d":["dunhuang","jiangzhou","jincheng","qianwei","yizhoujun","yongchang","zangke"],"b":[39,36,49,62,70,11000,32000,9000]},{"i":"wuling","n":"무릉","h":"武陵","r":"형주","t":"forest","p":250913,"x":111.6815,"y":29.0376,"d":["changsha","jiangling","jiangzhou","lingling","yongan","zangke"],"b":[25,23,51,45,70,7000,21000,6000]},{"i":"lingling","n":"영릉","h":"零陵","r":"형주","t":"mountain","p":1001578,"x":111.6317,"y":26.2235,"d":["cangwu","changsha","guiyang","wuling","zangke"],"b":[49,46,47,62,70,14000,41000,12000]},{"i":"xinye","n":"신야","h":"新野","r":"형주","t":"plain","p":120000,"x":112.3606,"y":32.5237,"d":["jiangxia","runan","shangyong","wan","xiangyang"],"b":[17,16,52,45,70,5000,14000,4000]},{"i":"cangwu","n":"창오","h":"蒼梧","r":"교주","t":"river","p":466975,"x":111.2737,"y":23.4834,"d":["guiyang","hepu","jiaozhi","lingling","nanhai","zangke"],"b":[33,31,50,52,70,9000,28000,8000]},{"i":"jiaozhi","n":"교지","h":"交趾","r":"교주","t":"river","p":500000,"x":106.1473,"y":21.1394,"d":["cangwu","hepu","yizhoujun","zangke"],"b":[35,32,49,52,70,10000,29000,8000]},{"i":"hepu","n":"합포","h":"合浦","r":"교주","t":"river","p":86617,"x":109.4703,"y":21.9128,"d":["cangwu","jiaozhi","nanhai","zangke"],"b":[14,13,53,52,70,4000,12000,3000]},{"i":"lujiang","n":"여강","h":"廬江","r":"양주","t":"river","p":424683,"x":117.2047,"y":31.1676,"d":["danyang","hefei","jiangxia","shouchun","yuzhang"],"b":[32,30,50,52,70,9000,27000,8000]},{"i":"danyang","n":"단양","h":"丹陽","r":"양주","t":"mountain","p":630545,"x":118.7588,"y":30.9405,"d":["hefei","jianye","kuaiji","lujiang","wujun","yuzhang"],"b":[39,36,49,62,70,11000,32000,9000]},{"i":"longxi","n":"농서","h":"隴西","r":"량주","t":"mountain","p":29637,"x":103.8577,"y":35.3795,"d":["anding","chengdu","guanghan","jincheng","mianzhu","tianshui","wudu"],"b":[8,8,54,62,70,2000,7000,2000]},{"i":"jincheng","n":"금성","h":"金城","r":"량주","t":"mountain","p":18947,"x":103.0466,"y":36.238,"d":["anding","chengdu","dunhuang","longxi","qianwei","wuwei","yuesui","zhangye"],"b":[7,6,54,62,70,2000,5000,2000]},{"i":"zhangye","n":"장액","h":"張掖","r":"량주","t":"plain","p":26040,"x":100.3452,"y":39.0684,"d":["dunhuang","jincheng","wuwei"],"b":[8,7,54,45,70,2000,6000,2000]},{"i":"dunhuang","n":"돈황","h":"敦煌","r":"량주","t":"plain","p":29170,"x":94.6632,"y":40.14,"d":["jincheng","yuesui","zhangye"],"b":[8,8,54,45,70,2000,7000,2000]},{"i":"hongnong","n":"홍농","h":"弘農","r":"사예","t":"mountain","p":199113,"x":110.9142,"y":34.6242,"d":["fengyi","hedong","luoyang","shangyong","tongguan","wan"],"b":[22,20,51,62,70,6000,18000,5000]},{"i":"fengyi","n":"풍익","h":"馮翊","r":"사예","t":"plain","p":145195,"x":109.0772,"y":34.5312,"d":["anding","changan","fufeng","hedong","hongnong","shangjun"],"b":[19,17,52,45,70,5000,15000,5000]},{"i":"fufeng","n":"부풍","h":"扶風","r":"사예","t":"plain","p":93091,"x":108.5051,"y":34.2833,"d":["anding","changan","fengyi","sanguan","shangyong"],"b":[15,14,53,45,70,4000,13000,4000]},{"i":"yuyang","n":"어양","h":"漁陽","r":"유주","t":"plain","p":435740,"x":116.7152,"y":40.3342,"d":["ji","shanggu","youbeiping"],"b":[32,30,50,45,70,9000,27000,8000]},{"i":"shanggu","n":"상곡","h":"上谷","r":"유주","t":"mountain","p":51204,"x":115.6561,"y":40.2988,"d":["daijun","ji","yuyang","zhongshan","zhuojun"],"b":[11,10,53,62,70,3000,9000,3000]},{"i":"daijun","n":"대군","h":"代郡","r":"유주","t":"mountain","p":126188,"x":113.7538,"y":40.3706,"d":["shanggu","wuyuan","yanmen","zhongshan"],"b":[17,16,52,62,70,5000,14000,4000]},{"i":"shangdang","n":"상당","h":"上黨","r":"병주","t":"mountain","p":127403,"x":112.8615,"y":36.1065,"d":["handan","hedong","henei","luoyang","taiyuan","xihe","ye"],"b":[17,16,52,62,70,5000,14000,4000]},{"i":"xihe","n":"서하","h":"西河","r":"병주","t":"mountain","p":20838,"x":111.1435,"y":37.519,"d":["hedong","shangdang","shangjun","taiyuan","yanmen"],"b":[7,7,54,62,70,2000,6000,2000]},{"i":"shangjun","n":"상군","h":"上郡","r":"병주","t":"plain","p":28599,"x":109.866,"y":37.9918,"d":["anding","fengyi","hedong","wuwei","wuyuan","xihe","yanmen"],"b":[8,8,54,45,70,2000,7000,2000]},{"i":"handan","n":"한단","h":"邯鄲","r":"기주","t":"plain","p":188381,"x":114.4728,"y":36.6078,"d":["changshan","julu","qinghe","shangdang","taiyuan","ye"],"b":[21,20,52,45,70,6000,18000,5000]},{"i":"qinghe","n":"청하","h":"淸河","r":"기주","t":"plain","p":760418,"x":115.7827,"y":36.8571,"d":["handan","hejian","jibei","julu","pingyuan","puyang","ye"],"b":[43,40,48,45,70,12000,36000,10000]},{"i":"langya","n":"낭야","h":"琅邪","r":"서주","t":"mountain","p":570967,"x":118.3818,"y":35.1805,"d":["beihai","donghai","donglai","pengcheng","shanyang","taishan"],"b":[37,35,49,62,70,11000,32000,9000]},{"i":"donghai","n":"동해","h":"東海","r":"서주","t":"plain","p":706416,"x":118.346,"y":34.6541,"d":["donglai","guangling","langya","pengcheng","xiapi"],"b":[41,39,48,45,70,12000,35000,10000]},{"i":"dingtao","n":"정도","h":"定陶","r":"연주","t":"plain","p":657554,"x":115.537,"y":35.0859,"d":["chenliu","liangguo","puyang","shanyang"],"b":[40,37,49,45,70,11000,33000,10000]},{"i":"jibei","n":"제북","h":"濟北","r":"연주","t":"mountain","p":235897,"x":116.6339,"y":36.4136,"d":["jinan","pingyuan","puyang","qinghe","shanyang","taishan"],"b":[24,22,51,62,70,7000,20000,6000]},{"i":"chenguo","n":"진국","h":"陳國","r":"예주","t":"plain","p":1547572,"x":114.8813,"y":33.7358,"d":["chenliu","liangguo","qiao","runan","shouchun","xuchang","yingchuan"],"b":[61,57,45,45,70,17000,51000,14000]},{"i":"liangguo","n":"양국","h":"梁國","r":"예주","t":"plain","p":431283,"x":115.6042,"y":34.3653,"d":["chenguo","chenliu","dingtao","qiao","shanyang"],"b":[32,30,50,45,70,9000,27000,8000]},{"i":"jinan","n":"제남","h":"濟南","r":"청주","t":"plain","p":453308,"x":117.4308,"y":36.716,"d":["bohai","jibei","linzi","pingyuan","taishan"],"b":[33,31,50,45,70,9000,28000,8000]},{"i":"hulao","n":"호로관","h":"虎牢關","r":"사예","t":"pass","p":0,"x":113.2045,"y":34.8462,"d":["chenliu","luoyang"],"b":[8,10,60,92,60,20000,60000,8000]},{"i":"tongguan","n":"동관","h":"潼關","r":"사예","t":"pass","p":0,"x":110.2853,"y":34.6022,"d":["changan","hongnong","luoyang"],"b":[8,10,60,92,60,20000,60000,8000]},{"i":"sanguan","n":"산관","h":"散關","r":"사예","t":"pass","p":0,"x":107.0166,"y":34.267,"d":["changan","fufeng","hanzhong","tianshui"],"b":[8,10,60,92,60,20000,60000,8000]},{"i":"jiange","n":"검각","h":"劍閣","r":"익주","t":"pass","p":0,"x":105.5637,"y":32.2148,"d":["guanghan","hanzhong","mianzhu"],"b":[8,10,60,92,60,20000,60000,8000]},{"i":"yangping","n":"양평관","h":"陽平關","r":"익주","t":"pass","p":0,"x":106.6124,"y":33.1473,"d":["chengdu","hanzhong","wudu"],"b":[8,10,60,92,60,20000,60000,8000]}];
 const GENERALS = [{"i":"cao_cao","id":"cao_cao","name":"조조","cz":"맹덕","f":"cao_cao","y":184,"dy":220,"c":"luoyang","s":[72,91,94,96],"m":[98,80,40],"ap":"AAAB","af":30,"t":"S"},{"i":"xiahou_dun","id":"xiahou_dun","name":"하후돈","cz":"원양","f":"cao_cao","y":184,"dy":220,"c":"chenliu","s":[90,60,65,78],"m":[45,75,70],"ap":"SABC","af":32,"t":"A"},{"i":"xiahou_yuan","id":"xiahou_yuan","name":"하후연","cz":"묘재","f":"cao_cao","y":184,"dy":219,"c":"chenliu","s":[89,65,55,70],"m":[42,75,65],"ap":"ASAC","af":33,"t":"A"},{"i":"cao_ren","id":"cao_ren","name":"조인","cz":"자효","f":"cao_cao","y":187,"dy":223,"c":"chenliu","s":[85,68,72,75],"m":[40,78,70],"ap":"SABB","af":31,"t":"A"},{"i":"dian_wei","id":"dian_wei","name":"전위","cz":"","f":"cao_cao","y":190,"dy":197,"c":"chenliu","s":[96,25,15,50],"m":[20,85,80],"ap":"SCCC","af":35,"t":"A"},{"i":"xu_chu","id":"xu_chu","name":"허저","cz":"중강","f":"cao_cao","y":190,"dy":null,"c":"qiao","s":[96,30,22,55],"m":[22,82,78],"ap":"SBCC","af":34,"t":"A"},{"i":"xun_yu","id":"xun_yu","name":"순욱","cz":"문약","f":"cao_cao","y":190,"dy":212,"c":"yingchuan","s":[15,93,97,88],"m":[35,72,92],"ap":"CCCC","af":45,"t":"S"},{"i":"guo_jia","id":"guo_jia","name":"곽가","cz":"봉효","f":"cao_cao","y":196,"dy":207,"c":"yingchuan","s":[12,98,81,76],"m":[40,70,50],"ap":"CCCC","af":38,"t":"S"},{"i":"cheng_yu","id":"cheng_yu","name":"정욱","cz":"중덕","f":"cao_cao","y":192,"dy":220,"c":"puyang","s":[45,89,79,62],"m":[45,70,45],"ap":"BCBC","af":36,"t":"A"},{"i":"zhang_liao","id":"zhang_liao","name":"장료","cz":"문원","f":"dong_zhuo","y":189,"dy":222,"c":"yanmen","s":[93,78,58,80],"m":[45,80,75],"ap":"SSAB","af":55,"t":"S","cr":[[192,"lu_bu"],[199,"cao_cao"]]},{"i":"xu_huang","id":"xu_huang","name":"서황","cz":"공명","f":"","y":192,"dy":227,"c":"hedong","s":[88,72,60,70],"m":[38,78,78],"ap":"SAAC","af":40,"t":"A","cr":[[196,"cao_cao"]]},{"i":"yu_jin","id":"yu_jin","name":"우금","cz":"문칙","f":"","y":184,"dy":221,"c":"taishan","s":[80,65,62,60],"m":[45,70,55],"ap":"SBAB","af":37,"t":"B"},{"i":"zhang_he","id":"zhang_he","name":"장합","cz":"준예","f":"","y":184,"dy":231,"c":"hejian","s":[89,76,55,68],"m":[48,75,60],"ap":"ASAC","af":42,"t":"A","cr":[[189,"yuan_shao"],[200,"cao_cao"]]},{"i":"jia_xu","id":"jia_xu","name":"가후","cz":"문화","f":"dong_zhuo","y":189,"dy":223,"c":"wuwei","s":[20,97,77,55],"m":[35,65,25],"ap":"CCCC","af":25,"t":"S","cr":[[199,"cao_cao"]]},{"i":"sima_yi","id":"sima_yi","name":"사마의","cz":"중달","f":"","y":201,"dy":251,"c":"henei","s":[55,97,93,80],"m":[92,75,30],"ap":"AAAB","af":28,"t":"S","cr":[[208,"cao_cao"]]},{"i":"liu_bei","id":"liu_bei","name":"유비","cz":"현덕","f":"liu_bei","y":184,"dy":223,"c":"zhuojun","s":[73,76,82,99],"m":[70,80,92],"ap":"AABB","af":90,"t":"S"},{"i":"guan_yu","id":"guan_yu","name":"관우","cz":"운장","f":"liu_bei","y":184,"dy":219,"c":"zhuojun","s":[97,75,62,93],"m":[32,78,94],"ap":"SSAB","af":92,"t":"S"},{"i":"zhang_fei","id":"zhang_fei","name":"장비","cz":"익덕","f":"liu_bei","y":184,"dy":221,"c":"zhuojun","s":[98,42,25,48],"m":[28,80,80],"ap":"SACB","af":88,"t":"A"},{"i":"zhao_yun","id":"zhao_yun","name":"조운","cz":"자룡","f":"gongsun_zan","y":191,"dy":229,"c":"changshan","s":[96,78,68,85],"m":[25,82,95],"ap":"SSAB","af":85,"t":"S","cr":[[200,"liu_bei"]]},{"i":"zhuge_liang","id":"zhuge_liang","name":"제갈량","cz":"공명","f":"","y":207,"dy":234,"c":"xiangyang","s":[38,100,96,92],"m":[30,78,96],"ap":"ABAA","af":80,"t":"S","cr":[[207,"liu_bei"]]},{"i":"huang_zhong","id":"huang_zhong","name":"황충","cz":"한승","f":"liu_biao","y":199,"dy":220,"c":"changsha","s":[93,62,50,70],"m":[30,78,80],"ap":"AASC","af":70,"t":"A","cr":[[209,"liu_bei"]]},{"i":"ma_chao","id":"ma_chao","name":"마초","cz":"맹기","f":"ma_teng","y":194,"dy":222,"c":"anding","s":[96,44,32,78],"m":[60,78,62],"ap":"BSAC","af":60,"t":"A","cr":[[214,"liu_bei"]]},{"i":"pang_tong","id":"pang_tong","name":"방통","cz":"사원","f":"","y":208,"dy":214,"c":"xiangyang","s":[25,97,78,55],"m":[45,70,70],"ap":"CCBB","af":65,"t":"S","cr":[[209,"liu_bei"]]},{"i":"jiang_wei","id":"jiang_wei","name":"강유","cz":"백약","f":"","y":228,"dy":264,"c":"tianshui","s":[89,94,71,78],"m":[55,80,85],"ap":"ASAC","af":72,"t":"S","cr":[[228,"liu_bei"]]},{"i":"wei_yan","id":"wei_yan","name":"위연","cz":"문장","f":"","y":209,"dy":234,"c":"wan","s":[91,62,40,48],"m":[75,75,35],"ap":"SABC","af":45,"t":"A","cr":[[209,"liu_bei"]]},{"i":"fa_zheng","id":"fa_zheng","name":"법정","cz":"효직","f":"liu_zhang","y":214,"dy":220,"c":"chengdu","s":[30,95,79,60],"m":[55,72,45],"ap":"CCCC","af":55,"t":"A"},{"i":"sun_jian","id":"sun_jian","name":"손견","cz":"문대","f":"sun_jian","y":184,"dy":191,"c":"changsha","s":[91,72,70,85],"m":[75,82,70],"ap":"AAAS","af":50,"t":"S"},{"i":"sun_ce","id":"sun_ce","name":"손책","cz":"백부","f":"yuan_shu","y":194,"dy":200,"c":"wujun","s":[93,70,65,90],"m":[80,85,65],"ap":"ASAS","af":52,"t":"S","cr":[[195,"sun_ce"]]},{"i":"sun_quan","id":"sun_quan","name":"손권","cz":"중모","f":"sun_ce","y":200,"dy":252,"c":"wujun","s":[65,80,89,92],"m":[82,75,55],"ap":"BBBA","af":48,"t":"S"},{"i":"zhou_yu","id":"zhou_yu","name":"주유","cz":"공근","f":"sun_ce","y":195,"dy":210,"c":"wujun","s":[78,96,86,93],"m":[45,80,75],"ap":"ABAS","af":62,"t":"S"},{"i":"taishi_ci","id":"taishi_ci","name":"태사자","cz":"자의","f":"","y":193,"dy":206,"c":"donglai","s":[92,70,55,75],"m":[35,80,88],"ap":"AASA","af":68,"t":"S","cr":[[196,"sun_ce"]]},{"i":"gan_ning","id":"gan_ning","name":"감녕","cz":"흥패","f":"","y":199,"dy":215,"c":"wan","s":[94,62,35,58],"m":[55,82,45],"ap":"ABAS","af":40,"t":"A","cr":[[208,"sun_quan"]]},{"i":"lu_meng","id":"lu_meng","name":"여몽","cz":"자명","f":"sun_ce","y":198,"dy":220,"c":"runan","s":[85,88,78,80],"m":[50,78,60],"ap":"ABAS","af":55,"t":"S"},{"i":"lu_xun","id":"lu_xun","name":"육손","cz":"백언","f":"sun_quan","y":204,"dy":245,"c":"wujun","s":[70,95,90,82],"m":[42,76,78],"ap":"ABAS","af":58,"t":"S"},{"i":"huang_gai","id":"huang_gai","name":"황개","cz":"공복","f":"sun_jian","y":184,"dy":null,"c":"changsha","s":[83,72,65,72],"m":[30,78,85],"ap":"ABBS","af":66,"t":"A"},{"i":"cheng_pu","id":"cheng_pu","name":"정보","cz":"덕모","f":"sun_jian","y":184,"dy":null,"c":"youbeiping","s":[85,75,70,76],"m":[32,78,80],"ap":"AABS","af":64,"t":"A"},{"i":"zhou_tai","id":"zhou_tai","name":"주태","cz":"유평","f":"","y":194,"dy":null,"c":"shouchun","s":[90,50,38,60],"m":[28,82,82],"ap":"SBCA","af":60,"t":"A","cr":[[195,"sun_ce"]]},{"i":"zhang_zhao","id":"zhang_zhao","name":"장소","cz":"자포","f":"","y":194,"dy":236,"c":"pengcheng","s":[15,86,97,78],"m":[35,70,75],"ap":"CCCB","af":50,"t":"A","cr":[[195,"sun_ce"]]},{"i":"lu_bu","id":"lu_bu","name":"여포","cz":"봉선","f":"dong_zhuo","y":189,"dy":198,"c":"wuyuan","s":[100,35,22,70],"m":[95,88,15],"ap":"SSSC","af":10,"t":"S","cr":[[192,"lu_bu"]]},{"i":"dong_zhuo","id":"dong_zhuo","name":"동탁","cz":"중영","f":"dong_zhuo","y":184,"dy":192,"c":"anding","s":[88,62,45,35],"m":[99,75,5],"ap":"ASBC","af":8,"t":"S"},{"i":"yuan_shao","id":"yuan_shao","name":"원소","cz":"본초","f":"yuan_shao","y":184,"dy":202,"c":"luoyang","s":[70,78,80,93],"m":[90,75,50],"ap":"AAAB","af":35,"t":"S"},{"i":"yuan_shu","id":"yuan_shu","name":"원술","cz":"공로","f":"yuan_shu","y":184,"dy":199,"c":"luoyang","s":[62,60,65,70],"m":[95,65,20],"ap":"BBBC","af":20,"t":"A"},{"i":"gongsun_zan","id":"gongsun_zan","name":"공손찬","cz":"백규","f":"gongsun_zan","y":184,"dy":199,"c":"youbeiping","s":[85,68,62,75],"m":[70,75,55],"ap":"ASAC","af":55,"t":"A"},{"i":"liu_biao","id":"liu_biao","name":"유표","cz":"경승","f":"liu_biao","y":190,"dy":208,"c":"xiangyang","s":[55,75,85,82],"m":[45,65,70],"ap":"BCBA","af":45,"t":"A"},{"i":"liu_zhang","id":"liu_zhang","name":"유장","cz":"계옥","f":"liu_zhang","y":194,"dy":219,"c":"chengdu","s":[35,45,60,62],"m":[30,55,60],"ap":"CCCC","af":42,"t":"B"},{"i":"ma_teng","id":"ma_teng","name":"마등","cz":"수성","f":"ma_teng","y":190,"dy":212,"c":"anding","s":[88,65,60,78],"m":[55,75,72],"ap":"BSAC","af":58,"t":"A"},{"i":"zhang_lu","id":"zhang_lu","name":"장로","cz":"공기","f":"zhang_lu","y":191,"dy":216,"c":"hanzhong","s":[45,70,72,80],"m":[50,65,65],"ap":"BCBC","af":40,"t":"B"},{"i":"tao_qian","id":"tao_qian","name":"도겸","cz":"공조","f":"tao_qian","y":184,"dy":194,"c":"xiapi","s":[40,62,70,75],"m":[25,60,80],"ap":"CCCB","af":55,"t":"B"},{"i":"chen_gong","id":"chen_gong","name":"진궁","cz":"공대","f":"","y":189,"dy":198,"c":"puyang","s":[35,94,76,70],"m":[40,70,75],"ap":"CCBC","af":30,"t":"A","cr":[[192,"cao_cao"],[194,"lu_bu"]]},{"i":"hua_xiong","id":"hua_xiong","name":"화웅","cz":"","f":"dong_zhuo","y":189,"dy":190,"c":"anding","s":[88,30,20,40],"m":[45,78,30],"ap":"AABC","af":22,"t":"B"},{"i":"yan_liang","id":"yan_liang","name":"안량","cz":"","f":"yuan_shao","y":190,"dy":200,"c":"ye","s":[92,35,25,50],"m":[35,78,55],"ap":"SABC","af":38,"t":"A"},{"i":"wen_chou","id":"wen_chou","name":"문추","cz":"","f":"yuan_shao","y":190,"dy":200,"c":"ye","s":[91,32,22,48],"m":[35,78,52],"ap":"ASBC","af":37,"t":"A"},{"i":"tian_feng","id":"tian_feng","name":"전풍","cz":"원호","f":"yuan_shao","y":190,"dy":200,"c":"ye","s":[20,95,83,50],"m":[30,65,85],"ap":"CCCC","af":44,"t":"A"},{"i":"ju_shou","id":"ju_shou","name":"저수","cz":"","f":"yuan_shao","y":190,"dy":200,"c":"ye","s":[30,94,82,62],"m":[28,68,88],"ap":"CCBC","af":46,"t":"A"},{"i":"yan_yan","id":"yan_yan","name":"엄안","cz":"","f":"liu_zhang","y":194,"dy":null,"c":"jiangzhou","s":[82,65,55,68],"m":[25,72,80],"ap":"ABAC","af":62,"t":"B"},{"i":"zhang_ren","id":"zhang_ren","name":"장임","cz":"","f":"liu_zhang","y":194,"dy":213,"c":"chengdu","s":[85,75,58,65],"m":[35,75,85],"ap":"AAAB","af":50,"t":"B"},{"i":"xu_shu","id":"xu_shu","name":"서서","cz":"원직","f":"","y":200,"dy":null,"c":"yingchuan","s":[55,95,72,72],"m":[30,70,85],"ap":"BCBC","af":68,"t":"S","cr":[[207,"liu_bei"],[208,"cao_cao"]]},{"i":"wang_yun","id":"wang_yun","name":"왕윤","cz":"자사","f":"","y":184,"dy":192,"c":"luoyang","s":[20,82,88,70],"m":[35,60,85],"ap":"CCCC","af":40,"t":"B","cr":[[184,"han"]]},{"i":"huangfu_song","id":"huangfu_song","name":"황보숭","cz":"의진","f":"","y":184,"dy":195,"c":"luoyang","s":[80,80,75,78],"m":[25,72,88],"ap":"SAAC","af":55,"t":"A"},{"i":"lu_zhi","id":"lu_zhi","name":"노식","cz":"자간","f":"","y":184,"dy":192,"c":"zhuojun","s":[70,85,82,80],"m":[20,70,92],"ap":"ABAC","af":72,"t":"A"},{"i":"zhang_jiao","id":"zhang_jiao","name":"장각","cz":"","f":"yellow_turban","y":184,"dy":184,"c":"julu","s":[30,85,60,90],"m":[90,80,30],"ap":"BCCC","af":15,"t":"S"},{"i":"zhang_bao","id":"zhang_bao","name":"장보","cz":"","f":"yellow_turban","y":184,"dy":184,"c":"julu","s":[65,65,30,55],"m":[50,70,40],"ap":"BCCC","af":16,"t":"C"},{"i":"zhang_liang","id":"zhang_liang","name":"장량","cz":"","f":"yellow_turban","y":184,"dy":184,"c":"julu","s":[62,53,37,52],"m":[48,70,40],"ap":"BCCC","af":17,"t":"C"},{"i":"he_jin","id":"he_jin","name":"하진","cz":"수고","f":"han","y":184,"dy":189,"c":"luoyang","s":[62,40,35,55],"m":[70,60,35],"ap":"BCCC","af":28,"t":"C"},{"i":"zhu_jun","id":"zhu_jun","name":"주준","cz":"공위","f":"han","y":184,"dy":195,"c":"luoyang","s":[78,76,70,72],"m":[30,70,82],"ap":"ABAC","af":54,"t":"B"},{"i":"lu_zhi2","id":"lu_zhi2","name":"황보역","cz":"","f":"han","y":184,"dy":null,"c":"luoyang","s":[55,65,57,58],"m":[30,62,70],"ap":"BCBC","af":48,"t":"C"},{"i":"zhang_rang","id":"zhang_rang","name":"장양","cz":"","f":"han","y":184,"dy":189,"c":"luoyang","s":[15,67,50,30],"m":[85,55,5],"ap":"CCCC","af":6,"t":"C"},{"i":"li_ru","id":"li_ru","name":"이유","cz":"","f":"dong_zhuo","y":189,"dy":192,"c":"luoyang","s":[35,89,71,45],"m":[60,68,12],"ap":"CCBC","af":12,"t":"B"},{"i":"li_jue","id":"li_jue","name":"이각","cz":"치연","f":"dong_zhuo","y":189,"dy":198,"c":"anding","s":[82,55,35,30],"m":[80,72,10],"ap":"AABC","af":14,"t":"B"},{"i":"guo_si","id":"guo_si","name":"곽사","cz":"","f":"dong_zhuo","y":189,"dy":197,"c":"anding","s":[80,43,35,28],"m":[78,70,10],"ap":"AABC","af":13,"t":"C"},{"i":"xu_rong","id":"xu_rong","name":"서영","cz":"","f":"dong_zhuo","y":189,"dy":192,"c":"luoyang","s":[84,72,45,50],"m":[45,74,50],"ap":"AAAC","af":26,"t":"B"},{"i":"zhang_ji","id":"zhang_ji","name":"장제","cz":"","f":"dong_zhuo","y":189,"dy":196,"c":"anding","s":[76,45,47,48],"m":[62,68,35],"ap":"BABC","af":20,"t":"C"},{"i":"zhang_xiu","id":"zhang_xiu","name":"장수","cz":"","f":"","y":196,"dy":207,"c":"wan","s":[86,60,45,58],"m":[65,74,45],"ap":"ASAC","af":24,"t":"B"},{"i":"guan_hai","id":"guan_hai","name":"관해","cz":"","f":"yellow_turban","y":184,"dy":195,"c":"beihai","s":[72,30,25,40],"m":[55,68,30],"ap":"BCCC","af":18,"t":"C"},{"i":"zhang_yan","id":"zhang_yan","name":"장연","cz":"","f":"yellow_turban","y":185,"dy":null,"c":"julu","s":[78,60,45,62],"m":[60,72,45],"ap":"ABBC","af":30,"t":"B"},{"i":"gao_shun","id":"gao_shun","name":"고순","cz":"","f":"dong_zhuo","y":190,"dy":198,"c":"wuyuan","s":[88,62,40,55],"m":[25,78,85],"ap":"SABC","af":40,"t":"A"},{"i":"zang_ba","id":"zang_ba","name":"장패","cz":"선고","f":"","y":192,"dy":null,"c":"taishan","s":[82,65,55,62],"m":[50,72,60],"ap":"AABC","af":42,"t":"B","cr":[[194,"lu_bu"],[199,"cao_cao"]]},{"i":"chen_deng","id":"chen_deng","name":"진등","cz":"원룡","f":"tao_qian","y":194,"dy":201,"c":"xiapi","s":[42,82,90,72],"m":[50,70,60],"ap":"CCBB","af":52,"t":"A"},{"i":"chen_gui","id":"chen_gui","name":"진규","cz":"한유","f":"tao_qian","y":194,"dy":null,"c":"xiapi","s":[20,75,87,65],"m":[40,62,62],"ap":"CCCC","af":50,"t":"C"},{"i":"cao_bao","id":"cao_bao","name":"조표","cz":"","f":"tao_qian","y":184,"dy":196,"c":"xiapi","s":[62,35,50,42],"m":[50,58,40],"ap":"BBCC","af":44,"t":"C"},{"i":"cao_hong","id":"cao_hong","name":"조홍","cz":"자렴","f":"cao_cao","y":190,"dy":232,"c":"qiao","s":[80,55,58,60],"m":[45,74,62],"ap":"AABB","af":30,"t":"B"},{"i":"cao_chun","id":"cao_chun","name":"조순","cz":"자화","f":"cao_cao","y":193,"dy":210,"c":"qiao","s":[78,68,60,62],"m":[35,74,68],"ap":"ASBC","af":31,"t":"B"},{"i":"li_dian","id":"li_dian","name":"이전","cz":"만성","f":"cao_cao","y":192,"dy":215,"c":"shanyang","s":[76,78,70,70],"m":[32,74,72],"ap":"SAAB","af":34,"t":"A"},{"i":"yue_jin","id":"yue_jin","name":"악진","cz":"문겸","f":"cao_cao","y":192,"dy":218,"c":"liangguo","s":[85,58,50,55],"m":[40,78,62],"ap":"SABC","af":33,"t":"B"},{"i":"xun_you","id":"xun_you","name":"순유","cz":"공달","f":"cao_cao","y":196,"dy":214,"c":"yingchuan","s":[18,97,82,72],"m":[32,70,80],"ap":"CCCC","af":44,"t":"S"},{"i":"man_chong","id":"man_chong","name":"만총","cz":"백녕","f":"cao_cao","y":196,"dy":242,"c":"liangguo","s":[62,82,80,55],"m":[42,72,50],"ap":"ABAB","af":35,"t":"B"},{"i":"mao_jie","id":"mao_jie","name":"모개","cz":"효선","f":"cao_cao","y":196,"dy":null,"c":"chenliu","s":[20,75,85,62],"m":[30,68,78],"ap":"CCCC","af":40,"t":"B"},{"i":"zhong_yao","id":"zhong_yao","name":"종요","cz":"원상","f":"cao_cao","y":192,"dy":230,"c":"yingchuan","s":[35,82,93,75],"m":[38,70,72],"ap":"CCBC","af":38,"t":"A"},{"i":"liu_ye","id":"liu_ye","name":"유엽","cz":"자양","f":"cao_cao","y":199,"dy":234,"c":"lujiang","s":[40,94,74,65],"m":[40,70,60],"ap":"CCAB","af":36,"t":"A"},{"i":"chen_qun","id":"chen_qun","name":"진군","cz":"장문","f":"","y":198,"dy":237,"c":"yingchuan","s":[25,81,95,72],"m":[40,68,75],"ap":"CCCC","af":42,"t":"A"},{"i":"hua_xin","id":"hua_xin","name":"화흠","cz":"자어","f":"","y":190,"dy":231,"c":"pingyuan","s":[22,76,92,70],"m":[45,65,58],"ap":"CCCB","af":39,"t":"B"},{"i":"wang_lang","id":"wang_lang","name":"왕랑","cz":"경흥","f":"","y":190,"dy":228,"c":"kuaiji","s":[20,75,86,68],"m":[42,62,60],"ap":"CCCB","af":41,"t":"B"},{"i":"pang_de","id":"pang_de","name":"방덕","cz":"영명","f":"ma_teng","y":202,"dy":219,"c":"anding","s":[90,62,45,60],"m":[35,80,80],"ap":"ASAC","af":45,"t":"A","cr":[[213,"zhang_lu"],[215,"cao_cao"]]},{"i":"han_sui","id":"han_sui","name":"한수","cz":"문약","f":"","y":184,"dy":215,"c":"jincheng","s":[72,68,60,70],"m":[80,68,35],"ap":"BABC","af":26,"t":"B"},{"i":"ma_dai","id":"ma_dai","name":"마대","cz":"","f":"ma_teng","y":205,"dy":null,"c":"anding","s":[82,66,58,65],"m":[38,74,72],"ap":"BSAC","af":56,"t":"B","cr":[[214,"liu_bei"]]},{"i":"wen_pin","id":"wen_pin","name":"문빙","cz":"중업","f":"liu_biao","y":196,"dy":null,"c":"xiangyang","s":[80,68,62,65],"m":[35,74,70],"ap":"AAAA","af":44,"t":"B"},{"i":"cai_mao","id":"cai_mao","name":"채모","cz":"덕규","f":"liu_biao","y":190,"dy":null,"c":"xiangyang","s":[62,70,65,55],"m":[68,62,28],"ap":"BCBS","af":30,"t":"C"},{"i":"kuai_yue","id":"kuai_yue","name":"괴월","cz":"이도","f":"liu_biao","y":190,"dy":214,"c":"xiangyang","s":[35,86,82,65],"m":[45,66,52],"ap":"CCBB","af":38,"t":"B"},{"i":"kuai_liang","id":"kuai_liang","name":"괴량","cz":"자유","f":"liu_biao","y":190,"dy":null,"c":"xiangyang","s":[32,77,81,60],"m":[42,64,55],"ap":"CCBB","af":39,"t":"C"},{"i":"huang_zu","id":"huang_zu","name":"황조","cz":"","f":"liu_biao","y":190,"dy":208,"c":"jiangxia","s":[70,55,43,45],"m":[50,62,40],"ap":"BCBA","af":28,"t":"C"},{"i":"liu_qi","id":"liu_qi","name":"유기","cz":"","f":"liu_biao","y":200,"dy":209,"c":"xiangyang","s":[45,59,54,70],"m":[35,58,72],"ap":"CCCB","af":62,"t":"C"},{"i":"gao_lan","id":"gao_lan","name":"고람","cz":"","f":"yuan_shao","y":190,"dy":201,"c":"ye","s":[84,50,35,48],"m":[45,72,50],"ap":"AABC","af":36,"t":"B","cr":[[200,"cao_cao"]]},{"i":"shen_pei","id":"shen_pei","name":"심배","cz":"정남","f":"yuan_shao","y":190,"dy":204,"c":"ye","s":[45,82,80,58],"m":[45,70,78],"ap":"BCAC","af":40,"t":"B"},{"i":"guo_tu","id":"guo_tu","name":"곽도","cz":"공칙","f":"yuan_shao","y":190,"dy":205,"c":"ye","s":[28,74,66,50],"m":[62,60,28],"ap":"CCCC","af":26,"t":"C"},{"i":"xun_chen","id":"xun_chen","name":"순심","cz":"우약","f":"yuan_shao","y":190,"dy":null,"c":"ye","s":[20,87,69,60],"m":[45,64,60],"ap":"CCCC","af":38,"t":"C"},{"i":"yuan_tan","id":"yuan_tan","name":"원담","cz":"현사","f":"yuan_shao","y":196,"dy":205,"c":"linzi","s":[72,59,54,60],"m":[78,65,35],"ap":"BABC","af":30,"t":"C"},{"i":"yuan_shang","id":"yuan_shang","name":"원상","cz":"현보","f":"yuan_shao","y":199,"dy":207,"c":"ye","s":[76,67,53,68],"m":[75,68,38],"ap":"BABC","af":31,"t":"C"},{"i":"ji_ling","id":"ji_ling","name":"기령","cz":"","f":"yuan_shu","y":193,"dy":199,"c":"shouchun","s":[80,47,45,50],"m":[50,70,45],"ap":"AABC","af":24,"t":"C"},{"i":"mi_zhu","id":"mi_zhu","name":"미축","cz":"자중","f":"tao_qian","y":194,"dy":221,"c":"xiapi","s":[25,65,90,78],"m":[28,66,82],"ap":"CCCB","af":80,"t":"B"},{"i":"mi_fang","id":"mi_fang","name":"미방","cz":"자방","f":"tao_qian","y":194,"dy":null,"c":"xiapi","s":[55,55,55,50],"m":[55,58,35],"ap":"BCBB","af":58,"t":"C"},{"i":"sun_qian","id":"sun_qian","name":"손건","cz":"공우","f":"tao_qian","y":194,"dy":null,"c":"xiapi","s":[28,65,85,76],"m":[28,66,80],"ap":"CCCC","af":78,"t":"C"},{"i":"jian_yong","id":"jian_yong","name":"간옹","cz":"헌화","f":"liu_bei","y":184,"dy":null,"c":"zhuojun","s":[25,63,79,80],"m":[28,66,78],"ap":"CCCC","af":82,"t":"C"},{"i":"liao_hua","id":"liao_hua","name":"요화","cz":"원검","f":"yellow_turban","y":190,"dy":264,"c":"jiangling","s":[72,58,52,60],"m":[30,70,80],"ap":"ABBB","af":70,"t":"B","cr":[[200,"liu_bei"]]},{"i":"guan_ping","id":"guan_ping","name":"관평","cz":"","f":"liu_bei","y":200,"dy":219,"c":"jiangling","s":[84,62,50,65],"m":[28,76,85],"ap":"AABB","af":88,"t":"B"},{"i":"ma_liang","id":"ma_liang","name":"마량","cz":"계상","f":"","y":209,"dy":222,"c":"xiangyang","s":[30,86,84,78],"m":[30,68,85],"ap":"CCBB","af":74,"t":"A","cr":[[209,"liu_bei"]]},{"i":"ma_su","id":"ma_su","name":"마속","cz":"유상","f":"","y":211,"dy":228,"c":"xiangyang","s":[45,87,63,62],"m":[55,66,65],"ap":"BCBC","af":68,"t":"B","cr":[[211,"liu_bei"]]},{"i":"li_yan","id":"li_yan","name":"이엄","cz":"정방","f":"liu_zhang","y":213,"dy":234,"c":"chengdu","s":[72,87,71,62],"m":[70,68,42],"ap":"ABAB","af":50,"t":"A"},{"i":"huang_quan","id":"huang_quan","name":"황권","cz":"공형","f":"liu_zhang","y":214,"dy":240,"c":"chengdu","s":[58,77,87,65],"m":[40,68,72],"ap":"BBAB","af":52,"t":"B","cr":[[214,"liu_bei"],[222,"cao_cao"]]},{"i":"wang_ping","id":"wang_ping","name":"왕평","cz":"자균","f":"","y":215,"dy":248,"c":"hanzhong","s":[80,72,62,68],"m":[32,76,80],"ap":"SAAC","af":66,"t":"A"},{"i":"fei_yi","id":"fei_yi","name":"비의","cz":"문위","f":"","y":228,"dy":253,"c":"chengdu","s":[25,81,92,80],"m":[35,70,80],"ap":"CCCC","af":72,"t":"A"},{"i":"jiang_wan","id":"jiang_wan","name":"장완","cz":"공염","f":"","y":214,"dy":246,"c":"chengdu","s":[22,81,93,76],"m":[35,70,82],"ap":"CCCC","af":73,"t":"A"},{"i":"zhang_song","id":"zhang_song","name":"장송","cz":"자교","f":"liu_zhang","y":208,"dy":212,"c":"chengdu","s":[18,89,68,45],"m":[65,62,35],"ap":"CCCC","af":46,"t":"B"},{"i":"meng_da","id":"meng_da","name":"맹달","cz":"자경","f":"liu_zhang","y":211,"dy":228,"c":"shangyong","s":[72,74,58,60],"m":[80,65,22],"ap":"BABC","af":28,"t":"C","cr":[[214,"liu_bei"],[220,"cao_cao"]]},{"i":"liu_shan","id":"liu_shan","name":"유선","cz":"공사","f":"","y":223,"dy":271,"c":"chengdu","s":[20,40,40,60],"m":[20,50,50],"ap":"CCCC","af":60,"t":"C","cr":[[223,"liu_bei"]]},{"i":"han_dang","id":"han_dang","name":"한당","cz":"의공","f":"sun_jian","y":184,"dy":226,"c":"youbeiping","s":[82,60,50,60],"m":[32,74,75],"ap":"AAAS","af":62,"t":"B"},{"i":"huang_gai2","id":"huang_gai2","name":"조무","cz":"","f":"sun_jian","y":184,"dy":192,"c":"changsha","s":[70,50,35,48],"m":[35,66,60],"ap":"BBBA","af":58,"t":"C"},{"i":"xu_sheng","id":"xu_sheng","name":"서성","cz":"문향","f":"sun_quan","y":204,"dy":null,"c":"guangling","s":[82,68,55,62],"m":[35,74,72],"ap":"ABAS","af":54,"t":"B"},{"i":"ding_feng","id":"ding_feng","name":"정봉","cz":"승연","f":"sun_quan","y":213,"dy":271,"c":"lujiang","s":[84,70,55,62],"m":[40,76,70],"ap":"ABAS","af":53,"t":"B"},{"i":"pan_zhang","id":"pan_zhang","name":"반장","cz":"문규","f":"sun_quan","y":200,"dy":234,"c":"donghai","s":[80,50,47,45],"m":[62,72,35],"ap":"ABBA","af":42,"t":"C"},{"i":"jiang_qin","id":"jiang_qin","name":"장흠","cz":"공혁","f":"sun_ce","y":195,"dy":220,"c":"shouchun","s":[78,60,52,58],"m":[35,72,68],"ap":"ABBS","af":56,"t":"C"},{"i":"chen_wu","id":"chen_wu","name":"진무","cz":"자열","f":"sun_ce","y":195,"dy":215,"c":"lujiang","s":[80,55,37,55],"m":[32,74,72],"ap":"ABBA","af":57,"t":"C"},{"i":"ling_tong","id":"ling_tong","name":"능통","cz":"공적","f":"sun_quan","y":208,"dy":237,"c":"jiangxia","s":[84,65,52,65],"m":[38,76,78],"ap":"ABAS","af":55,"t":"B"},{"i":"lu_fan","id":"lu_fan","name":"여범","cz":"자형","f":"sun_ce","y":195,"dy":228,"c":"runan","s":[55,74,78,70],"m":[42,68,62],"ap":"BCBA","af":50,"t":"C"},{"i":"gu_yong","id":"gu_yong","name":"고옹","cz":"원탄","f":"sun_quan","y":200,"dy":243,"c":"wujun","s":[20,77,95,72],"m":[35,68,78],"ap":"CCCB","af":49,"t":"A"},{"i":"bu_zhi","id":"bu_zhi","name":"보즐","cz":"자산","f":"sun_quan","y":200,"dy":247,"c":"wujun","s":[45,75,88,70],"m":[40,68,70],"ap":"BCBA","af":47,"t":"B"},{"i":"zhuge_jin","id":"zhuge_jin","name":"제갈근","cz":"자유","f":"sun_quan","y":200,"dy":241,"c":"wujun","s":[35,75,89,76],"m":[32,68,82],"ap":"CCBA","af":70,"t":"A"},{"i":"yu_fan","id":"yu_fan","name":"우번","cz":"중상","f":"sun_ce","y":195,"dy":233,"c":"kuaiji","s":[45,78,77,45],"m":[35,62,72],"ap":"CCBA","af":44,"t":"B"},{"i":"zhu_ran","id":"zhu_ran","name":"주연","cz":"의봉","f":"sun_quan","y":204,"dy":249,"c":"wujun","s":[80,72,65,65],"m":[38,74,70],"ap":"ABAS","af":52,"t":"B"},{"i":"zhu_huan","id":"zhu_huan","name":"주환","cz":"휴목","f":"sun_quan","y":208,"dy":238,"c":"wujun","s":[82,74,62,60],"m":[45,76,65],"ap":"ABAS","af":51,"t":"B"},{"i":"meng_huo","id":"meng_huo","name":"맹획","cz":"","f":"nanman","y":225,"dy":null,"c":"yizhoujun","s":[85,45,40,80],"m":[60,78,55],"ap":"AABC","af":20,"t":"A"},{"i":"zhu_rong","id":"zhu_rong","name":"축융부인","cz":"","f":"nanman","y":225,"dy":null,"c":"yizhoujun","s":[80,50,35,72],"m":[45,76,58],"ap":"BSSC","af":22,"t":"B"},{"i":"meng_you","id":"meng_you","name":"맹우","cz":"","f":"nanman","y":225,"dy":null,"c":"yizhoujun","s":[65,45,30,55],"m":[50,68,50],"ap":"BBBC","af":21,"t":"C"},{"i":"wutugu","id":"wutugu","name":"올돌골","cz":"","f":"nanman","y":225,"dy":225,"c":"yongchang","s":[92,20,15,45],"m":[50,80,46],"ap":"SCCC","af":18,"t":"B"},{"i":"sima_ke","id":"sima_ke","name":"사마가","cz":"","f":"nanman","y":225,"dy":null,"c":"zangke","s":[80,40,25,50],"m":[50,74,52],"ap":"AABC","af":19,"t":"C"},{"i":"duo_si","id":"duo_si","name":"타사대왕","cz":"","f":"nanman","y":225,"dy":null,"c":"yuesui","s":[70,50,30,50],"m":[48,70,48],"ap":"ABBC","af":20,"t":"C"},{"i":"cao_zhen","id":"cao_zhen","name":"조진","cz":"자단","f":"cao_cao","y":211,"dy":231,"c":"luoyang","s":[80,76,70,68],"m":[45,74,62],"ap":"AAAB","af":32,"t":"A"},{"i":"cao_xiu","id":"cao_xiu","name":"조휴","cz":"문열","f":"cao_cao","y":205,"dy":228,"c":"qiao","s":[78,70,62,62],"m":[48,72,58],"ap":"AABB","af":33,"t":"B"},{"i":"guo_huai","id":"guo_huai","name":"곽회","cz":"백제","f":"cao_cao","y":215,"dy":255,"c":"taiyuan","s":[72,85,72,65],"m":[40,72,65],"ap":"AAAC","af":34,"t":"A"},{"i":"deng_ai","id":"deng_ai","name":"등애","cz":"사재","f":"","y":240,"dy":264,"c":"yingchuan","s":[85,90,82,60],"m":[50,78,70],"ap":"SAAB","af":36,"t":"S","cr":[[240,"cao_cao"]]},{"i":"zhong_hui","id":"zhong_hui","name":"종회","cz":"사계","f":"","y":255,"dy":264,"c":"yingchuan","s":[62,95,77,65],"m":[88,70,28],"ap":"ABAB","af":22,"t":"S","cr":[[255,"cao_cao"]]},{"i":"xiahou_ba","id":"xiahou_ba","name":"하후패","cz":"중권","f":"","y":228,"dy":null,"c":"anding","s":[82,68,55,60],"m":[42,72,65],"ap":"ASAC","af":40,"t":"B"},{"i":"lu_su","id":"lu_su","name":"노숙","cz":"자경","f":"","y":198,"dy":217,"c":"lujiang","s":[58,90,86,80],"m":[35,70,82],"ap":"BCAS","af":60,"t":"S","cr":[[200,"sun_quan"]]},{"i":"zhang_hong","id":"zhang_hong","name":"장굉","cz":"자강","f":"sun_ce","y":195,"dy":212,"c":"guangling","s":[20,76,89,70],"m":[35,66,75],"ap":"CCCB","af":48,"t":"B"},{"i":"tai_shi_xiang","id":"tai_shi_xiang","name":"손정","cz":"유대","f":"sun_ce","y":195,"dy":null,"c":"wujun","s":[62,70,63,62],"m":[35,66,70],"ap":"BBBA","af":50,"t":"C"},{"i":"chen_zhen","id":"chen_zhen","name":"진진","cz":"효기","f":"","y":200,"dy":235,"c":"runan","s":[25,75,81,72],"m":[30,66,78],"ap":"CCCC","af":68,"t":"C"},{"i":"tian_yu","id":"tian_yu","name":"전예","cz":"국양","f":"gongsun_zan","y":193,"dy":252,"c":"zhuojun","s":[76,78,70,65],"m":[35,72,70],"ap":"ASAC","af":54,"t":"B","cr":[[199,"cao_cao"]]},{"i":"ding_yuan","id":"ding_yuan","name":"정원","cz":"건양","f":"han","y":184,"dy":null,"c":"hedong","s":[74,58,52,60],"m":[45,70,66],"ap":"BACC","af":32,"t":"B"},{"i":"cai_yong","id":"cai_yong","name":"채옹","cz":"백개","f":"han","y":184,"dy":null,"c":"luoyang","s":[20,86,78,80],"m":[15,60,84],"ap":"CCCC","af":44,"t":"B"},{"i":"huang_wan","id":"huang_wan","name":"황완","cz":"자염","f":"han","y":184,"dy":null,"c":"luoyang","s":[35,67,79,66],"m":[30,66,78],"ap":"CCCC","af":34,"t":"C"},{"i":"fan_chou","id":"fan_chou","name":"번조","cz":"","f":"dong_zhuo","y":184,"dy":null,"c":"anding","s":[72,51,29,38],"m":[66,68,18],"ap":"ABBC","af":20,"t":"C"},{"i":"niu_fu","id":"niu_fu","name":"우보","cz":"","f":"dong_zhuo","y":184,"dy":null,"c":"anding","s":[66,37,41,34],"m":[58,62,15],"ap":"BBCC","af":18,"t":"C"},{"i":"hu_zhen","id":"hu_zhen","name":"호진","cz":"","f":"dong_zhuo","y":184,"dy":null,"c":"anding","s":[64,45,27,34],"m":[55,60,20],"ap":"BBCC","af":20,"t":"C"},{"i":"feng_ji","id":"feng_ji","name":"봉기","cz":"원도","f":"yuan_shao","y":184,"dy":null,"c":"ye","s":[38,74,66,52],"m":[60,64,38],"ap":"CCCC","af":32,"t":"C"},{"i":"ju_yi","id":"ju_yi","name":"국의","cz":"","f":"yuan_shao","y":184,"dy":null,"c":"ye","s":[80,62,44,50],"m":[58,74,42],"ap":"ABAC","af":42,"t":"B"},{"i":"qiao_rui","id":"qiao_rui","name":"교유","cz":"","f":"yuan_shu","y":184,"dy":null,"c":"wan","s":[70,53,35,44],"m":[50,66,38],"ap":"ABBC","af":30,"t":"C"},{"i":"zhang_xun","id":"zhang_xun","name":"장훈","cz":"","f":"yuan_shu","y":184,"dy":null,"c":"wan","s":[68,45,47,46],"m":[52,66,36],"ap":"ABBC","af":32,"t":"C"},{"i":"lei_bo","id":"lei_bo","name":"뇌박","cz":"","f":"yuan_shu","y":184,"dy":null,"c":"wan","s":[64,37,41,40],"m":[56,60,28],"ap":"BBCC","af":28,"t":"C"},{"i":"yang_hong","id":"yang_hong","name":"양홍","cz":"","f":"yuan_shu","y":184,"dy":null,"c":"wan","s":[30,61,69,48],"m":[58,60,32],"ap":"CCCC","af":34,"t":"C"},{"i":"yan_gang","id":"yan_gang","name":"엄강","cz":"","f":"gongsun_zan","y":184,"dy":null,"c":"youbeiping","s":[70,39,43,44],"m":[45,68,45],"ap":"BSBC","af":62,"t":"C"},{"i":"tian_kai","id":"tian_kai","name":"전해","cz":"","f":"gongsun_zan","y":184,"dy":null,"c":"youbeiping","s":[68,47,55,52],"m":[42,66,52],"ap":"BABC","af":66,"t":"C"},{"i":"guan_jing","id":"guan_jing","name":"관정","cz":"","f":"gongsun_zan","y":184,"dy":null,"c":"youbeiping","s":[40,60,64,46],"m":[38,62,58],"ap":"CCCC","af":64,"t":"C"},{"i":"xianyu_fu","id":"xianyu_fu","name":"선우보","cz":"","f":"gongsun_zan","y":184,"dy":null,"c":"youbeiping","s":[66,51,57,56],"m":[40,66,60],"ap":"BABC","af":68,"t":"C"},{"i":"bo_cai","id":"bo_cai","name":"파재","cz":"","f":"yellow_turban","y":184,"dy":null,"c":"yingchuan","s":[66,50,34,52],"m":[55,70,38],"ap":"BCBC","af":26,"t":"B"},{"i":"he_yi","id":"he_yi","name":"하의","cz":"","f":"yellow_turban","y":184,"dy":null,"c":"runan","s":[62,35,33,44],"m":[52,66,35],"ap":"BCCC","af":26,"t":"C"},{"i":"ma_xiang","id":"ma_xiang","name":"마상","cz":"","f":"yellow_turban","y":184,"dy":null,"c":"chengdu","s":[58,37,35,46],"m":[54,64,36],"ap":"BCCC","af":28,"t":"C"},{"i":"liu_pi","id":"liu_pi","name":"유벽","cz":"","f":"","y":184,"dy":null,"c":"runan","s":[58,37,39,44],"m":[58,62,30],"ap":"BCCC","af":32,"t":"C"},{"i":"bao_xin","id":"bao_xin","name":"포신","cz":"","f":"","y":184,"dy":null,"c":"puyang","s":[70,64,56,58],"m":[40,70,72],"ap":"AABC","af":44,"t":"B"},{"i":"zhang_miao","id":"zhang_miao","name":"장막","cz":"맹탁","f":"","y":184,"dy":null,"c":"chenliu","s":[55,66,64,66],"m":[52,66,64],"ap":"BCCC","af":46,"t":"B"},{"i":"zhang_chao","id":"zhang_chao","name":"장초","cz":"","f":"","y":184,"dy":null,"c":"chenliu","s":[58,60,58,56],"m":[48,64,60],"ap":"BCCC","af":44,"t":"C"},{"i":"wang_kuang","id":"wang_kuang","name":"왕광","cz":"","f":"","y":184,"dy":null,"c":"henei","s":[64,47,53,50],"m":[50,64,52],"ap":"BBCC","af":42,"t":"C"},{"i":"han_fu","id":"han_fu","name":"한복","cz":"문절","f":"","y":184,"dy":null,"c":"ye","s":[35,55,53,44],"m":[40,54,50],"ap":"CCCC","af":38,"t":"C"},{"i":"liu_dai","id":"liu_dai","name":"유대","cz":"","f":"","y":184,"dy":null,"c":"puyang","s":[58,59,51,52],"m":[52,62,54],"ap":"BBCC","af":46,"t":"C"},{"i":"kong_rong","id":"kong_rong","name":"공융","cz":"문거","f":"","y":184,"dy":null,"c":"beihai","s":[25,78,70,76],"m":[30,60,88],"ap":"CCCC","af":56,"t":"B"},{"i":"qiao_mao","id":"qiao_mao","name":"교모","cz":"","f":"","y":184,"dy":null,"c":"puyang","s":[56,53,61,52],"m":[50,62,56],"ap":"BBCC","af":44,"t":"C"},{"i":"kong_zhou","id":"kong_zhou","name":"공주","cz":"","f":"","y":184,"dy":null,"c":"yingchuan","s":[40,60,62,52],"m":[46,60,58],"ap":"CCCC","af":48,"t":"C"},{"i":"cheng_lian","id":"cheng_lian","name":"성렴","cz":"","f":"","y":184,"dy":null,"c":"langya","s":[68,41,41,44],"m":[55,66,40],"ap":"ABBC","af":50,"t":"C"},{"i":"hou_cheng","id":"hou_cheng","name":"후성","cz":"","f":"","y":184,"dy":null,"c":"hedong","s":[66,39,41,42],"m":[60,64,32],"ap":"ABBC","af":40,"t":"C","cr":[[194,"lu_bu"],[199,"cao_cao"]]},{"i":"cao_pi","id":"cao_pi","name":"조비","cz":"자환","f":"cao_cao","y":211,"dy":226,"c":"ye","s":[60,82,86,72],"m":[88,72,38],"ap":"BBBB","af":50,"t":"A"},{"i":"cao_rui","id":"cao_rui","name":"조예","cz":"원중","f":"cao_cao","y":226,"dy":239,"c":"luoyang","s":[38,78,72,74],"m":[70,75,45],"ap":"BBBC","af":30,"t":"B"},{"i":"cao_zhang","id":"cao_zhang","name":"조창","cz":"자문","f":"cao_cao","y":215,"dy":223,"c":"ye","s":[88,52,44,60],"m":[62,84,50],"ap":"ASBC","af":50,"t":"B"},{"i":"cao_zhi","id":"cao_zhi","name":"조식","cz":"자건","f":"cao_cao","y":213,"dy":232,"c":"ye","s":[30,84,72,88],"m":[55,60,66],"ap":"CCCC","af":50,"t":"B"},{"i":"xiahou_shang","id":"xiahou_shang","name":"하후상","cz":"백인","f":"cao_cao","y":206,"dy":225,"c":"qiao","s":[76,66,58,62],"m":[58,74,52],"ap":"ABBC","af":50,"t":"B"},{"i":"cao_ang","id":"cao_ang","name":"조앙","cz":"자수","f":"cao_cao","y":196,"dy":197,"c":"xuchang","s":[66,53,55,64],"m":[50,76,60],"ap":"BBCC","af":50,"t":"C"},{"i":"dong_zhao","id":"dong_zhao","name":"동소","cz":"공인","f":"cao_cao","y":196,"dy":236,"c":"xuchang","s":[26,75,87,66],"m":[64,58,44],"ap":"CCCC","af":50,"t":"B"},{"i":"liu_ye2","id":"liu_ye2","name":"유복","cz":"원영","f":"cao_cao","y":200,"dy":208,"c":"hefei","s":[34,67,87,62],"m":[48,60,62],"ap":"CCCC","af":50,"t":"C"},{"i":"du_ji","id":"du_ji","name":"두기","cz":"백후","f":"cao_cao","y":205,"dy":224,"c":"hedong","s":[30,66,90,60],"m":[44,58,66],"ap":"CCCC","af":50,"t":"C"},{"i":"yang_xiu","id":"yang_xiu","name":"양수","cz":"덕조","f":"cao_cao","y":210,"dy":219,"c":"xuchang","s":[22,87,57,70],"m":[70,50,40],"ap":"CCCC","af":50,"t":"C"},{"i":"xin_pi","id":"xin_pi","name":"신비","cz":"좌치","f":"cao_cao","y":204,"dy":235,"c":"ye","s":[32,75,79,64],"m":[50,60,64],"ap":"CCCC","af":50,"t":"B"},{"i":"li_tong","id":"li_tong","name":"이통","cz":"문달","f":"cao_cao","y":199,"dy":209,"c":"runan","s":[76,49,57,58],"m":[52,78,56],"ap":"ABCC","af":50,"t":"C"},{"i":"zhu_ling","id":"zhu_ling","name":"주령","cz":"문박","f":"cao_cao","y":194,"dy":null,"c":"chenliu","s":[74,53,51,54],"m":[50,74,52],"ap":"ABCC","af":50,"t":"C"},{"i":"hao_zhao","id":"hao_zhao","name":"학소","cz":"백도","f":"cao_cao","y":219,"dy":229,"c":"hanzhong","s":[72,70,60,58],"m":[42,86,62],"ap":"SBBC","af":50,"t":"B"},{"i":"wang_shuang","id":"wang_shuang","name":"왕쌍","cz":"","f":"cao_cao","y":228,"dy":228,"c":"tianshui","s":[82,33,37,44],"m":[56,76,44],"ap":"BABC","af":50,"t":"C"},{"i":"chen_tai","id":"chen_tai","name":"진태","cz":"현백","f":"cao_cao","y":235,"dy":260,"c":"changan","s":[70,80,70,66],"m":[50,72,64],"ap":"ABBC","af":50,"t":"B"},{"i":"yang_fu","id":"yang_fu","name":"양부","cz":"의산","f":"cao_cao","y":213,"dy":null,"c":"tianshui","s":[52,74,72,66],"m":[44,74,78],"ap":"BBCC","af":50,"t":"C"},{"i":"wang_ji","id":"wang_ji","name":"왕기","cz":"백여","f":"cao_cao","y":240,"dy":261,"c":"shouchun","s":[58,78,74,62],"m":[48,68,64],"ap":"BBBC","af":50,"t":"B"},{"i":"sima_shi","id":"sima_shi","name":"사마사","cz":"자원","f":"cao_cao","y":230,"dy":255,"c":"henei","s":[66,89,79,72],"m":[90,74,26],"ap":"BBBC","af":50,"t":"A"},{"i":"sima_zhao","id":"sima_zhao","name":"사마소","cz":"자상","f":"cao_cao","y":240,"dy":265,"c":"henei","s":[64,89,81,74],"m":[94,72,22],"ap":"BBBC","af":50,"t":"A"},{"i":"deng_zhong","id":"deng_zhong","name":"등충","cz":"","f":"cao_cao","y":255,"dy":264,"c":"tianshui","s":[72,57,35,50],"m":[46,74,58],"ap":"ABCC","af":50,"t":"C"},{"i":"guan_xing","id":"guan_xing","name":"관흥","cz":"안국","f":"liu_bei","y":219,"dy":null,"c":"chengdu","s":[78,62,54,66],"m":[46,80,74],"ap":"ABBC","af":50,"t":"B"},{"i":"zhang_bao2","id":"zhang_bao2","name":"장포","cz":"","f":"liu_bei","y":219,"dy":null,"c":"chengdu","s":[80,50,42,60],"m":[46,82,72],"ap":"ABCC","af":50,"t":"B"},{"i":"liu_feng","id":"liu_feng","name":"유봉","cz":"","f":"liu_bei","y":201,"dy":220,"c":"xinye","s":[74,59,45,56],"m":[70,70,42],"ap":"ABCC","af":50,"t":"C"},{"i":"wu_yi","id":"wu_yi","name":"오의","cz":"자원","f":"liu_zhang","y":212,"dy":237,"c":"chengdu","s":[70,62,60,62],"m":[48,70,60],"ap":"ABBC","af":50,"t":"B"},{"i":"wu_ban","id":"wu_ban","name":"오반","cz":"원웅","f":"liu_bei","y":219,"dy":null,"c":"chengdu","s":[70,49,53,58],"m":[46,72,60],"ap":"ABBC","af":50,"t":"C"},{"i":"zhang_yi","id":"zhang_yi","name":"장익","cz":"백공","f":"liu_bei","y":214,"dy":264,"c":"chengdu","s":[72,66,62,60],"m":[44,74,66],"ap":"ABBC","af":50,"t":"B"},{"i":"zhang_ni","id":"zhang_ni","name":"장의","cz":"백기","f":"liu_bei","y":218,"dy":254,"c":"yuesui","s":[76,60,54,58],"m":[46,78,64],"ap":"ABBC","af":50,"t":"B"},{"i":"ma_zhong2","id":"ma_zhong2","name":"마충","cz":"덕신","f":"liu_bei","y":222,"dy":249,"c":"zangke","s":[68,70,72,64],"m":[42,72,70],"ap":"BBBC","af":50,"t":"B"},{"i":"fu_qian","id":"fu_qian","name":"부첨","cz":"","f":"liu_bei","y":244,"dy":263,"c":"hanzhong","s":[76,57,39,54],"m":[44,84,76],"ap":"ABCC","af":50,"t":"C"},{"i":"yang_yi","id":"yang_yi","name":"양의","cz":"위공","f":"liu_bei","y":219,"dy":235,"c":"chengdu","s":[24,74,72,44],"m":[76,54,36],"ap":"CCCC","af":50,"t":"C"},{"i":"deng_zhi","id":"deng_zhi","name":"등지","cz":"백묘","f":"liu_bei","y":223,"dy":251,"c":"chengdu","s":[50,75,75,74],"m":[42,66,72],"ap":"BBCC","af":50,"t":"B"},{"i":"li_hui","id":"li_hui","name":"이회","cz":"덕앙","f":"liu_zhang","y":214,"dy":234,"c":"yizhoujun","s":[58,74,76,68],"m":[44,68,66],"ap":"BBCC","af":50,"t":"B"},{"i":"xiang_chong","id":"xiang_chong","name":"향총","cz":"","f":"liu_bei","y":219,"dy":240,"c":"chengdu","s":[66,69,57,66],"m":[40,76,74],"ap":"ABBC","af":50,"t":"C"},{"i":"liu_ba","id":"liu_ba","name":"유파","cz":"자초","f":"liu_zhang","y":214,"dy":222,"c":"chengdu","s":[20,89,81,58],"m":[40,54,60],"ap":"CCCC","af":50,"t":"B"},{"i":"zhou_qun","id":"zhou_qun","name":"초주","cz":"윤남","f":"liu_bei","y":223,"dy":270,"c":"chengdu","s":[16,83,59,56],"m":[34,44,48],"ap":"CCCC","af":50,"t":"C"},{"i":"zhuge_zhan","id":"zhuge_zhan","name":"제갈첨","cz":"사원","f":"liu_bei","y":253,"dy":263,"c":"chengdu","s":[58,68,70,76],"m":[40,74,84],"ap":"BBCC","af":50,"t":"B"},{"i":"huo_jun","id":"huo_jun","name":"곽준","cz":"중막","f":"liu_bei","y":215,"dy":null,"c":"hanzhong","s":[70,60,62,58],"m":[42,82,70],"ap":"ABBC","af":50,"t":"C"},{"i":"wang_lian","id":"wang_lian","name":"왕련","cz":"문의","f":"liu_zhang","y":214,"dy":223,"c":"chengdu","s":[22,63,85,58],"m":[40,58,62],"ap":"CCCC","af":50,"t":"C"},{"i":"liao_li","id":"liao_li","name":"요립","cz":"공연","f":"liu_bei","y":209,"dy":null,"c":"changsha","s":[26,74,60,48],"m":[78,48,34],"ap":"CCCC","af":50,"t":"C"},{"i":"zong_yu","id":"zong_yu","name":"종예","cz":"덕염","f":"liu_bei","y":221,"dy":264,"c":"chengdu","s":[40,63,79,72],"m":[40,62,66],"ap":"CCCC","af":50,"t":"C"},{"i":"chen_dao","id":"chen_dao","name":"진도","cz":"숙지","f":"liu_bei","y":200,"dy":null,"c":"runan","s":[76,59,47,56],"m":[44,80,70],"ap":"ABBC","af":50,"t":"C"},{"i":"fei_shi","id":"fei_shi","name":"비시","cz":"공거","f":"liu_zhang","y":214,"dy":null,"c":"chengdu","s":[26,65,75,64],"m":[44,56,58],"ap":"CCCC","af":50,"t":"C"},{"i":"zhu_zhi","id":"zhu_zhi","name":"주치","cz":"군리","f":"sun_jian","y":190,"dy":224,"c":"wujun","s":[62,65,61,62],"m":[44,68,64],"ap":"BBCA","af":50,"t":"C"},{"i":"sun_shao","id":"sun_shao","name":"손소","cz":"공례","f":"sun_quan","y":200,"dy":null,"c":"jianye","s":[58,60,66,58],"m":[46,66,58],"ap":"BBCB","af":50,"t":"C"},{"i":"sun_huan","id":"sun_huan","name":"손환","cz":"숙무","f":"sun_quan","y":219,"dy":234,"c":"jianye","s":[64,59,49,56],"m":[48,70,56],"ap":"BBCA","af":50,"t":"C"},{"i":"quan_cong","id":"quan_cong","name":"전종","cz":"자황","f":"sun_quan","y":215,"dy":249,"c":"wujun","s":[64,66,64,62],"m":[56,66,54],"ap":"BBCA","af":50,"t":"B"},{"i":"lv_dai","id":"lv_dai","name":"여대","cz":"정공","f":"sun_quan","y":211,"dy":256,"c":"cangwu","s":[66,64,62,58],"m":[50,70,56],"ap":"BBCA","af":50,"t":"B"},{"i":"he_qi","id":"he_qi","name":"하제","cz":"공묘","f":"sun_quan","y":200,"dy":227,"c":"kuaiji","s":[68,60,56,60],"m":[48,72,54],"ap":"BBCA","af":50,"t":"C"},{"i":"dong_xi","id":"dong_xi","name":"동습","cz":"원대","f":"sun_quan","y":200,"dy":213,"c":"yuzhang","s":[70,39,45,50],"m":[44,78,58],"ap":"BBCA","af":50,"t":"C"},{"i":"ling_cao","id":"ling_cao","name":"능조","cz":"","f":"sun_ce","y":195,"dy":203,"c":"wujun","s":[68,37,43,48],"m":[44,76,58],"ap":"BBCA","af":50,"t":"C"},{"i":"chen_biao","id":"chen_biao","name":"진표","cz":"문오","f":"sun_quan","y":215,"dy":237,"c":"danyang","s":[66,47,51,52],"m":[44,72,60],"ap":"BBCA","af":50,"t":"C"},{"i":"zhu_ran2","id":"zhu_ran2","name":"주이","cz":"계문","f":"sun_quan","y":240,"dy":257,"c":"jianye","s":[62,59,49,54],"m":[48,66,56],"ap":"BBCA","af":50,"t":"C"},{"i":"tang_zi","id":"tang_zi","name":"당자","cz":"","f":"sun_quan","y":250,"dy":null,"c":"jianye","s":[62,39,41,44],"m":[46,68,52],"ap":"BBCA","af":50,"t":"C"},{"i":"ding_feng2","id":"ding_feng2","name":"정봉제","cz":"","f":"sun_quan","y":252,"dy":null,"c":"jianye","s":[58,45,27,40],"m":[44,64,50],"ap":"BBCA","af":50,"t":"C"},{"i":"gan_ze","id":"gan_ze","name":"감택","cz":"덕윤","f":"sun_quan","y":208,"dy":243,"c":"kuaiji","s":[18,65,71,56],"m":[38,54,58],"ap":"CCCB","af":50,"t":"C"},{"i":"xue_zong","id":"xue_zong","name":"설종","cz":"경문","f":"sun_quan","y":210,"dy":243,"c":"jianye","s":[16,61,73,56],"m":[38,52,58],"ap":"CCCC","af":50,"t":"C"},{"i":"sun_yi","id":"sun_yi","name":"손익","cz":"숙필","f":"sun_quan","y":200,"dy":204,"c":"danyang","s":[66,53,39,50],"m":[58,66,44],"ap":"BBCB","af":50,"t":"C"},{"i":"wu_guotai","id":"wu_guotai","name":"오국태","cz":"","f":"sun_ce","y":195,"dy":null,"c":"wujun","s":[10,60,60,72],"m":[30,50,70],"ap":"CCCC","af":50,"t":"C"},{"i":"sun_shangxi","id":"sun_shangxi","name":"손상향","cz":"","f":"sun_quan","y":209,"dy":null,"c":"jianye","s":[62,57,35,66],"m":[40,70,58],"ap":"BBBB","af":50,"t":"C"},{"i":"xin_ping","id":"xin_ping","name":"신평","cz":"중치","f":"yuan_shao","y":195,"dy":204,"c":"ye","s":[26,61,69,52],"m":[44,54,58],"ap":"CCCC","af":50,"t":"C"},{"i":"chunyu_qiong","id":"chunyu_qiong","name":"순우경","cz":"중간","f":"yuan_shao","y":184,"dy":200,"c":"luoyang","s":[64,45,33,44],"m":[50,54,42],"ap":"BBCC","af":50,"t":"C"},{"i":"lv_kuang","id":"lv_kuang","name":"여광","cz":"","f":"yuan_shao","y":200,"dy":null,"c":"ye","s":[56,43,27,40],"m":[46,58,46],"ap":"BBCC","af":50,"t":"C"},{"i":"lv_xiang","id":"lv_xiang","name":"여상","cz":"","f":"yuan_shao","y":200,"dy":null,"c":"ye","s":[54,33,37,40],"m":[46,58,46],"ap":"BBCC","af":50,"t":"C"},{"i":"jiang_yiqu","id":"jiang_yiqu","name":"장의거","cz":"","f":"yuan_shao","y":195,"dy":null,"c":"zhongshan","s":[58,39,45,44],"m":[44,62,52],"ap":"BBCC","af":50,"t":"C"},{"i":"ma_yan","id":"ma_yan","name":"마연","cz":"","f":"yuan_shao","y":200,"dy":null,"c":"ye","s":[58,41,25,38],"m":[46,58,46],"ap":"BBCC","af":50,"t":"C"},{"i":"wei_xu","id":"wei_xu","name":"위속","cz":"","f":"dong_zhuo","y":194,"dy":null,"c":"puyang","s":[60,45,29,40],"m":[56,56,34],"ap":"BACC","af":50,"t":"C","cr":[[194,"lu_bu"],[199,"cao_cao"]]},{"i":"song_xian","id":"song_xian","name":"송헌","cz":"","f":"dong_zhuo","y":194,"dy":null,"c":"puyang","s":[58,33,37,38],"m":[56,54,32],"ap":"BACC","af":50,"t":"C","cr":[[194,"lu_bu"],[199,"cao_cao"]]},{"i":"hao_meng","id":"hao_meng","name":"학맹","cz":"","f":"dong_zhuo","y":194,"dy":196,"c":"xiapi","s":[58,29,33,36],"m":[60,52,28],"ap":"BACC","af":50,"t":"C"},{"i":"cao_xing","id":"cao_xing","name":"조성","cz":"","f":"dong_zhuo","y":196,"dy":null,"c":"xiapi","s":[62,31,33,36],"m":[50,58,38],"ap":"BBSC","af":50,"t":"C"},{"i":"liu_zong","id":"liu_zong","name":"유종","cz":"","f":"liu_biao","y":208,"dy":null,"c":"xiangyang","s":[18,53,45,52],"m":[34,40,54],"ap":"CCCC","af":50,"t":"C"},{"i":"cai_xun","id":"cai_xun","name":"채훈","cz":"","f":"liu_biao","y":200,"dy":null,"c":"xiangyang","s":[48,47,39,44],"m":[56,52,38],"ap":"BCCB","af":50,"t":"C"},{"i":"han_song","id":"han_song","name":"한숭","cz":"덕고","f":"liu_biao","y":195,"dy":null,"c":"xiangyang","s":[20,60,74,58],"m":[38,50,62],"ap":"CCCC","af":50,"t":"C"},{"i":"deng_yi","id":"deng_yi","name":"등의","cz":"","f":"liu_biao","y":200,"dy":null,"c":"jiangxia","s":[56,49,35,44],"m":[44,60,52],"ap":"BBCB","af":50,"t":"C"},{"i":"ma_xiu","id":"ma_xiu","name":"마휴","cz":"","f":"ma_teng","y":200,"dy":212,"c":"fufeng","s":[58,49,35,46],"m":[44,62,58],"ap":"BACC","af":50,"t":"C"},{"i":"ma_tie","id":"ma_tie","name":"마철","cz":"","f":"ma_teng","y":200,"dy":212,"c":"fufeng","s":[56,47,33,44],"m":[44,62,58],"ap":"BACC","af":50,"t":"C"},{"i":"yang_qiu","id":"yang_qiu","name":"양추","cz":"","f":"ma_teng","y":205,"dy":null,"c":"anding","s":[58,51,37,44],"m":[56,58,42],"ap":"BACC","af":50,"t":"C"},{"i":"hou_xuan","id":"hou_xuan","name":"후선","cz":"","f":"ma_teng","y":205,"dy":null,"c":"wuwei","s":[56,47,31,42],"m":[54,56,42],"ap":"BACC","af":50,"t":"C"},{"i":"cheng_yi","id":"cheng_yi","name":"성의","cz":"","f":"ma_teng","y":205,"dy":null,"c":"anding","s":[54,35,39,40],"m":[52,56,44],"ap":"BACC","af":50,"t":"C"},{"i":"yang_song","id":"yang_song","name":"양송","cz":"","f":"zhang_lu","y":200,"dy":215,"c":"hanzhong","s":[14,59,43,40],"m":[76,36,14],"ap":"CCCC","af":50,"t":"C"},{"i":"yang_ren","id":"yang_ren","name":"양임","cz":"","f":"zhang_lu","y":200,"dy":215,"c":"hanzhong","s":[62,51,33,44],"m":[46,64,54],"ap":"BBCC","af":50,"t":"C"},{"i":"yang_ang","id":"yang_ang","name":"양앙","cz":"","f":"zhang_lu","y":200,"dy":215,"c":"hanzhong","s":[58,37,41,42],"m":[46,62,52],"ap":"BBCC","af":50,"t":"C"},{"i":"dalai_dongzhu","id":"dalai_dongzhu","name":"대래동주","cz":"","f":"nanman","y":225,"dy":null,"c":"yongchang","s":[62,39,23,40],"m":[44,60,50],"ap":"BBCC","af":50,"t":"C"},{"i":"ahui_nan","id":"ahui_nan","name":"아회남","cz":"","f":"nanman","y":225,"dy":null,"c":"zangke","s":[58,37,21,38],"m":[46,58,46],"ap":"BBCC","af":50,"t":"C"},{"i":"dongtu_na","id":"dongtu_na","name":"동도나","cz":"","f":"nanman","y":225,"dy":null,"c":"yuesui","s":[56,37,21,38],"m":[50,56,42],"ap":"BBCC","af":50,"t":"C"},{"i":"liu_yao","id":"liu_yao","name":"유요","cz":"정례","f":"","y":193,"dy":198,"c":"shouchun","s":[36,49,63,56],"m":[52,50,56],"ap":"CCCB","af":50,"t":"C"},{"i":"yan_baihu","id":"yan_baihu","name":"엄백호","cz":"","f":"","y":195,"dy":197,"c":"wujun","s":[56,31,37,44],"m":[60,54,32],"ap":"BCCB","af":50,"t":"C"},{"i":"shi_xie","id":"shi_xie","name":"사섭","cz":"위언","f":"","y":190,"dy":226,"c":"jiaozhi","s":[30,60,78,64],"m":[46,50,54],"ap":"CCCB","af":50,"t":"C","cr":[[190,"shi_xie"]]},{"i":"wen_qin","id":"wen_qin","name":"문흠","cz":"중약","f":"cao_cao","y":240,"dy":257,"c":"shouchun","s":[76,49,33,48],"m":[70,66,36],"ap":"ABCC","af":50,"t":"C"},{"i":"wen_yang","id":"wen_yang","name":"문앙","cz":"차건","f":"cao_cao","y":255,"dy":291,"c":"shouchun","s":[88,50,40,54],"m":[60,80,48],"ap":"ASBC","af":50,"t":"B"},{"i":"guanqiu_jian","id":"guanqiu_jian","name":"관구검","cz":"중공","f":"cao_cao","y":238,"dy":255,"c":"youbeiping","s":[70,72,68,64],"m":[64,70,54],"ap":"ABBC","af":50,"t":"B"},{"i":"zhuge_dan","id":"zhuge_dan","name":"제갈탄","cz":"공휴","f":"cao_cao","y":240,"dy":258,"c":"shouchun","s":[66,70,66,66],"m":[72,68,48],"ap":"ABBC","af":50,"t":"B"},{"i":"wang_ling","id":"wang_ling","name":"왕릉","cz":"언운","f":"cao_cao","y":210,"dy":251,"c":"shouchun","s":[58,63,71,60],"m":[66,62,44],"ap":"BBCC","af":50,"t":"C"},{"i":"hu_zun","id":"hu_zun","name":"호준","cz":"","f":"cao_cao","y":228,"dy":null,"c":"changan","s":[68,59,41,52],"m":[46,70,58],"ap":"ABCC","af":50,"t":"C"},{"i":"jian_zhao","id":"jian_zhao","name":"견초","cz":"자경","f":"cao_cao","y":200,"dy":242,"c":"youbeiping","s":[62,71,59,58],"m":[44,68,62],"ap":"ABCC","af":50,"t":"C"},{"i":"zhang_ji3","id":"zhang_ji3","name":"장기","cz":"덕용","f":"cao_cao","y":205,"dy":223,"c":"fengyi","s":[50,72,76,62],"m":[44,62,64],"ap":"BBCC","af":50,"t":"B"},{"i":"su_ze","id":"su_ze","name":"소칙","cz":"문사","f":"cao_cao","y":213,"dy":224,"c":"jincheng","s":[60,61,71,58],"m":[44,68,64],"ap":"ABCC","af":50,"t":"C"},{"i":"xu_miao","id":"xu_miao","name":"서막","cz":"경산","f":"cao_cao","y":205,"dy":249,"c":"wuwei","s":[42,63,77,58],"m":[40,60,66],"ap":"BBCC","af":50,"t":"C"},{"i":"sima_fu","id":"sima_fu","name":"사마부","cz":"숙달","f":"cao_cao","y":220,"dy":272,"c":"henei","s":[34,69,81,64],"m":[46,58,72],"ap":"CCCC","af":50,"t":"C"},{"i":"sima_lang","id":"sima_lang","name":"사마랑","cz":"백달","f":"cao_cao","y":194,"dy":217,"c":"henei","s":[36,74,72,62],"m":[46,58,66],"ap":"CCCC","af":50,"t":"C"},{"i":"chen_jiao","id":"chen_jiao","name":"진교","cz":"계필","f":"cao_cao","y":200,"dy":237,"c":"guangling","s":[30,65,83,60],"m":[44,58,62],"ap":"CCCC","af":50,"t":"C"},{"i":"cui_yan","id":"cui_yan","name":"최염","cz":"계규","f":"yuan_shao","y":195,"dy":216,"c":"qinghe","s":[40,67,83,72],"m":[38,60,80],"ap":"CCCC","af":50,"t":"B"},{"i":"bing_yuan","id":"bing_yuan","name":"병원","cz":"근구","f":"cao_cao","y":200,"dy":null,"c":"beihai","s":[24,67,73,62],"m":[34,54,74],"ap":"CCCC","af":50,"t":"C"},{"i":"guan_ning","id":"guan_ning","name":"관녕","cz":"유안","f":"","y":190,"dy":241,"c":"liaodong","s":[16,75,65,66],"m":[20,48,86],"ap":"CCCC","af":50,"t":"C"},{"i":"lu_yu","id":"lu_yu","name":"노육","cz":"자가","f":"cao_cao","y":215,"dy":255,"c":"zhuojun","s":[26,65,81,60],"m":[40,56,68],"ap":"CCCC","af":50,"t":"C"},{"i":"gao_rou","id":"gao_rou","name":"고유","cz":"문혜","f":"cao_cao","y":205,"dy":263,"c":"chenliu","s":[28,63,83,58],"m":[40,56,70],"ap":"CCCC","af":50,"t":"C"},{"i":"liu_fang","id":"liu_fang","name":"유방","cz":"자기","f":"cao_cao","y":205,"dy":250,"c":"zhuojun","s":[22,61,77,56],"m":[56,52,44],"ap":"CCCC","af":50,"t":"C"},{"i":"sun_zi","id":"sun_zi","name":"손자","cz":"언룡","f":"cao_cao","y":210,"dy":null,"c":"taiyuan","s":[22,61,77,56],"m":[56,52,44],"ap":"CCCC","af":50,"t":"C"},{"i":"he_yan","id":"he_yan","name":"하안","cz":"평숙","f":"cao_cao","y":240,"dy":249,"c":"luoyang","s":[18,73,51,66],"m":[72,44,30],"ap":"CCCC","af":50,"t":"C"},{"i":"huan_fan","id":"huan_fan","name":"환범","cz":"원칙","f":"cao_cao","y":230,"dy":249,"c":"qiao","s":[24,69,71,58],"m":[50,54,58],"ap":"CCCC","af":50,"t":"C"},{"i":"lv_qian","id":"lv_qian","name":"여건","cz":"자각","f":"cao_cao","y":195,"dy":null,"c":"taishan","s":[66,53,59,54],"m":[44,68,58],"ap":"ABCC","af":50,"t":"C"},{"i":"shi_huan","id":"shi_huan","name":"사환","cz":"원백","f":"cao_cao","y":196,"dy":null,"c":"chenliu","s":[64,59,47,52],"m":[44,68,56],"ap":"ABCC","af":50,"t":"C"},{"i":"zang_ai","id":"zang_ai","name":"장애","cz":"","f":"cao_cao","y":250,"dy":null,"c":"tianshui","s":[66,55,37,48],"m":[46,68,54],"ap":"ABCC","af":50,"t":"C"},{"i":"wang_jing","id":"wang_jing","name":"왕경","cz":"언위","f":"cao_cao","y":250,"dy":260,"c":"tianshui","s":[52,53,65,54],"m":[42,60,58],"ap":"BBCC","af":50,"t":"C"},{"i":"chen_zhi","id":"chen_zhi","name":"진지","cz":"봉종","f":"liu_bei","y":230,"dy":258,"c":"chengdu","s":[22,74,62,60],"m":[68,50,38],"ap":"CCCC","af":50,"t":"C"},{"i":"dong_yun","id":"dong_yun","name":"동윤","cz":"휴소","f":"liu_bei","y":221,"dy":246,"c":"chengdu","s":[24,67,85,66],"m":[34,58,80],"ap":"CCCC","af":50,"t":"B"},{"i":"guo_youzhi","id":"guo_youzhi","name":"곽유지","cz":"","f":"liu_bei","y":223,"dy":null,"c":"chengdu","s":[22,60,74,56],"m":[38,54,66],"ap":"CCCC","af":50,"t":"C"},{"i":"huang_hao","id":"huang_hao","name":"황호","cz":"","f":"liu_bei","y":240,"dy":null,"c":"chengdu","s":[10,59,39,50],"m":[84,30,10],"ap":"CCCC","af":50,"t":"C"},{"i":"yan_yu","id":"yan_yu","name":"염우","cz":"문평","f":"liu_bei","y":219,"dy":null,"c":"chengdu","s":[58,55,43,50],"m":[58,58,44],"ap":"BBCC","af":50,"t":"C"},{"i":"liu_yan2","id":"liu_yan2","name":"유염","cz":"위석","f":"liu_bei","y":214,"dy":null,"c":"chengdu","s":[30,65,51,62],"m":[62,48,38],"ap":"CCCC","af":50,"t":"C"},{"i":"du_qiong","id":"du_qiong","name":"두경","cz":"백유","f":"liu_zhang","y":214,"dy":250,"c":"chengdu","s":[16,61,69,52],"m":[32,46,58],"ap":"CCCC","af":50,"t":"C"},{"i":"xi_zheng","id":"xi_zheng","name":"극정","cz":"영선","f":"liu_bei","y":240,"dy":278,"c":"chengdu","s":[18,74,62,56],"m":[36,52,64],"ap":"CCCC","af":50,"t":"C"},{"i":"li_fu","id":"li_fu","name":"이복","cz":"손덕","f":"liu_bei","y":214,"dy":null,"c":"mianzhu","s":[24,60,70,54],"m":[40,54,62],"ap":"CCCC","af":50,"t":"C"},{"i":"shang_lang","id":"shang_lang","name":"상랑","cz":"거달","f":"liu_bei","y":209,"dy":247,"c":"xiangyang","s":[26,60,70,56],"m":[46,54,58],"ap":"CCCC","af":50,"t":"C"},{"i":"liu_min","id":"liu_min","name":"유민","cz":"","f":"liu_bei","y":244,"dy":null,"c":"hanzhong","s":[62,57,41,48],"m":[42,68,60],"ap":"ABCC","af":50,"t":"C"},{"i":"wang_han","id":"wang_han","name":"왕함","cz":"","f":"liu_bei","y":228,"dy":null,"c":"chengdu","s":[58,49,33,44],"m":[42,66,58],"ap":"ABCC","af":50,"t":"C"},{"i":"jiang_shu","id":"jiang_shu","name":"장서","cz":"","f":"liu_bei","y":250,"dy":null,"c":"hanzhong","s":[56,41,47,44],"m":[58,50,36],"ap":"ABCC","af":50,"t":"C"},{"i":"fu_rong","id":"fu_rong","name":"부융","cz":"","f":"liu_bei","y":221,"dy":222,"c":"yongan","s":[70,39,43,46],"m":[42,80,72],"ap":"ABCC","af":50,"t":"C"},{"i":"lu_kang","id":"lu_kang","name":"육항","cz":"유절","f":"sun_quan","y":246,"dy":274,"c":"jiangling","s":[74,84,78,74],"m":[46,76,72],"ap":"ABBS","af":50,"t":"A"},{"i":"zhuge_ke","id":"zhuge_ke","name":"제갈각","cz":"원손","f":"sun_quan","y":230,"dy":253,"c":"jianye","s":[56,88,64,68],"m":[88,64,32],"ap":"BBCA","af":50,"t":"B"},{"i":"sun_jun","id":"sun_jun","name":"손준","cz":"자원","f":"sun_quan","y":245,"dy":256,"c":"jianye","s":[62,53,53,54],"m":[88,58,18],"ap":"BBCA","af":50,"t":"C"},{"i":"sun_chen","id":"sun_chen","name":"손침","cz":"자통","f":"sun_quan","y":253,"dy":258,"c":"jianye","s":[60,59,39,48],"m":[92,56,12],"ap":"BBCA","af":50,"t":"C"},{"i":"deng_yin","id":"deng_yin","name":"등윤","cz":"자소","f":"sun_quan","y":240,"dy":256,"c":"jianye","s":[42,69,61,60],"m":[46,58,62],"ap":"CCCB","af":50,"t":"C"},{"i":"lv_ju","id":"lv_ju","name":"여거","cz":"세의","f":"sun_quan","y":240,"dy":256,"c":"jianye","s":[64,60,54,56],"m":[48,68,60],"ap":"BBCA","af":50,"t":"C"},{"i":"liu_zuan","id":"liu_zuan","name":"유찬","cz":"","f":"sun_quan","y":250,"dy":null,"c":"jianye","s":[62,51,35,46],"m":[46,66,54],"ap":"BBCA","af":50,"t":"C"},{"i":"zhu_ji","id":"zhu_ji","name":"주적","cz":"","f":"sun_quan","y":245,"dy":null,"c":"jianye","s":[64,55,39,48],"m":[46,68,56],"ap":"BBCA","af":50,"t":"C"},{"i":"lu_kai","id":"lu_kai","name":"육개","cz":"경풍","f":"sun_quan","y":250,"dy":269,"c":"jianye","s":[46,63,79,64],"m":[38,60,74],"ap":"CCCB","af":50,"t":"C"},{"i":"hua_he","id":"hua_he","name":"화핵","cz":"영선","f":"sun_quan","y":245,"dy":278,"c":"jianye","s":[18,63,73,56],"m":[34,52,66],"ap":"CCCB","af":50,"t":"C"},{"i":"wan_yu","id":"wan_yu","name":"만욱","cz":"","f":"sun_quan","y":250,"dy":null,"c":"jianye","s":[24,67,55,52],"m":[46,50,54],"ap":"CCCB","af":50,"t":"C"},{"i":"sun_hao","id":"sun_hao","name":"손호","cz":"원종","f":"sun_quan","y":264,"dy":284,"c":"jianye","s":[44,57,35,48],"m":[90,44,10],"ap":"CCCB","af":50,"t":"C"},{"i":"gongsun_du","id":"gongsun_du","name":"공손도","cz":"승제","f":"","y":190,"dy":204,"c":"liaodong","s":[58,69,61,60],"m":[78,60,32],"ap":"BBCC","af":50,"t":"C","cr":[[190,"gongsun_du"]]},{"i":"gongsun_kang","id":"gongsun_kang","name":"공손강","cz":"","f":"","y":204,"dy":null,"c":"liaodong","s":[60,69,57,58],"m":[72,62,36],"ap":"BBCC","af":50,"t":"C","cr":[[204,"gongsun_du"]]},{"i":"gongsun_gong","id":"gongsun_gong","name":"공손공","cz":"","f":"","y":221,"dy":null,"c":"liaodong","s":[48,57,47,48],"m":[56,52,40],"ap":"BBCC","af":50,"t":"C"},{"i":"gongsun_yuan","id":"gongsun_yuan","name":"공손연","cz":"문의","f":"","y":228,"dy":238,"c":"liaodong","s":[56,59,47,52],"m":[86,58,18],"ap":"BBCC","af":50,"t":"C","cr":[[228,"gongsun_du"]]},{"i":"ta_dun","id":"ta_dun","name":"답돈","cz":"","f":"","y":195,"dy":207,"c":"youbeiping","s":[70,45,29,46],"m":[66,70,30],"ap":"BSCC","af":50,"t":"C"},{"i":"lou_ban","id":"lou_ban","name":"누반","cz":"","f":"","y":200,"dy":null,"c":"yuyang","s":[62,31,35,42],"m":[58,64,32],"ap":"BSCC","af":50,"t":"C"},{"i":"han_xuan","id":"han_xuan","name":"한현","cz":"","f":"liu_biao","y":200,"dy":209,"c":"changsha","s":[44,39,53,44],"m":[58,50,36],"ap":"BCCC","af":50,"t":"C"},{"i":"zhao_fan","id":"zhao_fan","name":"조범","cz":"","f":"liu_biao","y":200,"dy":null,"c":"guiyang","s":[38,45,57,50],"m":[50,46,44],"ap":"CCCC","af":50,"t":"C"},{"i":"liu_du","id":"liu_du","name":"유도","cz":"","f":"liu_biao","y":200,"dy":null,"c":"lingling","s":[36,39,53,44],"m":[48,44,44],"ap":"CCCC","af":50,"t":"C"},{"i":"jin_xuan","id":"jin_xuan","name":"금선","cz":"","f":"liu_biao","y":200,"dy":209,"c":"wuling","s":[50,35,49,42],"m":[54,52,38],"ap":"BCCC","af":50,"t":"C"},{"i":"gong_zhi","id":"gong_zhi","name":"공지","cz":"","f":"liu_biao","y":200,"dy":null,"c":"wuling","s":[40,59,51,50],"m":[40,50,58],"ap":"CCCC","af":50,"t":"C"},{"i":"chen_ying","id":"chen_ying","name":"진응","cz":"","f":"liu_biao","y":200,"dy":null,"c":"wuling","s":[52,33,41,40],"m":[52,54,40],"ap":"BCCC","af":50,"t":"C"},{"i":"bao_long","id":"bao_long","name":"포륭","cz":"","f":"liu_biao","y":200,"dy":null,"c":"wuling","s":[54,41,27,38],"m":[50,56,42],"ap":"BCCC","af":50,"t":"C"},{"i":"liu_xian","id":"liu_xian","name":"유현","cz":"","f":"liu_biao","y":200,"dy":null,"c":"lingling","s":[42,51,45,46],"m":[48,48,46],"ap":"CCCC","af":50,"t":"C"},{"i":"xu_you","id":"xu_you","name":"허유","cz":"자원","f":"yuan_shao","y":190,"dy":204,"c":"wan","s":[26,83,51,52],"m":[80,48,26],"ap":"CCCC","af":50,"t":"B"},{"i":"chen_lin","id":"chen_lin","name":"진림","cz":"공장","f":"yuan_shao","y":196,"dy":217,"c":"ye","s":[16,74,62,66],"m":[44,48,54],"ap":"CCCC","af":50,"t":"C"},{"i":"gao_gan","id":"gao_gan","name":"고간","cz":"원재","f":"yuan_shao","y":200,"dy":206,"c":"taiyuan","s":[62,51,57,52],"m":[66,60,40],"ap":"BBCC","af":50,"t":"C"},{"i":"guo_yuan","id":"guo_yuan","name":"곽원","cz":"","f":"yuan_shao","y":202,"dy":202,"c":"hedong","s":[60,51,33,44],"m":[58,58,42],"ap":"BBCC","af":50,"t":"C"},{"i":"yang_biao","id":"yang_biao","name":"양표","cz":"문선","f":"han","y":190,"dy":225,"c":"luoyang","s":[18,63,81,68],"m":[30,48,80],"ap":"CCCC","af":50,"t":"C"},{"i":"dong_cheng","id":"dong_cheng","name":"동승","cz":"","f":"han","y":195,"dy":200,"c":"changan","s":[56,45,57,54],"m":[60,58,66],"ap":"BBCC","af":50,"t":"C"},{"i":"fu_wan","id":"fu_wan","name":"복완","cz":"","f":"han","y":196,"dy":209,"c":"xuchang","s":[30,49,63,52],"m":[40,44,68],"ap":"CCCC","af":50,"t":"C"},{"i":"ji_ping","id":"ji_ping","name":"길평","cz":"칭평","f":"han","y":199,"dy":200,"c":"xuchang","s":[24,53,55,52],"m":[34,66,86],"ap":"CCCC","af":50,"t":"C"},{"i":"ma_riti","id":"ma_riti","name":"마일제","cz":"옹백","f":"han","y":190,"dy":194,"c":"changan","s":[20,60,72,58],"m":[36,46,66],"ap":"CCCC","af":50,"t":"C"},{"i":"zhong_ji","id":"zhong_ji","name":"종집","cz":"","f":"han","y":199,"dy":200,"c":"xuchang","s":[40,45,57,50],"m":[42,54,70],"ap":"CCCC","af":50,"t":"C"},{"i":"wang_zifu","id":"wang_zifu","name":"왕자복","cz":"","f":"han","y":199,"dy":200,"c":"xuchang","s":[46,41,51,46],"m":[44,54,70],"ap":"BCCC","af":50,"t":"C"},{"i":"liu_yan3","id":"liu_yan3","name":"유언","cz":"군랑","f":"","y":188,"dy":194,"c":"chengdu","s":[40,61,75,64],"m":[76,54,34],"ap":"CCCC","af":50,"t":"C"},{"i":"zhang_ying","id":"zhang_ying","name":"장영","cz":"","f":"","y":193,"dy":null,"c":"shouchun","s":[58,35,41,42],"m":[52,56,42],"ap":"BBCC","af":50,"t":"C"},{"i":"ze_rong","id":"ze_rong","name":"착융","cz":"","f":"","y":193,"dy":195,"c":"xiapi","s":[52,37,43,40],"m":[78,50,14],"ap":"BCCC","af":50,"t":"C"},{"i":"jia_kui","id":"jia_kui","name":"가규","cz":"양도","f":"cao_cao","y":198,"dy":228,"c":"hedong","s":[58,67,83,64],"m":[46,70,68],"ap":"BBCC","af":50,"t":"B"},{"i":"han_hao","id":"han_hao","name":"한호","cz":"원사","f":"cao_cao","y":192,"dy":null,"c":"henei","s":[68,60,68,58],"m":[42,74,66],"ap":"ABCC","af":50,"t":"C"},{"i":"du_xi","id":"du_xi","name":"두습","cz":"자서","f":"cao_cao","y":196,"dy":null,"c":"yingchuan","s":[42,63,79,58],"m":[42,62,64],"ap":"BBCC","af":50,"t":"C"},{"i":"zhao_yan","id":"zhao_yan","name":"조엄","cz":"백연","f":"cao_cao","y":196,"dy":245,"c":"yingchuan","s":[46,63,77,60],"m":[42,64,64],"ap":"BBCC","af":50,"t":"C"},{"i":"wen_hui","id":"wen_hui","name":"온회","cz":"만기","f":"cao_cao","y":200,"dy":224,"c":"taiyuan","s":[36,63,81,58],"m":[40,60,64],"ap":"CCCC","af":50,"t":"C"},{"i":"liang_xi","id":"liang_xi","name":"양습","cz":"자우","f":"cao_cao","y":200,"dy":230,"c":"chenliu","s":[40,61,81,58],"m":[40,62,64],"ap":"BCCC","af":50,"t":"C"},{"i":"wang_can","id":"wang_can","name":"왕찬","cz":"중선","f":"liu_biao","y":193,"dy":217,"c":"xiangyang","s":[14,67,69,68],"m":[40,48,58],"ap":"CCCC","af":50,"t":"C"},{"i":"xu_xuan","id":"xu_xuan","name":"서선","cz":"보견","f":"cao_cao","y":200,"dy":236,"c":"guangling","s":[30,61,79,56],"m":[42,58,62],"ap":"CCCC","af":50,"t":"C"},{"i":"guo_yuan2","id":"guo_yuan2","name":"국연","cz":"자니","f":"cao_cao","y":196,"dy":217,"c":"pingyuan","s":[32,63,81,56],"m":[36,58,68],"ap":"CCCC","af":50,"t":"C"},{"i":"wang_xiu","id":"wang_xiu","name":"왕수","cz":"숙치","f":"yuan_shao","y":196,"dy":null,"c":"beihai","s":[44,61,77,62],"m":[38,64,74],"ap":"BCCC","af":50,"t":"C"},{"i":"wei_ji","id":"wei_ji","name":"위기","cz":"백유","f":"cao_cao","y":200,"dy":229,"c":"hedong","s":[26,65,81,58],"m":[40,56,62],"ap":"CCCC","af":50,"t":"C"},{"i":"liu_shao","id":"liu_shao","name":"유소","cz":"공재","f":"cao_cao","y":208,"dy":null,"c":"handan","s":[24,67,77,56],"m":[38,56,62],"ap":"CCCC","af":50,"t":"C"},{"i":"gaotang_long","id":"gaotang_long","name":"고당융","cz":"승평","f":"cao_cao","y":215,"dy":237,"c":"taishan","s":[20,65,75,58],"m":[34,54,72],"ap":"CCCC","af":50,"t":"C"},{"i":"sun_li","id":"sun_li","name":"손례","cz":"덕달","f":"cao_cao","y":205,"dy":250,"c":"zhuojun","s":[66,61,69,58],"m":[42,74,70],"ap":"ABCC","af":50,"t":"C"},{"i":"wang_chang","id":"wang_chang","name":"왕창","cz":"문서","f":"cao_cao","y":220,"dy":259,"c":"taiyuan","s":[62,72,70,62],"m":[46,70,62],"ap":"ABBC","af":50,"t":"B"},{"i":"wang_guan","id":"wang_guan","name":"왕관","cz":"위대","f":"cao_cao","y":220,"dy":260,"c":"donghai","s":[28,61,79,56],"m":[38,58,66],"ap":"CCCC","af":50,"t":"C"},{"i":"du_shu","id":"du_shu","name":"두서","cz":"무백","f":"cao_cao","y":230,"dy":252,"c":"yingchuan","s":[24,63,75,54],"m":[38,56,66],"ap":"CCCC","af":50,"t":"C"},{"i":"xin_chang","id":"xin_chang","name":"신창","cz":"태옹","f":"cao_cao","y":240,"dy":null,"c":"yingchuan","s":[30,60,70,56],"m":[40,58,62],"ap":"CCCC","af":50,"t":"C"},{"i":"li_fu2","id":"li_fu2","name":"이부","cz":"자헌","f":"cao_cao","y":204,"dy":null,"c":"ye","s":[34,71,55,54],"m":[46,58,54],"ap":"CCCC","af":50,"t":"C"},{"i":"wang_zhong","id":"wang_zhong","name":"왕충","cz":"","f":"cao_cao","y":199,"dy":null,"c":"changan","s":[54,39,47,44],"m":[46,58,50],"ap":"BBCC","af":50,"t":"C"},{"i":"lu_zhao","id":"lu_zhao","name":"노초","cz":"","f":"cao_cao","y":200,"dy":null,"c":"ye","s":[58,41,47,44],"m":[44,64,54],"ap":"ABCC","af":50,"t":"C"},{"i":"cao_chong","id":"cao_chong","name":"조충","cz":"창서","f":"cao_cao","y":205,"dy":208,"c":"ye","s":[12,86,64,72],"m":[30,44,66],"ap":"CCCC","af":50,"t":"B"},{"i":"li_kan","id":"li_kan","name":"이감","cz":"","f":"ma_teng","y":205,"dy":211,"c":"fufeng","s":[56,35,39,40],"m":[54,58,42],"ap":"BACC","af":50,"t":"C"},{"i":"yi_ji","id":"yi_ji","name":"이적","cz":"기백","f":"liu_biao","y":200,"dy":null,"c":"xiangyang","s":[26,63,75,66],"m":[38,58,66],"ap":"CCCC","af":50,"t":"C","cr":[[209,"liu_bei"]]},{"i":"xiang_chong2","id":"xiang_chong2","name":"상총","cz":"","f":"liu_bei","y":219,"dy":240,"c":"chengdu","s":[64,65,53,60],"m":[38,76,72],"ap":"ABBC","af":50,"t":"C"},{"i":"lv_kai","id":"lv_kai","name":"여개","cz":"계평","f":"liu_bei","y":223,"dy":225,"c":"yongchang","s":[54,61,77,62],"m":[38,72,76],"ap":"BBCC","af":50,"t":"C"},{"i":"chen_shi","id":"chen_shi","name":"진식","cz":"","f":"liu_bei","y":215,"dy":null,"c":"hanzhong","s":[64,53,37,46],"m":[46,66,56],"ap":"ABCC","af":50,"t":"C"},{"i":"wu_lan","id":"wu_lan","name":"오란","cz":"","f":"liu_zhang","y":214,"dy":218,"c":"chengdu","s":[62,39,43,44],"m":[46,66,54],"ap":"ABCC","af":50,"t":"C"},{"i":"lei_tong","id":"lei_tong","name":"뇌동","cz":"","f":"liu_zhang","y":214,"dy":218,"c":"chengdu","s":[64,45,29,42],"m":[44,68,54],"ap":"ABCC","af":50,"t":"C"},{"i":"ma_miao","id":"ma_miao","name":"마막","cz":"","f":"liu_bei","y":250,"dy":null,"c":"yongan","s":[46,45,35,42],"m":[50,44,36],"ap":"BCCC","af":50,"t":"C"},{"i":"meng_guang","id":"meng_guang","name":"맹광","cz":"효유","f":"liu_bei","y":223,"dy":null,"c":"chengdu","s":[16,63,67,52],"m":[36,48,62],"ap":"CCCC","af":50,"t":"C"},{"i":"lai_min","id":"lai_min","name":"내민","cz":"경달","f":"liu_bei","y":214,"dy":261,"c":"chengdu","s":[18,60,64,50],"m":[40,46,58],"ap":"CCCC","af":50,"t":"C"},{"i":"yin_mo","id":"yin_mo","name":"윤묵","cz":"사잠","f":"liu_zhang","y":214,"dy":null,"c":"chengdu","s":[16,61,67,52],"m":[34,48,60],"ap":"CCCC","af":50,"t":"C"},{"i":"liu_ba2","id":"liu_ba2","name":"유반","cz":"","f":"liu_biao","y":200,"dy":null,"c":"changsha","s":[66,41,47,46],"m":[46,68,56],"ap":"ABCC","af":50,"t":"C"},{"i":"sun_jiao","id":"sun_jiao","name":"손교","cz":"숙랑","f":"sun_quan","y":208,"dy":219,"c":"jianye","s":[66,53,57,56],"m":[46,72,58],"ap":"BBCA","af":50,"t":"C"},{"i":"zhu_ju","id":"zhu_ju","name":"주거","cz":"자범","f":"sun_quan","y":225,"dy":250,"c":"wujun","s":[58,68,66,64],"m":[44,66,66],"ap":"BBCA","af":50,"t":"B"},{"i":"luo_tong","id":"luo_tong","name":"낙통","cz":"공서","f":"sun_quan","y":208,"dy":228,"c":"kuaiji","s":[50,63,77,64],"m":[40,64,70],"ap":"BBCA","af":50,"t":"C"},{"i":"wu_can","id":"wu_can","name":"오찬","cz":"공휴","f":"sun_quan","y":210,"dy":245,"c":"wujun","s":[30,61,73,58],"m":[38,58,70],"ap":"CCCB","af":50,"t":"C"},{"i":"pan_jun","id":"pan_jun","name":"반준","cz":"승명","f":"liu_biao","y":200,"dy":239,"c":"wuling","s":[56,67,81,64],"m":[50,66,52],"ap":"BBCA","af":50,"t":"B"},{"i":"zhongli_mu","id":"zhongli_mu","name":"종리목","cz":"자간","f":"sun_quan","y":245,"dy":null,"c":"kuaiji","s":[62,61,71,62],"m":[40,70,72],"ap":"BBCA","af":50,"t":"C"},{"i":"sun_ben","id":"sun_ben","name":"손분","cz":"백양","f":"sun_ce","y":195,"dy":null,"c":"yuzhang","s":[60,49,59,54],"m":[52,64,52],"ap":"BBCA","af":50,"t":"C"},{"i":"sun_fu","id":"sun_fu","name":"손보","cz":"국의","f":"sun_ce","y":196,"dy":null,"c":"danyang","s":[58,45,55,52],"m":[58,62,46],"ap":"BBCA","af":50,"t":"C"},{"i":"sun_he2","id":"sun_he2","name":"손하","cz":"백해","f":"sun_jian","y":190,"dy":204,"c":"wujun","s":[62,47,55,54],"m":[46,70,58],"ap":"BBCA","af":50,"t":"C"},{"i":"lu_ji","id":"lu_ji","name":"육적","cz":"공기","f":"sun_quan","y":205,"dy":219,"c":"wujun","s":[14,74,60,56],"m":[32,46,66],"ap":"CCCB","af":50,"t":"C"},{"i":"yan_jun","id":"yan_jun","name":"엄준","cz":"만재","f":"sun_quan","y":208,"dy":null,"c":"guangling","s":[16,63,67,54],"m":[34,48,62],"ap":"CCCB","af":50,"t":"C"},{"i":"cheng_bing","id":"cheng_bing","name":"정병","cz":"덕추","f":"sun_quan","y":210,"dy":null,"c":"jianye","s":[14,61,65,52],"m":[32,46,62],"ap":"CCCB","af":50,"t":"C"},{"i":"zhang_cheng2","id":"zhang_cheng2","name":"장승","cz":"중사","f":"sun_quan","y":215,"dy":244,"c":"jianye","s":[42,63,75,60],"m":[40,60,66],"ap":"CCCB","af":50,"t":"C"},{"i":"zhang_xiu2","id":"zhang_xiu2","name":"장휴","cz":"숙사","f":"sun_quan","y":235,"dy":245,"c":"jianye","s":[36,69,57,56],"m":[46,56,58],"ap":"CCCB","af":50,"t":"C"},{"i":"zhang_yan2","id":"zhang_yan2","name":"장엄","cz":"자절","f":"sun_quan","y":250,"dy":266,"c":"jianye","s":[22,61,69,54],"m":[34,50,62],"ap":"CCCB","af":50,"t":"C"},{"i":"zang_hong","id":"zang_hong","name":"장홍","cz":"자원","f":"yuan_shao","y":190,"dy":195,"c":"guangling","s":[52,73,61,66],"m":[40,74,82],"ap":"BBCC","af":50,"t":"C"},{"i":"liu_yu","id":"liu_yu","name":"유우","cz":"백안","f":"","y":188,"dy":193,"c":"ji","s":[30,61,83,74],"m":[24,52,86],"ap":"CCCC","af":50,"t":"B"},{"i":"yan_rou","id":"yan_rou","name":"염유","cz":"","f":"","y":193,"dy":null,"c":"yuyang","s":[62,65,51,58],"m":[46,66,58],"ap":"BSCC","af":50,"t":"C"},{"i":"tian_chou","id":"tian_chou","name":"전주","cz":"자태","f":"","y":193,"dy":214,"c":"youbeiping","s":[54,65,77,66],"m":[30,66,80],"ap":"BBCC","af":50,"t":"B"},{"i":"gongsun_fan","id":"gongsun_fan","name":"공손범","cz":"","f":"gongsun_zan","y":192,"dy":null,"c":"bohai","s":[58,49,37,46],"m":[50,62,50],"ap":"BACC","af":50,"t":"C"},{"i":"gongsun_yue","id":"gongsun_yue","name":"공손월","cz":"","f":"gongsun_zan","y":191,"dy":191,"c":"ji","s":[58,47,35,44],"m":[48,64,52],"ap":"BACC","af":50,"t":"C"},{"i":"li_su","id":"li_su","name":"이숙","cz":"","f":"dong_zhuo","y":189,"dy":192,"c":"luoyang","s":[58,59,39,50],"m":[70,54,26],"ap":"BACC","af":50,"t":"C"},{"i":"yang_feng","id":"yang_feng","name":"양봉","cz":"","f":"dong_zhuo","y":195,"dy":197,"c":"hongnong","s":[60,39,45,44],"m":[58,58,44],"ap":"BBCC","af":50,"t":"C"},{"i":"duan_wei","id":"duan_wei","name":"단외","cz":"충명","f":"dong_zhuo","y":192,"dy":209,"c":"hongnong","s":[58,49,57,50],"m":[56,58,46],"ap":"BACC","af":50,"t":"C"},{"i":"yan_xing","id":"yan_xing","name":"염행","cz":"언명","f":"ma_teng","y":205,"dy":null,"c":"jincheng","s":[72,55,37,48],"m":[58,68,44],"ap":"BSCC","af":50,"t":"C"},{"i":"ma_zun","id":"ma_zun","name":"마준","cz":"","f":"cao_cao","y":225,"dy":null,"c":"tianshui","s":[44,43,57,46],"m":[46,50,48],"ap":"BBCC","af":50,"t":"C"},{"i":"jiang_xu","id":"jiang_xu","name":"강서","cz":"백혁","f":"cao_cao","y":213,"dy":null,"c":"tianshui","s":[58,69,55,58],"m":[42,70,72],"ap":"BBCC","af":50,"t":"C"},{"i":"yin_feng","id":"yin_feng","name":"윤봉","cz":"차증","f":"cao_cao","y":213,"dy":null,"c":"tianshui","s":[52,59,57,54],"m":[42,64,66],"ap":"BBCC","af":50,"t":"C"},{"i":"ma_wan","id":"ma_wan","name":"마완","cz":"","f":"ma_teng","y":205,"dy":null,"c":"fufeng","s":[54,43,27,38],"m":[52,56,42],"ap":"BACC","af":50,"t":"C"},{"i":"zhang_heng","id":"zhang_heng","name":"장횡","cz":"","f":"ma_teng","y":205,"dy":null,"c":"anding","s":[56,45,29,40],"m":[54,58,42],"ap":"BACC","af":50,"t":"C"},{"i":"pei_qian","id":"pei_qian","name":"배잠","cz":"문행","f":"liu_biao","y":200,"dy":244,"c":"xiangyang","s":[30,63,79,58],"m":[42,58,62],"ap":"CCCC","af":50,"t":"C"},{"i":"cai_zhong","id":"cai_zhong","name":"채중","cz":"","f":"liu_biao","y":205,"dy":null,"c":"xiangyang","s":[48,35,43,40],"m":[56,50,32],"ap":"BCCB","af":50,"t":"C"},{"i":"cai_he","id":"cai_he","name":"채화","cz":"","f":"liu_biao","y":205,"dy":null,"c":"xiangyang","s":[46,45,33,40],"m":[56,50,32],"ap":"BCCB","af":50,"t":"C"},{"i":"zhao_qi","id":"zhao_qi","name":"조기","cz":"태경","f":"han","y":190,"dy":201,"c":"changan","s":[16,65,77,62],"m":[28,48,80],"ap":"CCCC","af":50,"t":"C"},{"i":"zhao_wen","id":"zhao_wen","name":"조온","cz":"자유","f":"han","y":192,"dy":208,"c":"changan","s":[18,60,74,58],"m":[32,48,72],"ap":"CCCC","af":50,"t":"C"},{"i":"xun_shuang","id":"xun_shuang","name":"순상","cz":"자명","f":"han","y":189,"dy":190,"c":"yingchuan","s":[14,75,71,64],"m":[30,46,78],"ap":"CCCC","af":50,"t":"C"},{"i":"xun_yue","id":"xun_yue","name":"순열","cz":"중예","f":"han","y":196,"dy":209,"c":"yingchuan","s":[12,67,73,58],"m":[28,44,74],"ap":"CCCC","af":50,"t":"C"},{"i":"zheng_xuan","id":"zheng_xuan","name":"정현","cz":"강성","f":"","y":190,"dy":200,"c":"beihai","s":[10,75,69,70],"m":[18,42,84],"ap":"CCCC","af":50,"t":"B"},{"i":"guan_lu","id":"guan_lu","name":"관로","cz":"공명","f":"cao_cao","y":230,"dy":256,"c":"pingyuan","s":[10,85,43,58],"m":[26,44,60],"ap":"CCCC","af":50,"t":"C"},{"i":"zuo_ci","id":"zuo_ci","name":"좌자","cz":"원방","f":"","y":196,"dy":null,"c":"lujiang","s":[12,74,44,64],"m":[24,46,58],"ap":"CCCC","af":50,"t":"C"},{"i":"yu_ji","id":"yu_ji","name":"우길","cz":"","f":"","y":195,"dy":200,"c":"wujun","s":[10,74,42,72],"m":[26,44,62],"ap":"CCCC","af":50,"t":"C"},{"i":"mi_heng","id":"mi_heng","name":"예형","cz":"정평","f":"han","y":196,"dy":198,"c":"xuchang","s":[12,74,38,54],"m":[44,52,60],"ap":"CCCC","af":50,"t":"C"},{"i":"sima_hui","id":"sima_hui","name":"사마휘","cz":"덕조","f":"","y":195,"dy":208,"c":"xiangyang","s":[10,88,54,70],"m":[16,44,80],"ap":"CCCC","af":50,"t":"B"},{"i":"pang_degong","id":"pang_degong","name":"방덕공","cz":"","f":"","y":195,"dy":null,"c":"xiangyang","s":[10,85,51,66],"m":[14,42,82],"ap":"CCCC","af":50,"t":"C"},{"i":"zhong_fu","id":"zhong_fu","name":"종불","cz":"영백","f":"han","y":190,"dy":192,"c":"luoyang","s":[22,60,66,56],"m":[30,52,78],"ap":"CCCC","af":50,"t":"C"},{"i":"wang_yun2","id":"wang_yun2","name":"왕위","cz":"","f":"liu_biao","y":208,"dy":null,"c":"xiangyang","s":[40,49,57,48],"m":[44,58,66],"ap":"CCCC","af":50,"t":"C"},{"i":"ying_shao","id":"ying_shao","name":"응소","cz":"중원","f":"yuan_shao","y":190,"dy":null,"c":"runan","s":[20,73,65,56],"m":[36,50,64],"ap":"CCCC","af":50,"t":"C"},{"i":"yong_kai","id":"yong_kai","name":"옹개","cz":"","f":"nanman","y":223,"dy":225,"c":"yizhoujun","s":[56,57,41,52],"m":[76,58,24],"ap":"BBCC","af":50,"t":"C"},{"i":"gao_ding","id":"gao_ding","name":"고정","cz":"","f":"nanman","y":223,"dy":225,"c":"yuesui","s":[62,35,39,44],"m":[72,62,26],"ap":"BBCC","af":50,"t":"C"},{"i":"zhu_bao","id":"zhu_bao","name":"주포","cz":"","f":"nanman","y":223,"dy":225,"c":"zangke","s":[54,37,43,44],"m":[70,56,28],"ap":"BBCC","af":50,"t":"C"},{"i":"kebi_neng","id":"kebi_neng","name":"가비능","cz":"","f":"","y":220,"dy":235,"c":"daijun","s":[70,58,48,60],"m":[74,70,32],"ap":"BSCC","af":50,"t":"B"},{"i":"budu_gen","id":"budu_gen","name":"보도근","cz":"","f":"","y":218,"dy":233,"c":"yanmen","s":[62,53,37,50],"m":[62,62,38],"ap":"BSCC","af":50,"t":"C"},{"i":"mi_dang","id":"mi_dang","name":"미당","cz":"","f":"","y":229,"dy":null,"c":"jincheng","s":[60,41,25,42],"m":[58,60,36],"ap":"BSCC","af":50,"t":"C"},{"i":"yue_ji","id":"yue_ji","name":"월길","cz":"","f":"","y":229,"dy":null,"c":"longxi","s":[64,37,21,40],"m":[56,64,34],"ap":"BSCC","af":50,"t":"C"},{"i":"cheli_ji","id":"cheli_ji","name":"철리길","cz":"","f":"","y":229,"dy":null,"c":"longxi","s":[58,45,31,46],"m":[58,58,38],"ap":"BSCC","af":50,"t":"C"},{"i":"mulu","id":"mulu","name":"목록대왕","cz":"","f":"nanman","y":225,"dy":null,"c":"yongchang","s":[66,41,23,44],"m":[48,66,44],"ap":"BBCC","af":50,"t":"C"},{"i":"e_huannan","id":"e_huannan","name":"악환","cz":"","f":"nanman","y":225,"dy":null,"c":"yuesui","s":[58,39,23,40],"m":[52,60,38],"ap":"BBCC","af":50,"t":"C"},{"i":"che_zhou","id":"che_zhou","name":"차주","cz":"","f":"cao_cao","y":199,"dy":199,"c":"xiapi","s":[50,49,41,44],"m":[48,54,46],"ap":"BBCC","af":50,"t":"C"},{"i":"chen_lan","id":"chen_lan","name":"진란","cz":"","f":"yuan_shu","y":197,"dy":209,"c":"lujiang","s":[56,37,41,42],"m":[64,56,32],"ap":"BBCC","af":50,"t":"C"},{"i":"lei_bo2","id":"lei_bo2","name":"뇌서","cz":"","f":"yuan_shu","y":197,"dy":209,"c":"lujiang","s":[54,35,39,40],"m":[62,54,32],"ap":"BBCC","af":50,"t":"C"},{"i":"liu_xun","id":"liu_xun","name":"유훈","cz":"자대","f":"yuan_shu","y":197,"dy":null,"c":"lujiang","s":[56,45,55,50],"m":[58,58,44],"ap":"BBCC","af":50,"t":"C"},{"i":"wu_jing","id":"wu_jing","name":"오경","cz":"","f":"sun_jian","y":190,"dy":203,"c":"danyang","s":[58,59,49,54],"m":[44,64,58],"ap":"BBCA","af":50,"t":"C"},{"i":"xu_gong","id":"xu_gong","name":"허공","cz":"","f":"","y":195,"dy":200,"c":"wujun","s":[44,53,47,48],"m":[50,50,48],"ap":"BCCB","af":50,"t":"C"},{"i":"wang_lang2","id":"wang_lang2","name":"왕랑진","cz":"","f":"","y":196,"dy":null,"c":"kuaiji","s":[40,41,55,46],"m":[46,50,50],"ap":"CCCB","af":50,"t":"C"},{"i":"hua_tuo","id":"hua_tuo","name":"화타","cz":"원화","f":"","y":196,"dy":208,"c":"qiao","s":[10,76,44,62],"m":[16,40,80],"ap":"CCCC","af":50,"t":"B"},{"i":"jinhuan_sanjie","id":"jinhuan_sanjie","name":"금환삼결","cz":"","f":"nanman","y":225,"dy":225,"c":"yizhoujun","s":[66,33,22,42],"m":[48,62,46],"ap":"BBCC","af":45,"t":"C"},{"i":"mangya_zhang","id":"mangya_zhang","name":"망아장","cz":"","f":"nanman","y":225,"dy":225,"c":"yizhoujun","s":[72,24,17,34],"m":[46,66,44],"ap":"ABCC","af":30,"t":"C"},{"i":"tu_an","id":"tu_an","name":"토안","cz":"","f":"nanman","y":225,"dy":225,"c":"yongchang","s":[70,18,15,30],"m":[44,70,42],"ap":"ACCC","af":22,"t":"C"},{"i":"xi_ni","id":"xi_ni","name":"해니","cz":"","f":"nanman","y":225,"dy":225,"c":"yongchang","s":[68,18,15,30],"m":[44,70,42],"ap":"ACCC","af":22,"t":"C"},{"i":"yang_feng_nanman","id":"yang_feng_nanman","name":"양봉","cz":"","f":"nanman","y":225,"dy":null,"c":"yuesui","s":[68,42,32,46],"m":[52,60,35],"ap":"BBCC","af":40,"t":"C"},{"i":"meng_jie","id":"meng_jie","name":"맹절","cz":"","f":"","y":225,"dy":null,"c":"yongchang","s":[15,78,72,70],"m":[8,62,92],"ap":"CCCC","af":35,"t":"B"}];
-const BT = {"BATTLE_TURN_LIMIT":15,"COMBO_SLOTS":3,"COMBO_SLOTS_GENIUS":4,"COMBO_SLOT_INT_THRESHOLD":90,"GRID_W":9,"GRID_H":6,"GATE_LANE":3,"DEPLOY_DEPTH":3,"MAX_UNITS":4,"MILITIA_UNITS":3,"FRENZY_IDLE_SLOTS":3,"FRENZY_MULT":2,"ATTACK_COEF":0.5,"GUARD_MULT":0.6,"IDLE_MULT":0.9,"AMBUSH_MULT":2.2,"ROUT_THRESHOLD":0.2,"ROUT_RETURN_RATE":0.5,"ROUT_ALLY_MORALE":-10,"ROUT_COMMANDER_MORALE":-20,"POW_BASE":0.2,"POW_INT_COEF":0.003,"DEATH_BASE":0.05,"DEATH_STR_COEF":0.0003,"WIN_MORALE":15,"LOSE_MORALE":-20,"STR_COEF_BASE":0.5,"STR_COEF_DIV":100,"MORALE_COEF_BASE":0.7,"MORALE_COEF_DIV":166,"APTITUDE_MULT":{"S":1.3,"A":1.15,"B":1,"C":0.8},"COUNTER_TYPE_MULT":{"advantage":1.15,"neutral":1,"disadvantage":0.87},"RANGED_MELEE_MULT":0.6,"TERRAIN_MULT":{"plain":1,"forest":1.1,"mountain":1.25,"river":1,"capital":1.3,"pass":1.5,"wall":1.2},"TYPE_TRIANGLE":{"infantry":"archer","cavalry":"infantry","archer":"cavalry"},"UNIT_SPECS":{"infantry":{"move":2,"range":1},"cavalry":{"move":3,"range":1},"archer":{"move":1,"range":2},"navy":{"move":2,"range":1,"waterMult":1,"landMult":0.85}},"NAVAL":{"PORT_TERRAIN":"river","PORT_EXTRA":["jianye","xiangyang","changsha","jiangzhou","yongan","qianwei"],"SWITCH_DRILL":-20},"MORALE_POOL_BASE":50,"MORALE_POOL_INT_DIV":2,"MORALE_POOL_CHA_DIV":4,"MORALE_POOL_REGEN":15,"CARD_RALLY_RESTORE":20,"HINT_ACCURACY_BASE":50,"HINT_ACCURACY_COEF":0.5,"ADVICE_ACC_BASE":45,"ADVICE_ACC_COEF":0.9,"ADVICE_ACC_MIN":25,"ADVICE_ACC_MAX":95,"HINT_TIERS":[{"minInt":90,"level":"reveal_two_with_target","n":3},{"minInt":75,"level":"reveal_one_full","n":2},{"minInt":60,"level":"reveal_one_type","n":2},{"minInt":40,"level":"reveal_one_type","n":1},{"minInt":0,"level":"none","n":0}],"DUEL_CHANCE":0.15,"DUEL_MIN_STR":70,"DUEL_MIN_MORALE":60,"DUEL_RANDOM_RANGE":15,"DUEL_WIN_MORALE":20,"DUEL_LOSE_MORALE":-25,"DUEL_LOSE_TROOPS":0.1,"DUEL_DEATH_CHANCE":0.03,"DUEL_REFUSE_MORALE":-10,"GATE_HP_COEF":75,"RAM_STR_COEF":25,"RAM_RANGE":3,"GATE_OPEN_MORALE":-25,"GATE_OPEN_SUPPLY_TURNS":1,"SUPPLY_TURNS_BASE":9,"SUPPLY_TURNS_INT_DIV":25,"SUPPLY_STARVE_MORALE":-10,"SUPPLY_LOW_TURNS":3,"SUPPLY_MAX_BASE":6,"SUPPLY_MAX_INT_COEF":0.12,"MORALE_HIT_COEF":100,"ARMY_BREAK_MORALE":25,"ARMY_BREAK_MIN_TURN":3};
+const BT = {"BATTLE_TURN_LIMIT":15,"COMBO_SLOTS":3,"COMBO_SLOTS_GENIUS":4,"COMBO_SLOT_INT_THRESHOLD":90,"GRID_W":9,"GRID_H":6,"GATE_LANE":3,"DEPLOY_DEPTH":3,"MAX_UNITS":4,"MILITIA_UNITS":3,"FRENZY_IDLE_SLOTS":3,"FRENZY_MULT":2,"ATTACK_COEF":0.5,"GUARD_MULT":0.6,"IDLE_MULT":0.9,"AMBUSH_MULT":2.2,"ROUT_THRESHOLD":0.2,"ROUT_RETURN_RATE":0.5,"ROUT_ALLY_MORALE":-10,"ROUT_COMMANDER_MORALE":-20,"POW_BASE":0.2,"POW_INT_COEF":0.003,"DEATH_BASE":0.05,"DEATH_STR_COEF":0.0003,"WIN_MORALE":15,"LOSE_MORALE":-20,"STR_COEF_BASE":0.5,"STR_COEF_DIV":100,"MORALE_COEF_BASE":0.7,"MORALE_COEF_DIV":166,"APTITUDE_MULT":{"S":1.3,"A":1.15,"B":1,"C":0.8},"COUNTER_TYPE_MULT":{"advantage":1.15,"neutral":1,"disadvantage":0.87},"RANGED_MELEE_MULT":0.6,"TERRAIN_MULT":{"plain":1,"forest":1.1,"mountain":1.25,"river":1,"capital":1.3,"pass":1.5,"wall":1.2},"TYPE_TRIANGLE":{"infantry":"archer","cavalry":"infantry","archer":"cavalry"},"UNIT_SPECS":{"infantry":{"move":2,"range":1},"cavalry":{"move":3,"range":1},"archer":{"move":1,"range":2},"navy":{"move":2,"range":1,"waterMult":1,"landMult":0.85}},"NAVAL":{"PORT_TERRAIN":"river","PORT_EXTRA":["jianye","xiangyang","changsha","jiangzhou","yongan","qianwei"],"SWITCH_DRILL":-20},"MORALE_POOL_BASE":50,"MORALE_POOL_INT_DIV":2,"MORALE_POOL_CHA_DIV":4,"MORALE_POOL_REGEN":15,"CARD_RALLY_RESTORE":20,"HINT_ACCURACY_BASE":50,"HINT_ACCURACY_COEF":0.5,"ADVICE_ACC_BASE":45,"ADVICE_ACC_COEF":0.9,"ADVICE_ACC_MIN":25,"ADVICE_ACC_MAX":95,"HINT_TIERS":[{"minInt":90,"level":"reveal_two_with_target","n":3},{"minInt":75,"level":"reveal_one_full","n":2},{"minInt":60,"level":"reveal_one_type","n":2},{"minInt":40,"level":"reveal_one_type","n":1},{"minInt":0,"level":"none","n":0}],"DUEL_CHANCE":0.15,"DUEL_MIN_STR":70,"DUEL_MIN_MORALE":60,"DUEL_RANDOM_RANGE":15,"DUEL_WIN_MORALE":20,"DUEL_LOSE_MORALE":-25,"DUEL_LOSE_TROOPS":0.1,"DUEL_DEATH_CHANCE":0.03,"DUEL_REFUSE_MORALE":-10,"GATE_HP_COEF":75,"RAM_STR_COEF":25,"RAM_RANGE":3,"GATE_OPEN_MORALE":-25,"WALL_DMG_AT":0.5,"GATE_CRIT_AT":0.35,"GATE_OPEN_SUPPLY_TURNS":1,"SUPPLY_TURNS_BASE":9,"SUPPLY_TURNS_INT_DIV":25,"SUPPLY_STARVE_MORALE":-10,"SUPPLY_LOW_TURNS":3,"SUPPLY_MAX_BASE":6,"SUPPLY_MAX_INT_COEF":0.12,"MORALE_HIT_COEF":100,"ARMY_BREAK_MORALE":25,"ARMY_BREAK_MIN_TURN":3};
 const RJ = {"lon":[89.5,128],"lat":[16.5,45.5],"w":1536,"h":1152,"pxW":384,"pxH":288};
 const FACT = {"han":{"n":"한 황실","from":184,"to":220,"su":"cao_cao","lords":[[184,"he_jin"],[189,"wang_yun"],[192,"yang_biao"]]},"yellow_turban":{"n":"황건적","from":184,"to":205,"su":null,"lords":[[184,"zhang_jiao"],[185,"zhang_yan"]]},"dong_zhuo":{"n":"동탁","from":184,"to":195,"su":null,"lords":[[189,"dong_zhuo"],[192,"li_jue"]]},"lu_bu":{"n":"여포","from":192,"to":198,"su":"cao_cao","lords":[[192,"lu_bu"]]},"yuan_shao":{"n":"원소","from":184,"to":207,"su":"cao_cao","lords":[[184,"yuan_shao"],[202,"yuan_shang"]]},"yuan_shu":{"n":"원술","from":184,"to":199,"su":"cao_cao","lords":[[190,"yuan_shu"]]},"gongsun_zan":{"n":"공손찬","from":184,"to":199,"su":"yuan_shao","lords":[[184,"gongsun_zan"]]},"tao_qian":{"n":"도겸","from":184,"to":194,"su":"liu_bei","lords":[[184,"tao_qian"]]},"liu_biao":{"n":"유표","from":190,"to":208,"su":"cao_cao","lords":[[190,"liu_biao"]]},"liu_zhang":{"n":"유장","from":194,"to":214,"su":"liu_bei","lords":[[194,"liu_zhang"]]},"zhang_lu":{"n":"장로","from":191,"to":215,"su":"cao_cao","lords":[[191,"zhang_lu"]]},"ma_teng":{"n":"마등","from":184,"to":211,"su":"cao_cao","lords":[[190,"ma_teng"],[208,"ma_chao"]]},"sun_jian":{"n":"손견","from":184,"to":191,"su":"sun_ce","lords":[[184,"sun_jian"]]},"sun_ce":{"n":"손책","from":195,"to":199,"su":"sun_quan","lords":[[195,"sun_ce"]]},"sun_quan":{"n":"손권","from":200,"to":null,"su":null,"lords":[[200,"sun_quan"]],"era":[[200,"손권"],[229,"오"]]},"cao_cao":{"n":"조조","from":184,"to":null,"su":null,"lords":[[184,"cao_cao"],[220,"cao_pi"],[226,"cao_rui"],[249,"sima_yi"],[251,"sima_shi"],[255,"sima_zhao"]],"era":[[184,"조조"],[220,"위"]]},"liu_bei":{"n":"유비","from":184,"to":263,"su":null,"lords":[[184,"liu_bei"],[223,"liu_shan"]],"era":[[184,"유비"],[221,"촉한"]]},"nanman":{"n":"남만","from":184,"to":null,"su":null,"lords":[[225,"meng_huo"]]},"gongsun_du":{"n":"요동","from":190,"to":238,"su":"cao_cao","lords":[[190,"gongsun_du"],[204,"gongsun_kang"],[228,"gongsun_yuan"]]},"shi_xie":{"n":"교주","from":190,"to":226,"su":"sun_quan","lords":[[190,"shi_xie"]]}};
 const BOND = {"liu_bei":{"guan_yu":"brother","zhang_fei":"brother","liu_shan":"family"},"cao_cao":{"xiahou_dun":"clan","xiahou_yuan":"clan","cao_ren":"clan","cao_hong":"clan","cao_chun":"clan","cao_xiu":"clan","cao_zhen":"clan","xiahou_shang":"clan","cao_ang":"family","cao_pi":"family","cao_zhi":"family","cao_zhang":"family"},"sun_jian":{"sun_ce":"family","sun_quan":"family","sun_shangxi":"family"},"sun_ce":{"sun_quan":"family","sun_shangxi":"family"},"sun_quan":{"sun_shangxi":"family"},"ma_teng":{"ma_chao":"family","ma_xiu":"family","ma_tie":"family","ma_dai":"clan"},"ma_chao":{"ma_dai":"clan"},"yuan_shao":{"yuan_tan":"family","yuan_shang":"family"},"liu_biao":{"liu_qi":"family","liu_zong":"family"},"liu_yan3":{"liu_zhang":"family"},"guan_yu":{"guan_ping":"family","guan_xing":"family"}};
@@ -2500,6 +2468,23 @@ const G3_CLIP = () => ({
   피격:   { f:["idle1","hit","idle1"],                   hold:[G3_WIND + 120,220,0] },   // G3_WIND+120 = 공격의 타격 순간(atk2 가 뜨는 때)
   무너짐: { f:["fall1","fall2","fall3"],                 hold:[140,180,0] },
 });
+/* 🔥 **메탈슬러그 96px 17프레임 (docs/29 §23 · 보병·궁병·수군 도보만)** — 14프레임 G3 와 **같은 길**(`UNIT_ART.g3` · `g3Frame` 키 치환)을 쓰되 규격이 다르다:
+   칸 **144×120** · 발 피벗 (72,114) · 인물 키 96px · 키 4색 = 마젠타 `#4a0a4a #8a1a8a #d030d0 #ff80ff`(진영색 램프 `g3Ramp` 가 이 네 칸을 갈아 낸다).
+   시트 `assets/unit/ms96/<병종>.png` + `_atlas.json` 은 `node tools/install_ms96.mjs` 가 AIGen\1028 에서 들인다(내용을 x −4 옮겨 발 가운데를 칸 가운데 72 로 — 이펙트 좌표는 마스터 −4).
+   박자(ms)는 각 병종 `timings.json` 그대로: 대기 400/450 ×2 · 공격 6프레임 + 마지막 300 홀드 · 피격 140 · 방어 · 쓰러짐 120/160/(남음). **이동만** 한 칸 슬라이드 `MOVE_MS`(단일 문)에 걸음 4프레임이 들어가게 `MOVE_MS/4` —
+   atlas 의 120×4=480 은 제자리 걷기 루프 값이라 한 칸(300ms)보다 길다(도착 뒤 제자리걸음/미끄러짐 — §MOVE_MS 주석).
+   ⚠️ 타격 순간 `impactMs` = **공격 클립에서 타격 프레임이 뜨는 때**(보병 atk5 380 · 궁병 atk3 발사 200 + 볼트 섬광 90 = 290 · 수군 atk5 390). 피격 쪽은 **때린 쪽의** `impactMs` 를 본다(`fxHitG3` 가 `img._impHold` 를 건다).
+   ⚠️ 흰 실루엣은 기존 타격 플래시(`fxHitG3` 의 `brightness(0) invert(1)`, 단계별 3/4/5 프레임)가 그대로 한다. 잔상(`g3Ghost`)은 이 병종에 안 건다(`ghost` 없음). */
+const MS_NAMES = ["idle1","idle2","walk1","walk2","walk3","walk4","atk1","atk2","atk3","atk4","atk5","atk6","hurt1","guard1","fall1","fall2","fall3"];
+const MS_KEY4 = ["#4a0a4a","#8a1a8a","#d030d0","#ff80ff"];
+const MS_CLIP = (idle, atk, impactMs) => ({
+  대기:   { f:["idle1","idle2"],                                      hold:idle.slice() },
+  이동:   { f:["walk1","walk2","walk3","walk4","idle1"],              hold:[MOVE_MS/4,MOVE_MS/4,MOVE_MS/4,MOVE_MS/4,0] },
+  공격:   { f:["atk1","atk2","atk3","atk4","atk5","atk6","idle1"],    hold:atk.slice(0, 5).concat([atk[5] + 300, 0]) },     // 마지막 프레임은 300ms 더 든다(holdLastMs)
+  방어:   { f:["idle1","guard1"],                                     hold:[200,0] },                                         // idle1(200) → guard1(유지)
+  피격:   { f:["idle1","hurt1","idle1"],                              hold:[impactMs,140,0] },                                // 첫 hold 는 때린 쪽 타격 순간(`_impHold`)이 덮는다
+  무너짐: { f:["fall1","fall2","fall3"],                              hold:[120,160,0] },                                     // fall3 은 누운 채 유지
+});
 const UNIT_ART = {
   dir: "assets/unit/",
   kind:  { infantry:"보병", cavalry:"기병", archer:"궁병" },   // UTYPE 의 키를 그대로 쓴다
@@ -2511,37 +2496,37 @@ const UNIT_ART = {
      ⚠️ `box`·`head` 는 **96×64 칸 기준 손값**이다 — 인물 키 40px 이 토큰 높이의 ~0.8 이 되게 `box 1.9`
         (40/96×1.9 = 0.79), 머리끝은 칸 바닥에서 (40−5)/96×1.9 ≈ 0.69 `head`. */
   g3: {
-    infantry: {
-      sheet: "assets/unit/g3/infantry.png", cell: [96, 64], upscale: 4,
-      names: G3_NAMES, key: G3_KEY4,
-      box: 1.9, head: 0.69, foot: 59,      // foot = 발 피벗 y(칸 좌표) — 칸 바닥에서 발까지가 토큰 바닥에 닿게 내리는 양(`--gfy`)
-      trace: "slash",        // 공격이 뻗을 때 얹는 궤적 — 베기 호(`fxSlash`)
-      hit: { atk1:[70,32], atk2:[92,44], atk3:[81,43] },     // 공격자 극 끝 — 셀 좌표 · 오른쪽 보기 (atlas.hit_point). 이펙트 앵커로는 안 쓴다(아래 chest)
-      /* 🔥 **이펙트 앵커 = 맞는 쪽 몸통 중심** (PD: 극 끝이 아니라 맞는 몸). 셀 좌표 — 인물 키 40px · 발 (48,59) 에서 가슴 높이.
-         이펙트 시트가 오면 이 점이 시트의 중심이다. */
-      chest: [48, 35],
-      /* 박자(ms)는 atlas.timing_ms 그대로. 두 가지만 다르다:
-         · 이동은 한 칸 `MOVE_MS` 에 4프레임이 들어가게 `MOVE_MS/4` (atlas 의 110 은 안내값이라 했다)
-         · **공격 앞에 `idle1` 60ms 를 둔다** (인계: 대기→공격에서 극이 튀지 않게 박자 한 칸) */
-      clip: G3_CLIP(),
-      impactMs: G3_WIND + 120,      // 공격 클립에서 atk2 가 뜨는 때 — 피격 클립의 첫 hold·연출 지연이 이 값을 본다 (둘이 갈리면 맞는 박자가 어긋난다)
+    infantry: {   // 🔥 메탈슬러그 96px (docs/29 §23) — 17프레임 · 144×120 · 발 (72,114). 옛 14프레임 시트(g3/infantry.png)는 더 안 읽는다
+      sheet: "assets/unit/ms96/infantry.png", cell: [144, 120], upscale: 4,
+      names: MS_NAMES, key: MS_KEY4, ramp: "ms",
+      box: 1.9, head: 1.15, foot: 114,      // box 1.9 = 칸 폭 ≈ 토큰 1.9배(인물 키 96px 가 토큰 높이의 ~1.26배 — 옛 40px 은 .79배). head = 머리 중심(발 위 87px)/칸 폭 × box
+      trace: "slash",        // 공격이 뻗을 때 얹는 궤적 — 베기 호(`fxSlash`). 창 찌르기가 아직 아니다(이펙트는 나중에 고친다 — PD)
+      slashAt: [112, 40],    // 호의 앵커 = atk5 창끝(마스터 (130,41)) 조금 뒤 — 셀 좌표 · 오른쪽 보기
+      chest: [72, 62],       // 이펙트 앵커 = 맞는 쪽 몸통 중심 (셀 좌표)
+      fxScale: 2,            // 이펙트 시트(옛 40px 인물 기준 22~48px)를 96px 인물에 맞춰 키운다 — 정수 배 (`fxSheet` 가 물리 px 로 다시 스냅)
+      peak: { 공격: 4 },     // 공격 클립에서 제일 센 프레임의 번호(atk5) — `UNIT_ART.peak`
+      clip: MS_CLIP([400,400], [80,80,160,60,60,130], 380),
+      impactMs: 380,         // atk5 가 뜨는 때 = 80+80+160+60
     },
-    /* 🔥 **궁병 (v3.147 · 쇠뇌)** — 14프레임 · 96×64 · 피벗 (48,59) · 인물 41px(윗끝 y=18 ~ 발 y=59). 시트 `assets/unit/g3/archer.png` + `archer_atlas.json`
+    /* (옛 14프레임 G3 설명 — 기록용 · 아래 항목은 메탈슬러그 96px 로 교체됐다, docs/29 §23) 🔥 **궁병 (v3.147 · 쇠뇌)** — 14프레임 · 96×64 · 피벗 (48,59) · 인물 41px(윗끝 y=18 ~ 발 y=59). 시트 `assets/unit/g3/archer.png` + `archer_atlas.json`
        (원본 AIGen/1010/refs/redesign/g3/arc/final/ — 인계 `HANDOFF_dev.md`). 키 4색·박자표·14프레임 순서는 보병과 같다(`G3_NAMES`/`G3_KEY4`/`G3_CLIP()`).
        ⚠️ `head` .71 = 머리 중심이 인물 윗끝 + 5px. `chest` (52,34) = 맞는 쪽 이펙트 앵커.
        ⚠️ `hit` 은 **쇠뇌 총구**(오른쪽 끝) — 볼트 이펙트(`fxBolt`)의 출발점은 `hit.atk2`. 원본의 볼트 조각(atk2 [75,25,95,30] · guard 금빛 볼트)은 시트에서 지웠다(몸에서 떨어진 파편) — 코드 이펙트가 그린다.
        ⚠️ 걷기 4프레임은 PixelLab 원본(합성 아님) · 무너짐2 는 fall1 을 발끝 기준 −68° 눕힌 합성 · 쇠뇌가 작아(40px) 활처럼 읽히는 건 원본 그대로. */
-    archer: {
-      sheet: "assets/unit/g3/archer.png", cell: [96, 64], upscale: 4,
-      names: G3_NAMES, key: G3_KEY4,
-      box: 1.9, head: 0.71, foot: 59,
-      trace: "shoot",        // 공격이 뻗을 때 얹는 궤적 — 총구 섬광 + 볼트(`fxBolt`)
-      hit: { atk1:[64,27], atk2:[70,27], atk3:[62,39] },
-      chest: [52, 34],
-      clip: G3_CLIP(),
-      impactMs: G3_WIND + 120,
+    archer: {     // 🔥 메탈슬러그 96px (docs/29 §19 · §23) — 쇠뇌. 볼트는 프레임에 없다 → `fxBolt` 가 총구에서 날린다
+      sheet: "assets/unit/ms96/archer.png", cell: [144, 120], upscale: 4,
+      names: MS_NAMES, key: MS_KEY4, ramp: "ms",
+      box: 1.9, head: 1.15, foot: 114,
+      trace: "shoot",        // 총구 섬광 + 볼트(`fxBolt`)
+      muzzle: [112, 39],     // 발사 지점 = atk3 쇠뇌 끝(마스터 (116,39) −4) — 셀 좌표 · 오른쪽 보기
+      chest: [72, 62],
+      fxScale: 2,
+      peak: { 공격: 2 },     // atk3 = 발사 프레임(타격)
+      clip: MS_CLIP([450,450], [100,100,60,70,160,130], 290),
+      fireMs: 200,           // atk3 가 뜨는 때(발사) = 100+100 — 볼트 섬광이 여기서 시작한다
+      impactMs: 290,         // 발사 + 섬광 90ms = 볼트가 총구를 떠나는 때 (옛 `BOLT_AT` = impactMs−90 과 같은 관계)
     },
-    /* 🔥 **기병 (v3.149 · 기수+말)** — 칸 **134×90** · 피벗 (67,86) · 인물 키 82px(윗끝 y=4 ~ 발 y=86). 시트 `assets/unit/g3/cavalry.png` + `cavalry_atlas.json`
+    /* (옛 14프레임 G3 설명 — 기록용 · 아래 항목은 메탈슬러그 96px 로 교체됐다, docs/29 §34. 옛 시트 `assets/unit/g3/cavalry.png` 는 롤백용으로 남기고 코드는 안 읽는다) 🔥 **기병 (v3.149 · 기수+말)** — 칸 **134×90** · 피벗 (67,86) · 인물 키 82px(윗끝 y=4 ~ 발 y=86). 시트 `assets/unit/g3/cavalry.png` + `cavalry_atlas.json`
        (원본 AIGen/1010/refs/redesign/g3/cav/final/ — 인계 `HANDOFF_dev.md`). 키 4색·박자표·14프레임 순서는 보병과 같다.
        ⚠️ `box` 2.65 = 보병과 **같은 화소 배율**(1.9×134/96) — 칸이 넓은 만큼 상자를 키운다(그림 한 칸의 화면 크기가 보병과 같다).
           기병을 더 크게 보이려면 이 값만 올린다(`head`·`foot` 은 칸 좌표라 그대로).
@@ -2549,27 +2534,38 @@ const UNIT_ART = {
        ⚠️ `trace` 없음 — 베기 호·볼트 없이 **돌진 먼지**(`fxDust`)가 궤적이다: 이동(walk1·walk3)·공격(atk1) 프레임에 들어올 때 뒷발굽에서.
           `dust` = 뒷발굽 (60,86)(셀 좌표 · 오른쪽 보기 · 반전하면 `cell−60`).
        ⚠️ 걷기 4프레임은 원본(합성 아님) · 무너짐2·3 기수는 합성(말 꿇음 + 낙마가 읽히는 정도) · 앞다리 한쪽 굽음은 못 고쳤다(인계). */
+    /* 🔥 **기병 (v3.163 · 메탈슬러그 96px B안 · docs/29 §22 · §34)** — 17프레임 · 칸 **192×160** · 말굽 피벗 (96,154) · 기수+말 · 창 찌르기. 시트 `assets/unit/ms96/cavalry.png` 는 `node tools/install_ms96.mjs` 가
+       AIGen 1101 cavalry final_cav master 에서 들인다(이동 0 — 말굽 중심이 이미 칸 가운데 96 라 −4 옮기지 않는다 · 이펙트 좌표 = 마스터 좌표 그대로). 키 4색은 다른 병종과 같은 마젠타 → `g3Ramp(ms)`. 남색 재질(바지·장니·투구 술)만 키 · 소매 없음.
+       ⚠️ `box` = 보병 box 1.9 × 192/144 = **2.5333** — `g3Snap` 의 정수 배율은 `토큰 폭 × box / 칸 폭` 으로 고르므로 **화소 배율이 보병과 같아야** 같은 판에서 한 n 이 선다(칸이 넓은 만큼 상자를 키운다). 말은 칸이 커서 보병보다 1.33 배 넓고 높게 서는 게 정상이다(말 포함 병종 위계).
+       ⚠️ `head` 1.58 = (발 154 − 머리 중심 34 · 눈대중)/192 × box — 막대·선택 표식이 기수 머리 위에 뜬다. `foot` 154 → `--gfy` 3.75%(칸 바닥 6px 아래가 발굽 밑) — 다른 병종과 같은 땅 높이에 발굽이 앉는다.
+       ⚠️ `trace` 없음 — 찌르기라 베기 호(`slash`)·갈고리가 안 맞는다(보병 베기 호를 기병에 거는 건 임시로도 안 했다). 타격 불꽃(`fxStrike`)은 맞는 쪽 `chest` 에 그대로 나오고, 기병 쪽 궤적은 **돌진 먼지**(`fxDust`) 뿐이다.
+          `dust` = 뒷발굽 오른쪽 끝 (62,154)(셀 좌표 · 오른쪽 보기 · 반전하면 `cell−62`) — 뒷발굽이 x 54~63 에 있다(실측). `chest` (96,58) = 기수 가슴(눈대중 — 몸통이 x 80~115 · y 40~70).
+       ⚠️ 타격 = atk5(말 도약 + 창 뻗음) 가 뜨는 때 = 120+120+100+60 = **400ms** (timings.json). 피격 첫 칸은 때린 쪽 `impactMs` 를 본다. */
     cavalry: {
-      sheet: "assets/unit/g3/cavalry.png", cell: [134, 90], upscale: 4,
-      names: G3_NAMES, key: G3_KEY4,
-      box: 2.65, head: 1.52, foot: 86,
-      dust: [60, 86],
-      hit: { atk1:[99,36], atk2:[128,29], atk3:[103,36] },
-      chest: [63, 27],
-      clip: G3_CLIP(),
-      impactMs: G3_WIND + 120,
+      sheet: "assets/unit/ms96/cavalry.png", cell: [192, 160], upscale: 4,
+      names: MS_NAMES, key: MS_KEY4, ramp: "ms",
+      box: 2.5333, head: 1.58, foot: 154,
+      dust: [62, 154],
+      chest: [96, 58],
+      fxScale: 2,
+      peak: { 공격: 4 },     // atk5 = 앞으로 뻗음 + 말 도약(타격)
+      clip: MS_CLIP([450,450], [120,120,100,60,130,130], 400),
+      impactMs: 400,         // 120+120+100+60
     },
-    /* 🔥 **수군 도보 (v3.149)** — 항구 **밖** 육지 전장에서 서는 수군(`artKey` 가 `BAT.port` 로 고른다). 96×64 · 피벗 (48,59) · 인물 40px(머리띠 윗끝 y=19 · 창끝 y=11).
+    /* (옛 14프레임 G3 설명 — 기록용 · 아래 항목은 메탈슬러그 96px 로 교체됐다, docs/29 §23) 🔥 **수군 도보 (v3.149)** — 항구 **밖** 육지 전장에서 서는 수군(`artKey` 가 `BAT.port` 로 고른다). 96×64 · 피벗 (48,59) · 인물 40px(머리띠 윗끝 y=19 · 창끝 y=11).
        시트 `assets/unit/g3/navy_foot.png` + `navy_foot_atlas.json`(원본 g3/nav_foot/final/). 몸통 조끼는 고정색(세력색 안 번진다) · 무너짐 1~3 은 idle1 회전 합성.
-       ⚠️ `hit` 은 창끝(atk1·3 위로 선 창끝 · atk2 찌름 끝). `trace` 없음 — 보병 베기 호는 안 쓴다(창이라 맞지 않는다). 항구 전장(배)은 아직 그림이 없다 — 옛 그림 그대로. */
-    navy_foot: {
-      sheet: "assets/unit/g3/navy_foot.png", cell: [96, 64], upscale: 4,
-      names: G3_NAMES, key: G3_KEY4,
-      box: 1.9, head: 0.69, foot: 59,
-      hit: { atk1:[56,11], atk2:[85,28], atk3:[61,12] },
-      chest: [47, 34],
-      clip: G3_CLIP(),
-      impactMs: G3_WIND + 120,
+       ⚠️ `hit` 은 창끝(atk1·3 위로 선 창끝 · atk2 찌름 끝). `trace` 없음(→ v3.162 부터 갈고리 `trace:"hook"`, 아래 현행 항목) — 보병 베기 호는 안 쓴다(창이라 맞지 않는다). 항구 전장(배)은 아직 그림이 없다 — 옛 그림 그대로. */
+    navy_foot: {  // 🔥 메탈슬러그 96px (docs/29 §21 · §23) — 갈고리창 수군 도보. 항구 밖 육지 전장에서만(`artKey`). 배 그림(항구 전장)은 여전히 없다
+      sheet: "assets/unit/ms96/navy_foot.png", cell: [144, 120], upscale: 4,
+      names: MS_NAMES, key: MS_KEY4, ramp: "ms",
+      box: 1.9, head: 1.15, foot: 114,
+      trace: "hook",         // 갈고리 베기(`fxHook`, v3.162 · docs/29 §33) — 타격 순간에 마지막 칸(촉 불티)이 뜬다
+      hookAt: [114, 52],     // 호의 앵커 = atk5 창끝 근처 — 셀 좌표 · 오른쪽 보기
+      chest: [74, 60],
+      fxScale: 2,
+      peak: { 공격: 4 },     // atk5 = 앞으로 뻗음(타격). atk4 는 내리침 잔상 스미어(50ms)
+      clip: MS_CLIP([450,450], [120,120,100,50,130,130], 390),
+      impactMs: 390,         // 120+120+100+50
     },
   },
   /* 부대가 **어느 그림 키**를 쓰는가 — 단일 문. `u.art`(그림 키 덮어쓰기 · 지금은 아무 부대도 안 갖는다 — 창병 폐기 뒤에도 일반 길로 남긴다)가 표에 있으면 그것, 아니면 병종 `u.type`.
@@ -2591,7 +2587,9 @@ const UNIT_ART = {
   clipOf(type, st){ const g = this.g3Of(type); return (g && g.clip[st]) || this.clip[st]; },
   /* 한 상태에서 **제일 센 프레임의 번호** — 전/후 비교 장면이 번호를 외우지 않게 한다 */
   peak(type, st){
-    return this.g3Of(type) ? ({ 이동:1, 공격:2, 피격:1, 무너짐:2 }[st] || 0) : ({ 이동:1, 공격:1, 무너짐:1 }[st] || 0);
+    const g3 = this.g3Of(type);
+    if(g3 && g3.peak && g3.peak[st] != null) return g3.peak[st];       // 메탈슬러그 96px — 공격 클립 6프레임 중 타격 프레임 번호
+    return g3 ? ({ 이동:1, 공격:2, 피격:1, 무너짐:2 }[st] || 0) : ({ 이동:1, 공격:1, 무너짐:1 }[st] || 0);
   },
   /* 🔥 **여섯 상태 · 27프레임** (v3.118 · §5-R3). 규칙이 실제로 만드는 것만 그린다 —
      묶임·기절·화상·은신은 글리프가 낫고(이미 있다), 일기토는 토큰 상태가 아니다.
@@ -2705,10 +2703,30 @@ function g3Load(type){
 }
 /* 세력색 → 램프 4색. 인계 문서의 적·청·녹 표와 색상이 가까우면(25° 안·채도 있음) **그 표를 그대로** 쓰고,
    아니면 같은 색상으로 명도 단(.17 · .36 · .52 · .78)을 세워 만든다 — 오·위·촉·무소속은 램프만 추가하면 된다는 인계 그대로. */
-function g3Ramp(hex){
-  if(_g3.ramp.has(hex)) return _g3.ramp.get(hex);
+/* 🔥 **메탈슬러그 96px 의 진영 램프** (`g.ramp === "ms"` · docs/29 §16 `unit_ramps_draft.json` materials.faction4) — 위·촉·오 세 벌은 **승인된 값 그대로**,
+   그 밖의 세력은 같은 명도 단(L .23 .34 .45 .60)에 세력색의 색상·채도로 만든다. 세 벌의 색상은 세력 토큰(--wei 214° · --shu 152° · --wu 6°)과 20° 안·채도 .3 초과일 때만 쓴다
+   (회청·연자 같은 눌린 군웅 색이 촉 청록으로 끌려가지 않게 — 옛 `g3Ramp` 와 같은 게이트). */
+const MS_FACTION4 = {
+  wei: { h:214, r:["#1e3a66","#365786","#4d74a6","#7498c9"] },
+  shu: { h:152, r:["#1c4a44","#2b7970","#3aa79b","#6ac4b6"] },
+  wu:  { h:6,   r:["#5a1a16","#812d23","#a8402f","#cc6c55"] },
+};
+function g3Ramp(hex, ms){
+  const ck = ms ? "ms|" + hex : hex;
+  if(_g3.ramp.has(ck)) return _g3.ramp.get(ck);
   const [h, sat] = rgb2hsl(...hex2rgb(hex));
   let out = null;
+  if(ms){
+    if(sat > .3) for(const k of Object.keys(MS_FACTION4)){
+      const h2 = MS_FACTION4[k].h / 360;
+      if(Math.min(Math.abs(h - h2), 1 - Math.abs(h - h2)) < 20/360){ out = MS_FACTION4[k].r.map(hex2rgb); break; }
+    }
+    if(!out){
+      const s2 = sat < .15 ? sat : Math.max(.35, Math.min(.6, sat * .85));
+      out = [.23, .34, .45, .60].map(l => hsl2rgb(h, s2, l).map(Math.round));
+    }
+    _g3.ramp.set(ck, out); return out;
+  }
   for(const k of Object.keys(G3_RAMPS)){
     const [h2] = rgb2hsl(...hex2rgb(G3_RAMPS[k][2]));
     if(sat > .3 && Math.min(Math.abs(h - h2), 1 - Math.abs(h - h2)) < 25/360){ out = G3_RAMPS[k].map(hex2rgb); break; }
@@ -2717,7 +2735,7 @@ function g3Ramp(hex){
     const s2 = sat < .15 ? sat : Math.max(.45, Math.min(.8, sat * 1.2));
     out = [[s2 * .8, .17], [s2 * .95, .36], [s2, .52], [s2, .78]].map(([s, l]) => hsl2rgb(h, s, l).map(Math.round));
   }
-  _g3.ramp.set(hex, out); return out;
+  _g3.ramp.set(ck, out); return out;
 }
 /* 칸 하나를 잘라 **키 4색만** 램프로 갈아 낸 캔버스(1배). 정확 일치라 키가 아닌 픽셀은 한 점도 안 바뀐다 (회귀 `paths` 가 본다). */
 function g3Cell(type, name, hex){
@@ -2728,7 +2746,7 @@ function g3Cell(type, name, hex){
   const g1 = c1.getContext("2d"); g1.drawImage(im, idx * cw, 0, cw, ch, 0, 0, cw, ch);
   let d; try { d = g1.getImageData(0, 0, cw, ch); }
   catch(e){ _bannerDead = true; setTimeout(() => { try { if(BAT) renderBattle(); } catch(e2){} }, 0); return null; }
-  const ramp = g3Ramp(hex), kc = g.key.map(hex2rgb), a = d.data;
+  const ramp = g3Ramp(hex, g.ramp === "ms"), kc = g.key.map(hex2rgb), a = d.data;
   for(let i = 0; i < a.length; i += 4){
     if(!a[i+3]) continue;
     for(let j = 0; j < 4; j++){
@@ -2997,7 +3015,7 @@ function _cssColor(c){
 }
 function mapTint(col){
   if(MAP_SAT_MAX >= 1 && MAP_LUM_MIX <= 0) return col;   // 우회 — v3.13 이전과 완전히 같은 경로
-  const key = (document.documentElement.getAttribute("data-theme") || "dark") + "|" + col;
+  const key = col;
   const hit = _tintCache.get(key); if(hit) return hit;
   const [r,g,b] = _toRGB(_cssColor(col));
   /* 목표 휘도 — 원래 값을 목표점 쪽으로 끌어당긴다 (v3.50). 순서가 남는다.
@@ -3027,7 +3045,7 @@ function mapTint(col){
 const _cvColCache = new Map();
 function canvasColor(col){
   if(typeof col !== "string" || !col.startsWith("var(")) return col;
-  const key = (document.documentElement.getAttribute("data-theme") || "dark") + "|" + col;
+  const key = col;
   const hit = _cvColCache.get(key); if(hit) return hit;
   const v = _cssColor(col); _cvColCache.set(key, v); return v;
 }
@@ -4494,12 +4512,22 @@ const POPUP_GRADE = { report:"L", annex:"L", disaster:"M", capture:"M", leave:"M
 const popupGrade = p => p.g || POPUP_GRADE[p.kind] || "M";
 /* `flat` = 옛 방식(한 장씩). 하네스는 `window.POPUP_FLAT` 로 끈다. 저장은 `S.reportMode` (선택 필드 — 없으면 묶음) */
 const popupFlat = () => window.POPUP_FLAT === true || !!(S && S.reportMode === "flat");
+/* ═══ F4 (v3.159) — 리포트 말미 '이어서 확인' ═══
+   **확인만 누르는 M** 중 합쳐도 되는 것: 함락(`capture`) · 이탈(`leave`). 둘 다 `popup()` 이 큐에 넣을 뿐 효과는 만든 자리에서
+   이미 적용됐고(§3.1), 본문이 만들 때 이미 문자열로 굳었다 — 뒤 팝업·전투 상태를 읽지 않는다. 그래서 리포트 카드 안에 **본문 그대로
+   펼쳐서** 담아도 규칙·순서가 안 바뀐다.
+   ✗ 합치지 않는 것 — `recruit`(탐색 성공 · 미션 · 의심 · 세상에 드러남: §1.2 손맛 금지선) · `disaster`(처형: 큰 사건) · `pending` 이벤트(선택)
+     · 방어전 결과(`BAT.phase==="done"` 의 결과 창은 팝업 줄이 아니라 전투 UI — 전투 상태에 의존) · `npcRaid`.
+   `opt.solo` 를 주면 합치지 않는다(호출처가 한 장으로 세워야 할 때). */
+const POPUP_TAIL = { capture:1, leave:1 };
+const popupTail = p => popupGrade(p) !== "L" && !!POPUP_TAIL[p.kind] && !p.solo;
 function popupFold(){
   if(popupFlat() || popupQueue.length < 2) return;
   const L = popupQueue.filter(p => popupGrade(p) === "L");
-  if(L.length < 2) return;
-  const rest = popupQueue.filter(p => popupGrade(p) !== "L");   // M 의 서로 간 순서는 그대로
-  popupQueue = [{ kind:"digest", title:`${S.year}년 ${S.month}월 — 월말 리포트`, items:L }, ...rest];
+  const T = popupQueue.filter(popupTail);
+  if(L.length + T.length < 2) return;
+  const rest = popupQueue.filter(p => popupGrade(p) !== "L" && !popupTail(p));   // M 의 서로 간 순서는 그대로
+  popupQueue = [{ kind:"digest", title:`${S.year}년 ${S.month}월 — 월말 리포트`, items:L, tail:T }, ...rest];
 }
 let digestShown = 0;     // 처음 두 번은 월보를 펼쳐 둔다 (해설) — 저장하지 않는다(S 에 쓰면 모드끼리 상태가 갈린다)
 const plainT = h => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -4524,23 +4552,34 @@ function showDigest(p, done){
           + deb.map(i => i.row
               ? `<div class="dg1"><b>${i.row.name}</b> <span class="dgm">${i.row.tag} · ${i.row.city}</span> <span class="dgs">${i.row.st}</span></div>`
               : `<div class="dg1">${plainT(i.title)}</div>`).join("");
+  /* F4 — 이어서 확인(함락·이탈): 접지 않고 **본문 그대로** 편다. M 은 건너뛰지 않고 눈앞에 둔다 */
+  const tail = p.tail || [];
+  let tailH = "";
+  if(tail.length)
+    tailH = `<div class="dgl dgtl" aria-label="이어서 확인 ${tail.length}건">`
+          + tail.map(i => `<div class="dgt"><b>${plainT(i.title)}</b><br>${i.body}${i.sub ? ` <span class="dgm">${i.sub}</span>` : ""}</div>`).join("") + "</div>";
   /* 이어서 멈출 일 — 이 카드 다음에 오는 M 팝업 · 고를 이벤트 · 내습 방어전 */
   const next = popupQueue.length + (pending ? 1 : 0) + (npcRaid ? 1 : 0);
   $("#dlg").innerHTML = `
     <div class="evbadge" style="color:var(--jade);border-color:var(--jade)">월말 리포트</div>
     <h2>${p.title}</h2>
-    <div class="sub">정리 ${p.items.length}건${next ? ` · 이어서 확인할 일 ${next}건` : ""}</div>
-    <div class="dgl">${secs}</div>
-    <div class="choice dgc"><button id="evOk">${next ? "확인 — 이어서" : "확인"}</button>
+    <div class="sub">정리 ${p.items.length}건${tail.length ? ` · 이어서 확인 ${tail.length}건` : ""}${next ? ` · 그다음 멈출 일 ${next}건` : ""}</div>
+    <div class="dgl${tail.length ? " dgl4" : ""}">${secs}</div>${tailH}
+    <div class="choice dgc${tail.length ? " dgc4" : ""}"><button id="evOk">${next || tail.length ? "확인 — 이어서" : "확인"}</button>
+      ${tail.length ? `<button id="evAll" class="mute" title="리포트 안에 펼친 함락·이탈까지 한 번에 확인 — 고를 이벤트·방어전은 건너뛰지 않는다">모두 넘김</button>` : ""}
       <button id="evSplit" class="mute">하나씩 보기</button>
       ${rep ? `<button id="evMute" class="mute">매달 받지 않기</button>` : ""}
     </div>`;
   $("#mask").classList.remove("off");
-  $("#evOk").onclick = () => { $("#mask").classList.add("off"); drainPopups(done); };
-  $("#evSplit").onclick = () => { popupQueue = [...p.items, ...popupQueue]; $("#mask").classList.add("off"); drainPopups(done); };
+  /* 확인 — 이어서: L 만 닫는다. 펼쳐 둔 함락·이탈도 **한 장씩 다시 세운다**(옛 흐름 그대로 — M 은 어느 단추로도 건너뛰지 않는다는 기본값).
+     모두 넘김: 같은 카드 안에서 본문을 이미 펼쳐 보였으므로 그 둘도 확인한 것으로 닫는다. 선택이 필요한 것(pending)·방어전은 이 카드에 없다 */
+  $("#evOk").onclick = () => { popupQueue = [...tail, ...popupQueue]; $("#mask").classList.add("off"); drainPopups(done); };
+  if($("#evAll")) $("#evAll").onclick = () => { $("#mask").classList.add("off"); drainPopups(done); };
+  $("#evSplit").onclick = () => { popupQueue = [...p.items, ...tail, ...popupQueue]; $("#mask").classList.add("off"); drainPopups(done); };
   if($("#evMute")) $("#evMute").onclick = () => {
     S.noReport = true;
     say("i", "달마다의 보고를 받지 않는다 — 조정의 군사 자리에서 다시 켤 수 있다.");
+    popupQueue = [...tail, ...popupQueue];   // 끄는 것은 월보뿐 — 함락·이탈은 그대로 뜬다
     $("#mask").classList.add("off"); drainPopups(done);
   };
 }
@@ -9711,7 +9750,7 @@ function mapBakeInvalidate(reason){
   mapBakeRun(reason);
 }
 function _bakeFogSig(){
-  let s = (document.documentElement.getAttribute("data-theme") || "dark") + (_bakeOffL("cloud") ? "c" : "") + (_bakeOffL("fog") ? "f" : "") + "|";
+  let s = (_bakeOffL("cloud") ? "c" : "") + (_bakeOffL("fog") ? "f" : "") + "|";
   for(const id in TERR.cells) s += fogOf(id)[0];
   return s;
 }
@@ -14199,8 +14238,7 @@ const SPRITES = {
    ⚠️ 키에 **테마**를 넣을 것. 테마가 바뀌면 진영색도 바뀐다. */
 const _sprCache = {};
 function unitSprite(type, mine){
-  const th = document.documentElement.getAttribute("data-theme") || "dark";
-  const key = type + "|" + (mine ? "m" : "f") + "|" + th;
+  const key = type + "|" + (mine ? "m" : "f");
   if(_sprCache[key]) return _sprCache[key];
   const cs = getComputedStyle(document.documentElement);
   const V = n => (cs.getPropertyValue(n) || "").trim();
@@ -15444,9 +15482,10 @@ function counterC(a, d){
 /* 이름표는 §1389 의 `TERRAIN_KO` 를 그대로 쓴다 — 도시 패널과 전투가 같은 말을 해야 한다 */
 /* ⚠️ `terrC` 와 **같은 식**을 써야 한다. 갈라지면 헤더가 거짓말을 한다 */
 function terrainMult(){
+  let ws;
   /* v3.32 — `terrC` 가 곱셈으로 바뀌었다. 성문이 열리면 성벽 몫이 빠지는 것까지 같이 본다 */
   return (BT.TERRAIN_MULT[BAT.terrain] || 1)
-       * (BAT.wall && !BAT.gateOpen ? BT.TERRAIN_MULT.wall : 1);
+       * (((ws = wallState()) && ws.wall !== "rubble") ? BT.TERRAIN_MULT.wall : 1);
 }
 function terrainName(){
   const base = TERRAIN_KO[BAT.terrain] || BAT.terrain || "평야";
@@ -15470,8 +15509,34 @@ function terrainName(){
      🔥 **river 지형을 기준으로 잡았다** — 그 그림의 수평선에 격자를 맞춘 값이다.
         나머지 지형 그림은 이 수평선에 맞춰 다시 뽑아야 한다 (docs/05 §0.5-F).
      실측: 뒷줄 폭이 앞줄의 61% · 셀 85→140px · 부대 키 90→109px · **손패에 안 가림**. */
-const PSP = { vp:-0.168, yf:0.35, yn:0.745, hw:0.472,
+/* (1030 · 96px 배치) 96px 인물이 한 열 4부대에서 안 겹치게 줄 간격을 벌렸다 — 소실점을 더 멀리(vp −0.168→−0.75: 뒷줄이 덜 뭉침) · 격자 위 0.35→0.31 · 아래 0.745→0.93.
+   뒤/앞 폭비 .57→.62 · 줄 높이 앞줄 ≈ 2배. 규칙(칸 수·좌표)은 그대로, 그리는 사다리꼴만 바뀐다. */
+/* (1101 · docs/29 §35) PD: "배경은 어차피 새로 뽑는다 — 시점을 올려도 된다". 시점을 올렸다: vp −0.75→−1.6(소실점이 더 멀다 = 위에서 내려다본 듯 줄 간격이 고르다) · yf .31→.27(격자 위로 +4%h).
+   720 높이 기준 줄 높이 앞→뒤 76·64·54·46·40·35 → 72·64·58·52·47·43px(뒷줄 +8 · 앞줄 −4). 수평선은 `bgAlign` 이 격자 위를 따라가므로 옛 배경은 지평선이 4%h 만큼 위로 올라간다 — 새 배경에서 다시 맞춘다. */
+/* (1102 · docs/29 §37) PD: 겹침 vs 지그재그에서 **열 정렬 우선** — 기병 퍼짐(g3Spread)을 끄고 격자 가로폭을 넓혔다(hw .472→.54). 넓어진 바깥 열이 전장 상자 밖으로 나가는 몫은 `PSP_Z`(아래 pspFit)가 가로만 줄여 푼다. */
+let PSP_Z = 1;     // 가로 줌아웃 배율(≤1) — fitGrid 가 정한다. 세로·토큰 크기는 안 건드려 g3Snap 정수 배율(n)이 그대로다
+const PSP = { vp:-1.6, yf:0.27, yn:0.93, hw:0.54,
               us:0.45, tok:0.159, wallH:0.135, wallT:0.0484 };
+/* (1030 · 배경 수평선 정렬) **지형 그림의 수평선을 격자 맨 뒷줄 위 모서리에 맞춘다.**
+   옛 판은 `background-size:cover` 중앙 정렬이라 수평선이 상자 비율에 따라 흘렀다(그림 y249 × 배율 − 위 잘림). PSP 를 바꾸자(`yf` .35→.31) 격자가 위로 올라가
+   1600×790 에서 격자 위 모서리가 수평선보다 11px 위(하늘 쪽)에 떴다 — 맨 뒷줄이 땅이 아니라 하늘에 걸친다. 이제 **그림 쪽을 PSP 에 맞춘다**(PSP 가 단일 문):
+   수평선 = 격자 위 모서리 − `BG_GAP`·h. `BG_GAP` .022 는 사용자가 river 로 확정한 옛 맞춤(1340×690 에서 격자가 수평선 15px 아래 = 2.2%)을 비율로 옮긴 값 —
+   뒷줄 칸이 수평선 바로 밑 땅에 앉고 인물은 그 위로 솟는다(원근상 발은 수평선 아래, 머리가 하늘로 넘어가는 건 정상).
+   `BG_HZ` = 지형 그림별 수평선 행(1280×720 원본 기준 · 세로 밝기 경사 최대 행 — shots.js `HZ_MEAS` 와 같아야 한다). 배율은 가로를 덮는 값(옛 cover 와 같다) 이상,
+   그림이 위·아래로 상자를 덮도록 세로 하한도 건다. 규칙·좌표는 안 건드린다. */
+const BG_HZ = { plain:178, mountain:179, river:179, forest:179, capital:179, pass:179 };   // 1103 교체: 평야 = 새 생성본(실측 ≈178) · 나머지 5종 = 옛 그림 세로 리샘플(지평선 179) — 옛 값 250·249·249·249·248·249
+const BG_GAP = 0.022;
+function bgAlign(f, B){
+  if(!f || !B) return;
+  const hz = BG_HZ[(BAT && BAT.terrain) || "plain"] || 249;
+  const target = B.yRow(0) - BG_GAP * B.h;                 // 화면에 놓일 수평선 y (전장 상자 좌표)
+  /* 가로는 스크롤바가 끼어 clientWidth 가 10px 줄어든 순간(렌더 직후)에 재도 빈 띠가 안 생기게 offsetWidth 와 큰 쪽으로 덮는다 */
+  const W = Math.max(B.w, f.offsetWidth);
+  const s = Math.max(W / 1280, (B.h - target) / (720 - hz));
+  const oy = Math.min(0, target - hz * s), ox = (W - 1280 * s) / 2;
+  f.style.backgroundSize = (1280 * s).toFixed(2) + "px " + (720 * s).toFixed(2) + "px";
+  f.style.backgroundPosition = ox.toFixed(2) + "px " + oy.toFixed(2) + "px";
+}
 function pspBox(){
   const f = $("#battle .bfield");
   if(!f || !BAT) return null;
@@ -15481,7 +15546,7 @@ function pspBox(){
      화면을 명령/해소로 나누면 전장이 실제로 숨는 국면이 생긴다 — 미리 막는다.
      §머리띠·§삽화 와 같은 문법: **못 재는 것과 틀린 것을 구별한다.** */
   if(w < 10 || h < 10) return null;
-  const VP = PSP.vp*h, YF = PSP.yf*h, YN = PSP.yn*h, HW = PSP.hw*w, VX = w/2;
+  const VP = PSP.vp*h, YF = PSP.yf*h, YN = PSP.yn*h, HW = PSP.hw*w*PSP_Z, VX = w/2;
   const u = 1/(YF - VP), v = 1/(YN - VP);
   const k = y => (y - VP) / (YN - VP);
   return { w, h, VX, VP, k,
@@ -15558,7 +15623,28 @@ function pspBar(){
    ⚠️ **미디어쿼리로는 안 된다** — 셀 크기는 화면이 아니라 **격자 칸 수**에 달렸다.
    ⚠️ 셀이 작아지면 이름·병력이 안 들어간다. 그때는 `.compact` 로 **병종 글리프만** 남긴다 —
       10×10 에서 부대를 읽는 단위는 이름이 아니라 **병종과 진영**이다. */
+/* 🔥 (1102 · docs/29 §37) **가로 줌아웃 PSP_Z.** hw .54 의 앞줄 바깥 열 몸통이 전장 상자 밖으로 잘린다(1280 폭 -51/1331). 한 번 그리고(g3Snap 이 n 을 정한 뒤)
+   앞줄 맨 바깥 칸 중심 + 가장 넓은 몸통(기병) 반폭이 상자 안(여백 4px)에 들도록 HW 만 줄여 다시 한 번 그린다. HW 는 토큰 크기(`--tok`)에 안 들어가므로 n 은 안 바뀐다.
+   병종 구성에 안 매이게 몸통은 **가장 넓은 병종 기준**이다(기병이 죽어도 열이 안 움직인다). 선형이라 한 번에 닫힌다. */
+const PSP_FIT_MARGIN = 4;
+function pspFit(g, B, dpr){
+  const cells = [...g.querySelectorAll(".cell2")].filter(el => +el.dataset.y === BAT.gh - 1 && (+el.dataset.x === 0 || +el.dataset.x === BAT.gw - 1));
+  if(!cells.length || !(G3_N > 0)) return PSP_Z;
+  let ext = 0;
+  for(const t in G3_BODY){ const g = UNIT_ART.g3 && UNIT_ART.g3[t]; if(!g) continue;
+    ext = Math.max(ext, (g.cell[0]/2 - G3_BODY[t].x[0]) * G3_N/dpr, (G3_BODY[t].x[1] - g.cell[0]/2) * G3_N/dpr); }
+  let d = 0; for(const el of cells) d = Math.max(d, Math.abs(el.offsetLeft + el.offsetWidth/2 - B.VX));
+  if(d < 1) return PSP_Z;
+  return Math.max(.7, Math.min(1, PSP_Z * (B.VX - PSP_FIT_MARGIN - ext) / d));
+}
 function fitGrid(){
+  if(!BAT) return;
+  PSP_Z = 1; fitGridPass();
+  const B = pspBox(); if(!B) return;
+  const z = pspFit($("#battle .grid"), B, window.devicePixelRatio || 1);
+  if(Math.abs(z - PSP_Z) > .001){ PSP_Z = +z.toFixed(4); fitGridPass(); }
+}
+function fitGridPass(){
   if(!BAT) return;
   const P = $("#battle"), f = $("#battle .bfield"), g = $("#battle .grid");
   if(!P || !f || !g) return;
@@ -15591,6 +15677,7 @@ function fitGrid(){
   P.classList.toggle("compact", cs < 96);
   P.classList.toggle("small",   cs < 76);
   P.classList.toggle("micro",   cs < 58);
+  bgAlign(f, B);
   paintGrid(B);
   pspBar();
   g3Snap();
@@ -15600,22 +15687,36 @@ function fitGrid(){
    그림이 n/원래 배로 커지거나 줄므로 머리 위 표식(`--uh`)도 같은 비로 옮긴다. 이펙트 시트는 렌더 폭에서 배율 k 를 읽으므로 따라온다(`fxSheet` 가 다시 정수로).
    위치는 렌더된 사각형의 소수 부분을 `--sx`·`--sy` 로 물리 격자에 한 번 끌어당긴다. 창·줌·dpr 이 바뀌면 `resize` 가 이 함수를 다시 부른다. */
 const G3_SNAP_MAX = 8;
+let G3_N = 0;      // 이번 판의 정수 배율 n(물리 px) — pspFit 이 읽는다
 function g3Snap(root, dprIn){
   const b = root || document.getElementById("battle"); if(!b) return;
   const dpr = dprIn || window.devicePixelRatio || 1;
+  /* 🔥 (1030 · 96px 배치) **한 판의 인물은 한 정수배로 통일한다.** 줄마다 따로 반올림하면 같은 판에서 뒷줄은 1배 · 앞줄만 2배(96 → 192px)로
+     뛰어 앞줄 한 명이 화면을 먹었다(`ms96_battle_wire` 상성-궁병대보병). 기준은 **앞뒤 줄 토큰 폭의 중앙값**(모든 부대가 한 줄이어도 같은 식). 깊이는 크기가 아니라
+     줄 간격 · 발 그림자 · `--dp` 명도가 말한다(인물 스케일은 그림체라 줄이지 않는다). */
+  const raws = [];
+  for(const u of b.querySelectorAll(".unit")){
+    const im = u.querySelector(".uart.g3:not(.ghost)"); if(!im) continue;
+    const g = UNIT_ART.g3[im.dataset.type]; if(!g || !u.offsetWidth) continue;
+    raws.push(u.offsetWidth * (parseFloat(u.style.getPropertyValue("--ua")) || 1) / g.cell[0] * dpr);
+  }
+  raws.sort((p, q) => p - q);
+  const nRef = raws.length ? Math.max(1, Math.min(G3_SNAP_MAX, Math.round(raws[raws.length >> 1]))) : 1;
+  if(b.id === "battle") G3_N = nRef;
   for(const u of b.querySelectorAll(".unit")){
     const im = u.querySelector(".uart.g3:not(.ghost)"); if(!im) continue;
     const g = UNIT_ART.g3[im.dataset.type]; if(!g) continue;
     const tok = u.offsetWidth, ua = parseFloat(u.style.getPropertyValue("--ua")) || 1;
     if(!(u.dataset.uh0)) u.dataset.uh0 = u.style.getPropertyValue("--uh");
     if(!tok) continue;
-    const cw = g.cell[0], n = Math.max(1, Math.min(G3_SNAP_MAX, Math.round(tok * ua / cw * dpr)));
+    const cw = g.cell[0], n = nRef;
     const wpx = cw * n / dpr;
     u.style.setProperty("--g3w", wpx + "px");
     u.style.setProperty("--uh", (parseFloat(u.dataset.uh0) * wpx / (tok * ua)).toFixed(4));
     im.style.setProperty("--sx", "0px"); im.style.setProperty("--sy", "0px");
     for(const x of u.querySelectorAll(".uart.g3.ghost")) x.remove();
   }
+  g3Spread(b, dpr);
   /* 폭을 다 넣은 뒤에 재야 한다 — 한 부대의 폭이 다른 부대의 위치를 안 바꾸지만 읽기·쓰기를 모아 리플로우를 줄인다 */
   const imgs = [...b.querySelectorAll(".unit .uart.g3:not(.ghost)")];
   const rects = imgs.map(im => im.getBoundingClientRect());
@@ -15624,6 +15725,79 @@ function g3Snap(root, dprIn){
     im.style.setProperty("--sx", ((Math.round(r.left * dpr) - r.left * dpr) / dpr).toFixed(4) + "px");
     im.style.setProperty("--sy", ((Math.round(r.top * dpr) - r.top * dpr) / dpr).toFixed(4) + "px");
   });
+}
+/* 🔥 (1101 · docs/29 §35) **기병 겹침 퍼짐.** 말 포함 192×160 칸 그림은 열 간격(90~135px)보다 넓고 줄 간격(48~103px)보다 높아서, 앞줄 말이 뒷줄 기수를 반쯤 가렸다.
+   정수 배율 한 값(`g3Snap` · 병종별 `box`)은 그대로 두고, **기병이 낀 이웃 쌍만** 화면에서 서로 몸통이 겹치지 않을 만큼 가로로 벌린다 — 격자 칸·사거리·규칙은 건드리지 않는다(그림 위치만 `--vx`).
+   · 몸통 = 시트 한 칸 안의 `G3_BODY`(알파 질량 10~90% 가로 · 알파 외곽 세로 · 칸 px, idle1 에서 쟀다). 창끝·꼬리는 몸통 밖이다.
+   · 쌍 조건 = 세로 몸통이 `G3_SPREAD_YOV` 이상 겹칠 때(줄 둘 이상 떨어진 쌍은 안 민다 → 지그재그가 된다). 보병·궁병끼리는 안 민다(`spread` 가 있는 병종만 움직인다 · 상대가 보병이면 기병만 비킨다).
+   · 한도 = 자기 칸 폭의 `G3_SPREAD_CAP` 배 · 전장 상자 안. 한도에 걸려 못 벌린 몫은 남는다(`g3BodyOverlap` 이 잰다). */
+const G3_BODY = {
+  infantry:{ x:[50,104], y:[19,114] }, archer:{ x:[51,98], y:[18,115] }, navy_foot:{ x:[49,100], y:[19,115] },
+  cavalry:{ x:[52,150], y:[15,155], spread:true }   // 기병 x 는 알파 질량 10~90%(60~147)에 말 엉덩이·목 몫을 눈대중으로 더했다
+};
+const G3_SPREAD_YOV = .4, G3_SPREAD_CAP = .55, G3_SPREAD_GAP = 4;
+function g3BodyBoxes(b){
+  const fr = (b.querySelector(".bfield") || b).getBoundingClientRect();
+  const out = [];
+  for(const u of b.querySelectorAll(".unit")){
+    const im = u.querySelector(".uart.g3:not(.ghost)"); if(!im) continue;
+    const g = UNIT_ART.g3[im.dataset.type], bd = G3_BODY[im.dataset.type]; if(!g || !bd) continue;
+    const r = im.getBoundingClientRect(), s = r.width / g.cell[0], cell = u.closest(".cell2");
+    out.push({ u, id:u.dataset.u, side:(u.dataset.u || "").slice(0, 3), type:im.dataset.type, spread:!!bd.spread, s,
+      x0:r.left + bd.x[0] * s, x1:r.left + bd.x[1] * s, y0:r.top + bd.y[0] * s, y1:r.top + bd.y[1] * s,
+      cap:(cell ? cell.offsetWidth : r.width / 2) * G3_SPREAD_CAP, fl:fr.left, fr:fr.right });
+  }
+  return out;
+}
+/* (1102 · docs/29 §37) PD 결정: 겹침 vs 지그재그에서 열 정렬 우선 → **기본 꺼짐**(코드는 되돌리기 쉽게 남겼다). 켜려면 `?spread` 또는 콘솔에서 G3_SPREAD_ON = true; fitGrid() */
+let G3_SPREAD_ON = /[?&]spread/.test(location.search);
+function g3Spread(b, dpr){
+  const units = b.querySelectorAll(".unit"); for(const u of units) u.style.setProperty("--vx", "0px");
+  if(!G3_SPREAD_ON) return;
+  const A = g3BodyBoxes(b); if(A.length < 2 || !A.some(a => a.spread)) return;
+  const pairs = [];
+  for(let i = 0; i < A.length; i++) for(let j = i + 1; j < A.length; j++){
+    const p = A[i], q = A[j]; if(!p.spread && !q.spread) continue;
+    const yov = Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0);
+    if(yov >= G3_SPREAD_YOV * Math.min(p.y1 - p.y0, q.y1 - q.y0)) pairs.push(p.y1 <= q.y1 ? [p, q] : [q, p]);   // [뒷줄, 앞줄]
+  }
+  if(!pairs.length) return;
+  for(const a of A) a.v = 0;
+  for(let it = 0; it < 24; it++){
+    let moved = false;
+    for(const [p, q] of pairs){
+      const pw = p.x1 - p.x0, qw = q.x1 - q.x0;
+      const d = ((q.x0 + q.x1) / 2 + q.v) - ((p.x0 + p.x1) / 2 + p.v);
+      const need = (pw + qw) / 2 + G3_SPREAD_GAP - Math.abs(d);
+      if(need <= .5) continue;
+      const dir = Math.abs(d) < 1 ? (p.side === "atk" ? 1 : -1) : Math.sign(d);   // 같은 자리면 뒷줄은 자기 진영 바깥쪽으로
+      const wp = p.spread ? 1 : 0, wq = q.spread ? 1 : 0, w = wp + wq;
+      p.v -= dir * need * wp / w; q.v += dir * need * wq / w;
+      for(const a of [p, q]){
+        a.v = Math.max(-a.cap, Math.min(a.cap, a.v));
+        a.v = Math.max(a.fl + 4 - a.x0, Math.min(a.fr - 4 - a.x1, a.v));
+      }
+      moved = true;
+    }
+    if(!moved) break;
+  }
+  for(const a of A) if(a.spread) a.u.style.setProperty("--vx", (Math.round(a.v * dpr) / dpr).toFixed(3) + "px");
+}
+/* 몸통 겹침 잣대 — 기병이 낀 쌍의 가로 겹침(px) · 세로가 겹치는 쌍만. 하네스와 보고가 같은 식을 읽는다 */
+function g3BodyOverlap(b, scope){      // scope: "same"(같은 진영 쌍만) · "cross"(진영 사이 접전 쌍만) · 없으면 전부
+  b = b || document.getElementById("battle");
+  const A = g3BodyBoxes(b); let maxW = 0, sumW = 0, n = 0, cnt = 0, worst = "";
+  for(let i = 0; i < A.length; i++) for(let j = i + 1; j < A.length; j++){
+    const p = A[i], q = A[j]; if(!p.spread && !q.spread) continue;
+    if(scope === "same" && p.side !== q.side) continue;
+    if(scope === "cross" && p.side === q.side) continue;
+    const yov = Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0);
+    if(yov < G3_SPREAD_YOV * Math.min(p.y1 - p.y0, q.y1 - q.y0)) continue;
+    n++;
+    const xov = Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0);
+    if(xov > .5){ cnt++; sumW += xov; if(xov > maxW){ maxW = xov; worst = p.id + "~" + q.id; } }
+  }
+  return { pairs:n, over:cnt, maxW:+maxW.toFixed(1), sumW:+sumW.toFixed(1), worst };
 }
 /* 격자선 · 배치 구역 · 강조 · 성벽 · 성문 — 전부 캔버스 한 장에.
    ⚠️ 칸의 상태(강조·성벽)는 **div 의 클래스에서 읽는다** — 두 곳에서 따로 계산하면 갈라진다. */
@@ -15747,11 +15921,15 @@ function paintGrid(B){
   c.setLineDash([]);
 
   if(!BAT.wall) return;
-  /* ── 성벽 — **격자 밖**에 선다 (§0.5-D). 격자의 오른쪽 모서리를 그대로 벽면으로 쓴다 ── */
+  /* ── 성벽 — **격자 밖**에 선다 (§0.5-D). 격자의 오른쪽 모서리를 그대로 벽면으로 쓴다 ──
+     상태(온전/손상/잔해)는 `wallState()` 하나가 정한다 (v3.168 · §0.5-D-1). 도트 에셋이 `WALL_ART` 에 연결되기 전까지
+     임시 도형: 손상 = 어두운 균열, 잔해 = 낮은 덩어리. 높이·도안은 그대로(비주얼이 에셋 뒤 이어간다). */
+  const WS = wallState();
   for(let r=0; r<BAT.gh; r++){
     const y0 = B.yRow(r), y1 = B.yRow(r+1);
     const k0 = B.k(y0), k1 = B.k(y1);
-    const h0 = B.wallH*k0, h1 = B.wallH*k1;
+    const rub = WS.wall === "rubble";
+    const h0 = B.wallH*k0*(rub ? .22 : 1), h1 = B.wallH*k1*(rub ? .22 : 1);
     const x0 = B.xAt(BAT.gw, y0), x1 = B.xAt(BAT.gw, y1);
     const open = r === BT.GATE_LANE;
     fill([[x0,y0-h0],[x1,y1-h1],[x1+B.wallT*k1,y1-h1],[x0+B.wallT*k0,y0-h0]], "#39322c");
@@ -15763,23 +15941,40 @@ function paintGrid(B){
     }
     path([[x0,y0-h0],[x1,y1-h1],[x1,y1],[x0,y0]]);
     c.strokeStyle = "rgba(0,0,0,.7)"; c.lineWidth = 2; c.stroke();
+    if(WS.wall === "dmg" && !open){                       // 손상 — 어두운 균열 (임시 · WALL_ART.*.dmg 가 대체)
+      c.save(); path([[x0,y0-h0],[x1,y1-h1],[x1,y1],[x0,y0]]); c.clip();
+      c.strokeStyle = "rgba(8,5,3,.85)"; c.lineWidth = Math.max(1.5, 2.2*k1); c.beginPath();
+      const mx = (x0+x1)/2, my = (y0+y1)/2, hh = (h0+h1)/2;
+      c.moveTo(mx - 6*k1, my - hh*.95); c.lineTo(mx + 3*k1, my - hh*.68); c.lineTo(mx - 4*k1, my - hh*.45);
+      c.lineTo(mx + 5*k1, my - hh*.22); c.lineTo(mx - 1*k1, my - hh*.05);
+      c.stroke(); c.restore();
+    }
   }
   /* ── 성문 — 격자 위에 선 유일한 구조물 ── */
   const [gx, gy] = gateCell();
   const y0 = B.yRow(gy), y1 = B.yRow(gy+1), k1 = B.k(y1);
-  const h0 = B.wallH*.82*B.k(y0), h1 = B.wallH*.82*k1;
+  const gk = WS.wall === "rubble" ? .22 : 1;
+  const h0 = B.wallH*.82*B.k(y0)*gk, h1 = B.wallH*.82*k1*gk;
   const xa0 = B.xAt(gx,y0), xb0 = B.xAt(gx+1,y0), xa1 = B.xAt(gx,y1), xb1 = B.xAt(gx+1,y1);
-  fill([[xa0,y0-h0],[xb0,y0-h0],[xb1,y1-h1],[xa1,y1-h1]], BAT.gateOpen ? "#1a120b" : "#2b1d12");
+  fill([[xa0,y0-h0],[xb0,y0-h0],[xb1,y1-h1],[xa1,y1-h1]], (WS.gate === "dead") ? "#1a120b" : "#2b1d12");
   const gr2 = c.createLinearGradient(0, y1-h1, 0, y1);
-  if(BAT.gateOpen){ gr2.addColorStop(0,"#241708"); gr2.addColorStop(1,"#0d0805"); }
+  if((WS.gate === "dead")){ gr2.addColorStop(0,"#241708"); gr2.addColorStop(1,"#0d0805"); }
   else { gr2.addColorStop(0,"#5c3f27"); gr2.addColorStop(.55,"#38240f"); gr2.addColorStop(1,"#1d1209"); }
   fill([[xa1,y1-h1],[xb1,y1-h1],[xb1,y1],[xa1,y1]], gr2);
   path([[xa1,y1-h1],[xb1,y1-h1],[xb1,y1],[xa1,y1]]);
   c.strokeStyle = "rgba(0,0,0,.75)"; c.lineWidth = 2; c.stroke();
+  if(WS.gate === "dmg" || WS.gate === "crit"){            // 성문 손상·위급 — 가로 균열 (위급은 더 많이 · 임시)
+    c.save(); path([[xa1,y1-h1],[xb1,y1-h1],[xb1,y1],[xa1,y1]]); c.clip();
+    c.strokeStyle = "rgba(8,5,3,.85)"; c.lineWidth = Math.max(1.5, 2*k1); c.beginPath();
+    const n = WS.gate === "crit" ? 3 : 1;
+    for(let i = 1; i <= n; i++){ const yy = y1 - h1*(i/(n+1)), xm = (xa1+xb1)/2;
+      c.moveTo(xa1, yy + 3*k1); c.lineTo(xm - 3*k1, yy - 3*k1); c.lineTo(xm + 2*k1, yy + 2*k1); c.lineTo(xb1, yy - 3*k1); }
+    c.stroke(); c.restore();
+  }
   c.textAlign = "center";
-  c.fillStyle = BAT.gateOpen ? css("--vermilion") : "#ffd36a";
+  c.fillStyle = (WS.gate === "dead") ? css("--vermilion") : "#ffd36a";
   c.font = Math.round(12*k1) + "px monospace";
-  c.fillText(BAT.gateOpen ? "부서졌다" : nf(BAT.gateHp), (xa1+xb1)/2, y1 - h1 - 5*k1);
+  c.fillText((WS.gate === "dead") ? "부서졌다" : nf(BAT.gateHp), (xa1+xb1)/2, y1 - h1 - 5*k1);
 }
 
 function applyBattleBg(){
@@ -15800,6 +15995,7 @@ function applyBattleBg(){
   const src = ASSETS["battlefield." + key] || ASSETS["battlefield.plain"];
   const f = $("#battle .bfield");
   if(f) f.style.backgroundImage = src ? `url("${src}")` : "none";
+  if(f) bgAlign(f, pspBox());                    // 지형이 바뀌면 수평선 행도 바뀐다
 }
 
 /* 지형은 수비측 시작행에만 적용한다 — 그게 성벽·성문이다 */
@@ -15822,7 +16018,7 @@ function terrC(u){
         공성추가 무의미하니 그 슬롯이 전부 공격으로 가서 **강한 지형일수록 방어가 약해졌다**
         (실측 동수 공성: 평지+성벽 16.5% vs 도성 **37.5%**).
         곱하면 성문은 어디서나 뜻이 있고, 험지는 험지대로 강해진다. */
-  const walled = BAT.wall && !BAT.gateOpen;
+  const ws = wallState(), walled = !!ws && ws.wall !== "rubble";     // 단일 문 — 잔해 = gateOpen 같은 틱 (v3.168)
   return (BT.TERRAIN_MULT[BAT.terrain] || 1) * (walled ? BT.TERRAIN_MULT.wall : 1);
 }
 /* 원거리 병종이 **붙어서** 때리면 제 몫을 못 한다 (v3.37).
@@ -16019,7 +16215,8 @@ function playUnitArt(now){
     const cl = UNIT_ART.clipOf(img.dataset.type, img.dataset.st);
     if(!cl || cl.f.length < 2) continue;
     const i = img._fi || 0;
-    const hold = cl.hold[i];
+    /* 🔥 피격 첫 칸(idle1)의 길이 = **때린 쪽 공격 클립의 타격 순간** — 병종마다 다르다(보병 380 · 궁병 290 · 수군 390 ms). `fxHitG3` 가 `_impHold` 로 건다 */
+    const hold = (i === 0 && img.dataset.st === "피격" && img._impHold != null) ? img._impHold : cl.hold[i];
     if(!hold) continue;                              // 0 = 거기서 멈춘다
     /* 🔥 **대기 2프레임이 부대마다 다른 박자로 숨 쉬게** 첫 진행을 uid 해시로 어긋낸다 —
        다 같이 시작하면 줄 전체가 한 덩어리로 깜빡인다 (아래 주석 그대로). `Math.random` 은 시드를 흔들어서 안 쓴다. */
@@ -16040,7 +16237,7 @@ function playUnitArt(now){
       if(gd && gd.dust && DUST_AT[cl.f[img._fi]] && (img.dataset.st === "이동" || img.dataset.st === "공격"))
         fxDust(img, gd, UNIT_ART.view(mine, img.dataset.st) !== "앞", now);   // 기병 돌진 먼지 — 발굽 뒤   // 호흡·걸음 — 도트가 거의 같은 자세라 코드가 1~2px 들썩인다
       /* 잔상 — 공격이 **뻗는 동안**(atk2·atk3 로 넘어갈 때) 직전 프레임을 남긴다. idle→atk1 에는 안 남긴다(꼬리가 없다) */
-      if(img.dataset.st === "공격" && /^atk[23]$/.test(cl.f[img._fi])) g3Ghost(img, prev);
+      if(img.dataset.st === "공격" && /^atk[23]$/.test(cl.f[img._fi]) && !(gd && gd.cell[0] > 96)) g3Ghost(img, prev);   // 96px(144 칸)는 잔상 없음 — 프레임이 6장이라 몸이 이미 이어진다
       continue;
     }
     const src = UNIT_ART.src(img.dataset.type, mine, img.dataset.st, img._fi);
@@ -16132,9 +16329,12 @@ function fxHit(layer, e){
    ⚠️ `translate` 속성을 쓴다 — `transform`(.uart 의 가운데 맞춤 · .unit 의 translateX)을 덮어쓰지 않는다. */
 function fxHitG3(layer, e, vu){
   const g = UNIT_ART.g3Of(UNIT_ART.artKey(vu)), T = UNIT_ART.hitfx[Math.max(1, Math.min(3, e.tier || 1)) - 1];
-  const imp = g.impactMs, go = imp + T.stop;
+  /* 🔥 타격 순간은 **때린 쪽 그림**이 정한다(보병 atk5 · 궁병 atk3 발사 · 수군 atk5 — 메탈슬러그 96px 는 병종마다 다르다). 책략·화상처럼 때린 부대가 없거나 옛 그림이면 맞는 쪽 값(전부 220) */
+  const by0 = e.by && uById(e.by.uid), gb0 = by0 && UNIT_ART.g3Of(UNIT_ART.artKey(by0));
+  const imp = (gb0 && gb0.impactMs) || g.impactMs, go = imp + T.stop;
   const node = document.querySelector(`#battle .unit[data-u="${e.uid}"]`);
   const img = node && node.querySelector(".uart");
+  if(img && img.dataset.st === "피격") img._impHold = imp;     // 피격 클립 첫 칸(idle1)이 이 시각까지 버틴다 — `playUnitArt`
   setTimeout(() => { _hitStopUntil = performance.now() + T.stop; }, imp);
   if(node && node.animate){
     try { node.animate([{ translate:"0 0" }, { translate:`${-T.shake}px ${T.shake / 2}px` }, { translate:`${T.shake}px ${-T.shake / 2}px` },
@@ -16152,13 +16352,14 @@ function fxHitG3(layer, e, vu){
   /* 타격점 = 맞는 쪽 몸통 중심(`g.chest`) — 극 끝이 아니다. 크기는 시트 칸 × 렌더 배율 (아래 `FX_SHEET`) */
   let hx = 0, hy = 0;
   if(img){
-    const r = img.getBoundingClientRect(), k = r.width / g.cell[0];
+    const r = img.getBoundingClientRect(), k = r.width / g.cell[0] * (g.fxScale || 1);
     hx = r.left + r.width * g.chest[0] / g.cell[0]; hy = r.top + r.height * g.chest[1] / g.cell[1];
     fxStrike(layer, hx, hy, e.tier || 1, imp, e.seq, k);
   }
   const by = e.by && uById(e.by.uid);
   const gb = by && UNIT_ART.g3Of(UNIT_ART.artKey(by));     // 공격자의 그림 — 궤적은 **공격자 그림이** 고른다 (`trace`: 보병 slash 베기 호 · 궁병 shoot 볼트 · 나머지는 아무것도 안 그린다)
   if(gb && gb.trace === "slash") fxSlash(layer, e.by, gb);
+  else if(gb && gb.trace === "hook") fxHook(layer, e.by, gb);
   else if(gb && gb.trace === "shoot" && img) fxBolt(layer, e.by, gb, hx, hy);
 }
 /* ═══ 이펙트 시트 재생 (G3 · 코드 도형을 시트로 교체) ═══════════════════════════════
@@ -16169,13 +16370,29 @@ function fxHitG3(layer, e, vu){
    🔥 앵커는 **칸 중심**이고 맞는 쪽에는 `g3.chest`(몸통 가슴)에 놓는다. 약 시트의 첫 프레임(작은 점)은 도트에서 빈 칸이라 `from:1` 로 건너뛴다.
    ⚠️ 인물 앞/뒤 레이어는 아직 없다 — 전부 `#bfx`(인물 위). `image-rendering:pixelated` (확대에만 쓰는 규칙 — 여기는 칸이 ×k 로 커진다). */
 const FX_SHEET = {
-  weak:   { png:"assets/fx/hit_weak.png",   cell:[64,64], anchor:[32,32], ms:[50,50,60,70],           from:1 },
-  mid:    { png:"assets/fx/hit_mid.png",    cell:[64,64], anchor:[32,32], ms:[40,50,70,60,60],        from:0 },
-  strong: { png:"assets/fx/hit_strong.png", cell:[64,64], anchor:[32,32], ms:[50,60,70,80,70,60],     from:0 },
-  slash:  { png:"assets/fx/slash.png",      cell:[96,64], anchor:[48,32], ms:[50,80,70],              from:0 },  // 오른쪽 위→아래 호 — 왼쪽을 보면 좌우 반전
-  dust:   { png:"assets/fx/dust.png",       cell:[104,32], anchor:[100,31], ms:[50,60,70,70,60],    from:0, to:4 },   // 기병 돌진 먼지 — 5프레임 중 4번(마지막 · faint)은 안 그린다. 앵커 = 지면선 오른쪽 끝(뒷발굽) — 먼지는 왼쪽(뒤)으로 퍼진다, 왼쪽을 보면 반전
-  bolt:   { png:"assets/fx/bolt.png",       cell:[96,64], anchor:[8,32],  ms:[40,50,50,60],           from:0 }   // 노 발사 — 앞 2칸 총구 섬광 · 뒤 2칸 볼트 비행(이동이 구워져 있다). 오른쪽(+x) 향함, 왼쪽은 반전(앵커 x 는 96−8)
+  /* 🔥 **약·중 (v3.165 · docs/29 §36)** — sunburst 새 시트(강과 같은 64×64 칸 · 구운 외곽선). 옛 `assets/fx/hit_{weak,mid}.png` 는 롤백용으로 남기고 코드는 안 읽는다.
+     새 약은 첫 칸이 비지 않아 `from:0`(옛 약은 첫 칸이 빈 점이라 `from:1`). */
+  weak:   { png:"assets/fx/sb/weak.png",    cell:[64,64], anchor:[32,32], ms:[50,50,60,70],           from:0, baked:true },   // 4칸
+  mid:    { png:"assets/fx/sb/mid.png",     cell:[64,64], anchor:[32,32], ms:[40,50,70,60,60],        from:0, baked:true },   // 5칸
+  /* 🔥 **sunburst 5종 (v3.162 · docs/29 §33)** — 아래 6줄은 `assets/fx/sb/fx_sb_atlas.json` 의 복사다(`node tools/install_fx_sb.mjs`). **외곽선이 구워져 있다**(`baked`) → `fxOutline` 드롭섀도를 안 건다
+     (먼지는 원래 외곽선이 없다). 옛 시트(`assets/fx/{hit_strong,slash,bolt,dust}.png`)는 롤백용으로 남기고 코드는 읽지 않는다. `weak`·`mid` 도 v3.165 부터 sunburst. */
+  strong: { png:"assets/fx/sb/hit.png",     cell:[64,64], anchor:[32,32], ms:[50,60,70,80,70],        from:0, baked:true },   // 5칸(옛 6칸) — 1프레임은 손도트 보정판(v2)
+  slash:  { png:"assets/fx/sb/slash.png",   cell:[96,64], anchor:[48,32], ms:[50,80,70],              from:0, baked:true },  // 오른쪽 위→아래 호 — 왼쪽을 보면 좌우 반전
+  dust:   { png:"assets/fx/sb/dust.png",    cell:[104,32], anchor:[100,31], ms:[50,60,70,70,60],      from:0 },   // 기병 돌진 먼지 — 5칸 전부(옛 시트는 마지막이 faint 라 `to:4`). 외곽선 없음. 앵커 = 지면선 오른쪽 끝(뒷발굽) — 먼지는 왼쪽(뒤)으로 퍼진다, 왼쪽을 보면 반전
+  /* 노 발사 — 4칸 시트를 **둘로 나눠** 그린다. 앞 3칸(총구 섬광 2 + 비행 1, 앵커 4 = 총구 왼쪽 끝)은 총구에서 목표 방향으로 돌려 재생하고,
+     4번째 칸(착탄 불꽃, 칸 안 x≈81 에 구워짐)은 `boltHit` 로 **목표점에** 따로 그린다 — 거리가 가변이라 앵커 고정 재생이면 착탄이 총구 +77px 에 박힌다. */
+  bolt:   { png:"assets/fx/sb/bolt.png",    cell:[96,64], anchor:[4,32],  ms:[40,50,50,60],           from:0, to:3, baked:true },
+  boltHit:{ png:"assets/fx/sb/bolt.png",    cell:[96,64], anchor:[81,32], ms:[40,50,50,60],           from:3, baked:true },   // 착탄 칸 하나 — 앵커 = impactAnchor
+  hook:   { png:"assets/fx/sb/hook.png",    cell:[96,80], anchor:[48,40], ms:[60,80,70],              from:0, baked:true }    // 수군 갈고리 베기 — 오른쪽 위에서 시작해 왼쪽 아래 촉(프레임 2 에 불티)으로 끝난다
 };
+/* 🔥 **96px 그림체의 두꺼운 어두운 적갈 외곽선**을 이펙트에도 건다(v3.161 · docs/29 §26) — 시트는 외곽선 없는 밝은 점(디더)이라 96px 인물(어두운 적갈 외곽 ≈ 시트 1칸)
+   옆에서 번져 보이고 밝은 하늘·들판에서 윤곽이 풀렸다. 시트 팔레트의 가장 어두운 색(`FX_OUTLINE` = #4a0808)을 시트 1칸(= `k` 물리 px)만큼 네 방향으로 두른다.
+   ⚠️ `drop-shadow` 는 앞 단계 결과 위에 겹쳐 쌓이므로 한 방향 `k/2` 씩 네 번이면 가장자리가 대략 `k` 만큼 선다(시트 칸 하나). 새 색을 만들지 않는다. 먼지(기병)는 끈다. */
+const FX_OUTLINE = "#4a0808";
+function fxOutline(k){
+  const o = (k / 2).toFixed(3), c = FX_OUTLINE;
+  return `drop-shadow(${o}px 0 0 ${c}) drop-shadow(-${o}px 0 0 ${c}) drop-shadow(0 ${o}px 0 ${c}) drop-shadow(0 -${o}px 0 ${c})`;
+}
 /* 한 번 재생하고 스스로 지워진다. `delay` ms 동안은 안 보인다 (WAAPI 키프레임 하나로 — 프레임마다 `steps(1,end)` 로 값이 유지된다). */
 function fxSheet(layer, id, x, y, delay, k, opt){
   opt = opt || {};
@@ -16192,7 +16409,8 @@ function fxSheet(layer, id, x, y, delay, k, opt){
   const el = document.createElement("div");
   el.style.cssText = `position:fixed;left:${sn(x - ax).toFixed(3)}px;top:${sn(y - ay).toFixed(3)}px;width:${w.toFixed(3)}px;height:${h.toFixed(3)}px;`
     + `background:url(${d.png}) 0 0/${(n * w).toFixed(3)}px ${h.toFixed(3)}px no-repeat;image-rendering:pixelated;pointer-events:none;opacity:0`
-    + (tf ? ";transform:" + tf : "");
+    + (tf ? ";transform:" + tf : "")
+    + (opt.outline === false || d.baked ? "" : ";filter:" + fxOutline(k));
   if(opt.tag) el.dataset.fxs = opt.tag;
   layer.appendChild(el);
   const dur = d.ms.slice(d.from, nPlay).reduce((p, v) => p + v, 0), tot = delay + dur, al = opt.alpha == null ? 1 : opt.alpha;
@@ -16212,38 +16430,58 @@ function fxStrike(layer, x, y, tier, delay, seq, k){
 }
 /* 베기 호 — 공격자 쪽에서 앞으로, **타격 직전(atk1→atk2)** 에 겹쳐 재생한다 (그 구간은 타격 이펙트가 비어 있다).
    극이 지나는 자리 근처(칸 (82,38))에 앉히고 약간 투명하게 — 인물을 가리지 않는다. 한 공격자에 한 번만. */
-const SLASH_AT = 110, SLASH_ALPHA = .6, SLASH_SCALE = .75;   // 시트(지름 60px=키의 1.5배)를 .75 로 — 첫 실험에서 인물보다 커 보였다
+const SLASH_AT = 110, SLASH_ALPHA = .9, SLASH_SCALE = .75;   // 시트(지름 60px=키의 1.5배)를 .75 로 — 첫 실험에서 인물보다 커 보였다
 function fxSlash(layer, by, g){
   const bi = document.querySelector(`#battle .unit[data-u="${by.uid}"] .uart`);
   if(!bi || layer.querySelector(`[data-fxs="s${by.uid}"]`)) return;
-  const r = bi.getBoundingClientRect(), k = r.width / g.cell[0], right = by.side === (BAT && BAT.player);
-  const cx = right ? 82 : g.cell[0] - 82;
-  fxSheet(layer, "slash", r.left + r.width * cx / g.cell[0], r.top + r.height * 38 / g.cell[1], SLASH_AT, k * SLASH_SCALE,
+  const r = bi.getBoundingClientRect(), k = r.width / g.cell[0] * (g.fxScale || 1), right = by.side === (BAT && BAT.player);
+  const sa = g.slashAt || [82, 38], cx = right ? sa[0] : g.cell[0] - sa[0];       // 메탈슬러그 96px 는 `slashAt`(창끝) · 옛 도트는 (82,38)
+  fxSheet(layer, "slash", r.left + r.width * cx / g.cell[0], r.top + r.height * sa[1] / g.cell[1], g.slashAt ? Math.max(0, g.impactMs - 110) : SLASH_AT, k * SLASH_SCALE,
           { flip: !right, alpha: SLASH_ALPHA, tag: "s" + by.uid });
+}
+/* 갈고리 베기 — 수군(갈고리창) 공격자용 궤적(`trace:"hook"`, v3.162). 초승달 호가 오른쪽 위에서 시작해 왼쪽 아래 촉에서 불티로 끝난다 — **마지막 칸이 타격 순간(`impactMs`)에 뜬다**
+   (앞 2칸 = 60+80ms 가 그 앞). 앵커 = `hookAt`(atk5 창끝 근처 · 셀 좌표 · 오른쪽 보기). 크기 = 보병과 같은 렌더 배율 × `HOOK_SCALE`. 한 공격자에 한 번만. */
+const HOOK_ALPHA = .95, HOOK_SCALE = .6;
+function fxHook(layer, by, g){
+  const bi = document.querySelector(`#battle .unit[data-u="${by.uid}"] .uart`);
+  if(!bi || layer.querySelector(`[data-fxs="h${by.uid}"]`)) return;
+  const r = bi.getBoundingClientRect(), k = r.width / g.cell[0] * (g.fxScale || 1), right = by.side === (BAT && BAT.player);
+  const ha = g.hookAt, cx = right ? ha[0] : g.cell[0] - ha[0], d = FX_SHEET.hook;
+  const lead = d.ms.slice(0, d.ms.length - 1).reduce((p, v) => p + v, 0);          // 마지막 칸 앞의 길이 = 140ms
+  fxSheet(layer, "hook", r.left + r.width * cx / g.cell[0], r.top + r.height * ha[1] / g.cell[1], Math.max(0, g.impactMs - lead), k * HOOK_SCALE,
+          { flip: !right, alpha: HOOK_ALPHA, tag: "h" + by.uid });
 }
 /* 볼트 — 궁병 공격자용 궤적(`trace:"shoot"`). 발사 시점(타격 `BOLT_AT`=`impactMs−90` 전 ≈ 총구 섬광 2칸 길이)에 공격자 총구(`g.hit.atk2`)에서
    섬광 → 볼트가 **맞는 쪽 몸통(`chest`) 방향**으로 날아간다. 방향 = atan2(목표−총구) — 시트는 +x 를 향하므로 돌려 맞춘다(왼쪽을 보면 반전 + 앵커 x 는 w−8).
    크기는 보병 이펙트와 같은 정수 물리 px 스냅(`fxSheet`) × `BOLT_SCALE` — 섬광 지름 27px 이 인물 키(41px)의 .66배라 그대로 쓴다. 한 공격자에 한 번만. */
-const BOLT_SCALE = 1;
+const BOLT_SCALE = 1;   // 새 시트(sunburst) 섬광도 같은 크기 — 비행 칸이 가늘어(7px) 키우진 않는다
 function fxBolt(layer, by, g, tx, ty){
   const bi = document.querySelector(`#battle .unit[data-u="${by.uid}"] .uart`);
   if(!bi || layer.querySelector(`[data-fxs="b${by.uid}"]`)) return;
-  const m = g.hit.atk2, r = bi.getBoundingClientRect(), k = r.width / g.cell[0], right = by.side === (BAT && BAT.player);
+  const m = g.muzzle || g.hit.atk2, r = bi.getBoundingClientRect(), k = r.width / g.cell[0] * (g.fxScale || 1), right = by.side === (BAT && BAT.player);
   const mx = r.left + r.width * (right ? m[0] : g.cell[0] - m[0]) / g.cell[0], my = r.top + r.height * m[1] / g.cell[1];
   const rot = right ? Math.atan2(ty - my, tx - mx) : Math.atan2(my - ty, mx - tx);     // 반전 시트는 −x 를 향한다 — 각을 거울에 맞춘다
-  return fxSheet(layer, "bolt", mx, my, Math.max(0, g.impactMs - 90), k * BOLT_SCALE, { flip: !right, rot, tag: "b" + by.uid });
+  const t0 = g.fireMs != null ? g.fireMs : Math.max(0, g.impactMs - 90), kk = k * BOLT_SCALE;
+  const el = fxSheet(layer, "bolt", mx, my, t0, kk, { flip: !right, rot, tag: "b" + by.uid });
+  /* 🔥 착탄 칸은 **목표점**에 따로 — 앵커 `boltHit.anchor`(= impactAnchor) 가 목표(`chest`)에 앉는다. 총구→목표 방향으로 돌려 비행 꼬리가 쏜 쪽을 향한다.
+     때: 총구 섬광 2칸 + 비행 1칸(= `BOLT_FLY` ms)이 끝난 뒤. 타격 순간(`impactMs`)보다 앞서지 않는다 — 맞는 쪽의 흰 플래시·타격 불꽃과 같은 박자에 터진다. */
+  const hitAt = Math.max(t0 + BOLT_FLY(), g.impactMs);
+  fxSheet(layer, "boltHit", tx, ty, hitAt, kk, { flip: !right, rot, tag: "bh" + by.uid });
+  return el;
 }
+const BOLT_FLY = () => FX_SHEET.bolt.ms.slice(0, FX_SHEET.bolt.to).reduce((p, v) => p + v, 0);   // 총구 섬광 + 비행 칸의 합 = 140ms
 /* 🔥 **돌진 먼지** (v3.149 · 기병) — 이동(walk1·walk3)·공격(atk1) 프레임에 들어올 때 뒷발굽(`g.dust`)에서 한 번 재생한다.
    먼지 시트는 인물 위 `#bfx` 층에 **칸 밖까지** 그려진다(칸이 아니라 화면 고정층). 크기는 인물과 같은 렌더 배율 k(= 그려진 칸 폭/칸 가로)에 정수 물리 px 스냅(`fxSheet`).
    ⚠️ 이동 중 걸음마다 쌓이지 않게 부대마다 최소 `DUST_GAP` ms 간격(`img._dustT`). 반환 = 그렸는가. */
 const DUST_GAP = 120, DUST_AT = { walk1:1, walk3:1, atk1:1 };
+const DUST_SCALE = 1.5;   // 새 먼지(sunburst · 최대 70×18)는 옛 것(100×26)보다 작다 — 1.5 배로 키워 옛 크기에 맞춘다(정수 물리 px 스냅은 `fxSheet` 가)
 function fxDust(img, g, right, now){
   const layer = document.getElementById("bfx");
   if(!layer || !g.dust || (img._dustT && now - img._dustT < DUST_GAP)) return false;
   const r = img.getBoundingClientRect(), k = r.width / g.cell[0];
   if(!r.width) return false;
   img._dustT = now;
-  fxSheet(layer, "dust", r.left + r.width * (right ? g.dust[0] : g.cell[0] - g.dust[0]) / g.cell[0], r.top + r.height * g.dust[1] / g.cell[1], 0, k, { flip: !right });
+  fxSheet(layer, "dust", r.left + r.width * (right ? g.dust[0] : g.cell[0] - g.dust[0]) / g.cell[0], r.top + r.height * g.dust[1] / g.cell[1], 0, k * DUST_SCALE, { flip: !right, outline: false });
   return true;
 }
 /* ── 성문 타격 ── 병력이 아니라 **구조물**이 맞는 것이라 색을 달리한다 */
@@ -16583,6 +16821,36 @@ const gateMax = () => Math.round((BAT.gateDef || 0) * BT.GATE_HP_COEF);
 const gateCell = () => [BAT.gw - 1, BT.GATE_LANE];
 const gateAt = (x, y) => !!(BAT && BAT.wall && !BAT.gateOpen
   && x === BAT.gw - 1 && y === BT.GATE_LANE);
+/* ═══ 성벽·성문 상태의 **단일 문** (v3.168 · docs/05 §0.5-D-1) ═══
+   성문 HP 한 줄기(r = gateHp/gateMax)가 그림을 전부 구동한다 — 별도 성벽 HP 는 없다.
+   성문 온전 r>.50 · 손상 .35<r≤.50 · 위급 0<r≤.35 · 파괴 0 / 성벽 온전 r>.50 · 손상 0<r≤.50 · 잔해 0.
+   🔒 **규칙은 안 바뀐다** — 손상·위급은 순수 연출이다. ×1.2 소멸(terrC) · 수비 사기 −25 · 공격 군량 +1턴분은
+      여전히 `gateOpen`(= r=0 인 그 틱) 에서만. 이 함수는 `gateOpen` 도 같이 본다(세이브에서 올라온 판 대비).
+   🔥 그리는 곳(캔버스 성벽·성문 · DOM 칸)과 참모 대사 문턱이 **전부 이 한 줄을 지난다** — 갈리면 그림이 거짓말한다.
+   반환: null(성벽 없음) | { gate:"ok|dmg|crit|dead", wall:"ok|dmg|rubble", r } */
+function wallState(){
+  if(!BAT || !BAT.wall) return null;
+  const mx = Math.max(1, gateMax()), r = clamp(BAT.gateHp / mx, 0, 1);
+  const dead = BAT.gateOpen || r <= 0;
+  const gate = dead ? "dead" : r > BT.WALL_DMG_AT ? "ok" : r > BT.GATE_CRIT_AT ? "dmg" : "crit";
+  const wall = dead ? "rubble" : r > BT.WALL_DMG_AT ? "ok" : "dmg";
+  return { gate, wall, r: dead ? 0 : r };
+}
+const wallGroanDue = () => !!(BAT && BAT.wall && !BAT.gateOpen && BAT.wallGroanTurn != null && BAT.turn === BAT.wallGroanTurn + 1);
+/* 상태 → 도트 에셋 키 (비주얼이 에셋 완성 뒤 `ASSETS` 키를 여기 적는다). 키가 없으면(null) 임시 캔버스 도형으로 그린다.
+   성문 4상태 + 성벽 3상태 × 몸체 3벌(평야 기본 · 도성 · 관문 — 그 밖의 지형은 평야). */
+const WALL_ART = {
+  plain: { ok:null, dmg:null, rubble:null }, capital: { ok:null, dmg:null, rubble:null }, pass: { ok:null, dmg:null, rubble:null },
+  gate:  { ok:null, dmg:null, crit:null, dead:null }
+};
+/* 성문 HP 를 깎는 **단일 문** — 공성추가 이 길로만 깎는다. 성벽이 처음 '손상' 에 들어서는 틱을 여기서 잡는다
+   (한 전투에 한 번 · `BAT.wallGroanTurn` — 참모가 다음 계획 턴에 한 줄 한다). */
+function gateDamage(dm){
+  const was = wallState();
+  BAT.gateHp = Math.max(0, BAT.gateHp - dm);
+  const now = wallState();
+  if(was && now && was.wall === "ok" && now.wall !== "ok" && BAT.wallGroanTurn == null) BAT.wallGroanTurn = BAT.turn;
+}
 /* ═══ 성문값은 **무력 축의 경계선**이다 (v3.114-7) ═══
    `GATE_HP_COEF` 를 올리는 것은 문을 "더 단단하게" 만드는 것이 아니라
    **3타/4타 경계를 무력 축에서 오른쪽으로 미는 것**이다. 타수가 정수로 끊기기 때문이다:
@@ -16919,8 +17187,12 @@ function advise(){
   if(BAT.wall && !BAT.gateOpen && P === "atk") say(44, "info",
     `성벽이 적의 피해를 ×${terrM.toFixed(2).replace(/0$/,"")} 만큼 줄이고 있습니다. 성문이 열리면 그 몫이 사라집니다.`,
     `저 문이 서 있는 한 우리 칼은 ×${terrM.toFixed(2).replace(/0$/,"")} 만큼 무딥니다.`);
-  if(BAT.wall && !BAT.gateOpen && P === "atk" && BAT.gateHp < gateMax() * 0.35) say(66, "good",
+  if(BAT.wall && !BAT.gateOpen && P === "atk" && BAT.gateHp < gateMax() * BT.GATE_CRIT_AT) say(66, "good",
     `성문이 얼마 못 버팁니다. 조금만 더 두드리면 열립니다.`);
+  /* 성벽이 처음 '손상' 에 든 다음 계획 턴 한 번 (v3.168 · 05 §0.5-D-1) — 양측 모두에게 호들갑. 문이 이미 열렸으면 쓸모없다 */
+  if(wallGroanDue()) say(80, "bad",
+    `성벽이 신음합니다! 금이 번졌습니다 — 이대로 두들기면 오래 못 버팁니다.`,
+    `성벽이 비명을 지릅니다! 돌이 갈라지는 소리가 들립니다.`);
   /* 군기 — 카드값의 원천이다. 바닥이면 무슨 계획도 못 편다 */
   if(me.ki < me.kiMax * 0.2) say(52, "bad",
     `군기가 바닥입니다. 이번 턴은 값싼 수로 넘기고 되찾는 편이 낫습니다.`);
@@ -17745,7 +18017,7 @@ function resolveSlot(){
     if(consumeStun(u)) continue;
     if(!canRam(u)){ blog("", `${u.name} 공성추 — 성문에 닿지 못했다`); continue; }
     const dm = Math.round(u.str * BT.RAM_STR_COEF);
-    BAT.gateHp = Math.max(0, BAT.gateHp - dm);
+    gateDamage(dm);
     blog("dmg", `${u.name} 【공성추】 → 성문 −${nf(dm)} (${nf(BAT.gateHp)}/${nf(gateMax())})`);
     hit.push(1);
     /* 성문 칸은 `renderBattle` 이 그리는 자리와 같아야 한다 — `gateCell()` 이 단 하나의 문이다 */
@@ -18933,7 +19205,7 @@ function renderBattle(){
        툴팁도 *"이 열에 선 수비측은…"* 이라 6·7열을 두고 거짓말을 했다.
        ⚠️ 이 조건은 `terrC` 와 **같은 식**이어야 한다. 갈리면 화면이 규칙을 안 가리킨다. */
     const edge = x >= BAT.gw - BT.DEPLOY_DEPTH && terrM > 1;
-    let cls = "cell2" + (wall ? (BAT.gateOpen ? " wall broken" : " wall") : "")
+    let cls = "cell2" + (wall ? " wall" : "")
             + (edge ? (mine0 ? " terr mineterr" : " terr") : "");
     if(BAT.phase === "plan" && BAT.pick){
       const c = CARDS[BAT.pick], su = uById(BAT.sel);
@@ -20620,18 +20892,6 @@ $("#bLog").onclick = () => {
   localStorage.setItem("sk3_proto_nolog", on ? "1" : "");
   if(S) { paintMap(); applyCam(); }
 };
-$("#bTheme").onclick = () => {
-  const n = document.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", n);
-  localStorage.setItem("sk3_proto_theme", n);
-  themeRepaint();
-};
-/* 🔥 **테마를 바꾸면 지도를 다시 세운다 (v3.121).** 부조 색(`applyReliefTint`)은 JS 가 토큰을 **읽어서**
-   필터에 박는 값이라, CSS 변수만 바뀌어서는 따라오지 않는다 — `buildMap` 이 돌 때(판을 처음 열 때)만 갱신됐다.
-   그래서 테마를 바꾸면 바다(변수로 칠한다)만 바뀌고 **땅은 옛 테마 색**으로 남았다. 옛 지도는 무주공산까지
-   디더로 덮어 가려져 있었고, 탁본(v3.121)이 무주공산을 비우자 드러났다 (구워서 잡았다).
-   ⚠️ `mapBuilt = false` 로 두지 말 것 — `draw()` 의 재건 분기가 `fitOwn()` 까지 불러 카메라가 튄다 (§doRevolt 와 같은 이유). */
-function themeRepaint(){ if(S && mapBuilt){ buildMap(); paintMap(); applyCam(); } }
 $("#bHelp").onclick = () => {
   /* 🔥 **v3.16 이후 들어온 것이 하나도 없었다** (v3.99 점검에서 드러났다) — 천명·부담률·
      관직·작위·보물·기질·모략 어느 것도 없고, 마지막 줄은 *"모든 아이콘은 플레이스홀더"* 라고
@@ -21013,7 +21273,8 @@ function drawTestBar(roll){
   };
 }
 
-document.documentElement.setAttribute("data-theme", localStorage.getItem("sk3_proto_theme") || "dark");
+/* 라이트 테마는 폐기됐다 (docs/29 §30) — 예전에 저장된 테마값은 읽지 않고 지운다 */
+try { localStorage.removeItem("sk3_proto_theme"); } catch(e){}
 if(/[?&]bake=1/.test(location.search)) document.documentElement.classList.add("bake");   // PC 에서 비트맵 캐시를 켜 보는 길 (v3.151) — 기본은 꺼짐
 if(localStorage.getItem("sk3_proto_nolog")) document.body.classList.add("nolog");
 /* ═══ 터치 대응 (아이패드 · v3.139) ═══
@@ -21181,11 +21442,10 @@ if(localStorage.getItem("sk3_proto_nolog")) document.body.classList.add("nolog")
       $("#pmBack").onclick = () => render("main");
       return;
     }
-    const aw = $("#autowar"), awOn = aw && !aw.classList.contains("off"), light = root.getAttribute("data-theme") === "light";
+    const aw = $("#autowar"), awOn = aw && !aw.classList.contains("off");
     pm.innerHTML = `<div class="pm"><h2>메 뉴</h2>
       ${btn("pmSave", "세이브", "저장 · 불러오기")}
       ${awOn ? btn("pmAuto", "자동 전쟁", S && S.autoWar ? "켜짐" : "꺼짐") : ""}
-      ${btn("pmTheme", "테마", light ? "라이트 → 다크" : "다크 → 라이트")}
       ${btn("pmHelp", "도움말")}
       ${root.classList.contains("touch") && $("#fDiag") ? btn("pmDiag", "성능 진단", "(개발검증용)") : ""}
       ${btn("pmExit", "메인메뉴로 나가기", "", "danger")}
@@ -21193,7 +21453,6 @@ if(localStorage.getItem("sk3_proto_nolog")) document.body.classList.add("nolog")
       <div class="pmv">빌드 ${window.__BUILD || "dev"}</div></div>`;
     $("#pmSave").onclick = () => { close(); via("#fSaveBtn"); };
     if(awOn) $("#pmAuto").onclick = () => { via("#autowar"); render("main"); };
-    $("#pmTheme").onclick = () => { via("#bTheme"); render("main"); };
     $("#pmHelp").onclick = () => { close(); via("#bHelp"); };
     if($("#pmDiag")) $("#pmDiag").onclick = () => { close(); via("#fDiag"); };
     /* 전투 검증 중에는 저장할 판이 없다 — 확인창 없이 타이틀로, 세이브 단추는 뺀다 */
@@ -21227,7 +21486,7 @@ addEventListener("resize", () => {
   fitTestBar();          // 시험 바가 줄바꿈되면 높이가 바뀐다 — 하단 조작부를 다시 비켜 준다
 });
 </script>
-<script>window.__BUILD="fae7ea13";</script>
+<script>window.__BUILD="0b8c68f7";</script>
 <script>
 /* PWA — 서비스워커(오프라인 시작) · 저장소 영속 요청. build_web.mjs 가 붙인다.
    v3.142 — 갱신 확인: 시작 · 포그라운드 복귀 때 registration.update() 와 version.txt(캐시 우회) 를 본다.
