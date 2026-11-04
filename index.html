@@ -1004,9 +1004,12 @@ body.nolog .logbar{display:none}
 .gcard:hover{background:var(--paper)}
 .por{width:62px;height:79px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
   font-size:18px;font-weight:800;line-height:1.05;text-align:center;border:2px solid;color:#fff}
-/* 초상 이미지는 원본(144×192)을 축소해 쓴다. 축소에는 pixelated 가 독이라 보간을 켠다 —
-   .px 의 image-rendering:pixelated 를 여기서만 되돌린다. object-position 은 얼굴 쪽으로 살짝 올린다. */
-img.por,img.por-lg{object-fit:cover;object-position:50% 18%;image-rendering:auto}
+/* v3.170 초상 풀은 72×96 도트다. **정수 배율만** 쓴다(pixelated 유지, 보간 금지):
+   · 큰 초상(.por-lg)은 정확히 2배(144×192 + 테두리 3px).
+   · 작은 칸(.por·.pp·eqseg)은 1배로 **자르지 줄이지 않는다** — object-fit:none 으로 얼굴 쪽 창만 보인다.
+   개별 초상(ASSETS["portrait.<id>"])이 큰 그림이면 보간이 필요하니 그 경우만 .big 클래스로 되돌린다(현재 없음). */
+img.por,img.por-lg,.pickbox img.pp{object-fit:none;object-position:50% 14%;image-rendering:pixelated}
+img.por-lg{width:150px;height:198px;object-position:50% 50%}
 .gmid{flex:1;min-width:0}
 .gnm{font-weight:800;font-size:20.5px}
 .gnm .cz{font-size:15.5px;color:var(--tx2);margin-left:4px;font-weight:400}
@@ -1922,7 +1925,7 @@ html.touch #tbar button{min-height:44px;padding:3px 16px}   /* 터치 44px (v3.1
 .pickbox.empty{color:var(--tx3);font-size:11.5px;line-height:1.5;text-align:center;padding:14px 10px}
 .pickbox .ph{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px}
 .pickbox .pp{width:38px;height:50px;object-fit:cover;object-position:top center;
-  border:1px solid var(--line);background:var(--ink);flex:0 0 auto;image-rendering:auto}
+  border:1px solid var(--line);background:var(--ink);flex:0 0 auto}
 .pickbox .pn{font-size:17px;font-weight:800;line-height:1.15}
 .pickbox .pt{font-size:10.5px;color:var(--tx2);line-height:1.45}
 .pickbox .pr{display:flex;justify-content:space-between;align-items:baseline;gap:6px;
@@ -3050,7 +3053,13 @@ function canvasColor(col){
   const v = _cssColor(col); _cvColCache.set(key, v); return v;
 }
 /* 초상 — 개별 초상 → 공용 폴백 이미지 → 절차적 타일 순으로 떨어진다 (§4.2) */
-function portraitSrc(g){ return ASSETS["portrait." + g.id] || ASSETS["portrait.default"]; }
+/* v3.169 공유 초상 풀 — 16칸(시트 1장)을 장수 id→칸 번호로 나눠 쓴다(tools/assets/portrait/pool.json 과 같은 표).
+   개별 초상(ASSETS["portrait.<id>"]) > 공유 풀 > 공용 폴백 순. 무/문·연령·성별로 묶었고 같은 세력·도시에서 이웃이 다른 칸을 받는다. */
+const PORTRAIT_POOL = {"bing_yuan":8,"chen_tai":3,"hu_zun":1,"wang_zhong":4,"xiahou_dun":5,"xiahou_yuan":2,"cao_ren":7,"dian_wei":6,"mao_jie":13,"zhu_ling":1,"gao_rou":9,"shi_huan":3,"liang_xi":11,"wang_guan":12,"zhang_ji3":10,"chen_jiao":8,"xu_xuan":9,"liu_shao":13,"hao_zhao":2,"du_ji":12,"jia_kui":9,"wei_ji":12,"liu_ye2":11,"sima_shi":8,"sima_zhao":9,"sima_fu":12,"sima_lang":13,"han_hao":4,"su_ze":12,"yue_jin":1,"man_chong":9,"liu_ye":11,"cao_cao":12,"cao_zhen":2,"cao_rui":8,"he_yan":9,"guo_yuan2":13,"guan_lu":11,"cheng_yu":12,"xu_chu":7,"cao_hong":14,"cao_chun":1,"cao_xiu":6,"xiahou_shang":2,"huan_fan":8,"li_tong":1,"li_dian":3,"wang_ji":9,"wen_qin":2,"wen_yang":4,"zhuge_dan":7,"wang_ling":12,"lv_qian":5,"gaotang_long":13,"guo_huai":9,"sun_zi":11,"wen_hui":8,"wang_chang":13,"wang_shuang":6,"yang_fu":11,"deng_zhong":3,"zang_ai":14,"wang_jing":8,"ma_zun":12,"jiang_xu":1,"yin_feng":13,"xu_miao":9,"che_zhou":4,"cao_ang":2,"dong_zhao":12,"yang_xiu":11,"cao_pi":8,"cao_zhang":1,"cao_zhi":13,"xin_pi":9,"li_fu2":10,"lu_zhao":2,"cao_chong":11,"xun_yu":12,"guo_jia":8,"xun_you":9,"zhong_yao":12,"du_xi":9,"zhao_yan":12,"du_shu":9,"xin_chang":13,"guanqiu_jian":1,"jian_zhao":7,"lu_yu":11,"liu_fang":12,"sun_li":5,"dong_zhuo":2,"hua_xiong":6,"li_jue":1,"guo_si":2,"zhang_ji":3,"fan_chou":1,"niu_fu":4,"hu_zhen":14,"yang_feng":2,"duan_wei":7,"li_ru":8,"xu_rong":1,"li_su":6,"wei_xu":2,"song_xian":3,"jia_xu":9,"lu_bu":5,"gao_shun":1,"hao_meng":4,"cao_xing":2,"zhang_liao":7,"gongsun_fan":1,"zhao_yun":6,"gongsun_yue":2,"gongsun_zan":3,"yan_gang":14,"tian_kai":1,"guan_jing":12,"xianyu_fu":2,"tian_yu":1,"dong_cheng":4,"ma_riti":13,"zhao_qi":9,"zhao_wen":12,"ding_yuan":7,"he_jin":5,"zhu_jun":2,"lu_zhi2":9,"zhang_rang":11,"cai_yong":8,"huang_wan":12,"yang_biao":9,"zhong_fu":13,"fu_wan":12,"ji_ping":12,"zhong_ji":11,"wang_zifu":6,"mi_heng":8,"xun_shuang":9,"xun_yue":12,"liao_li":13,"guan_xing":1,"zhang_bao2":3,"wu_ban":2,"zhang_yi":4,"yang_yi":10,"deng_zhi":11,"xiang_chong":7,"zhou_qun":8,"zhuge_zhan":13,"zong_yu":11,"chen_zhi":9,"dong_yun":8,"guo_youzhi":12,"huang_hao":12,"yan_yu":1,"liu_yan2":9,"xi_zheng":13,"wang_han":2,"xiang_chong2":6,"meng_guang":11,"lai_min":12,"fu_qian":3,"huo_jun":14,"liu_min":1,"jiang_shu":4,"chen_shi":2,"guan_ping":1,"li_fu":9,"chen_dao":2,"shang_lang":12,"liu_feng":7,"fu_rong":5,"ma_miao":1,"lv_kai":9,"zhang_ni":2,"ma_zhong2":1,"liu_bei":12,"guan_yu":6,"zhang_fei":3,"jian_yong":9,"huang_zhong":2,"han_xuan":4,"liu_ba2":14,"zhao_fan":8,"huang_zu":7,"deng_yi":1,"liu_du":13,"liu_xian":12,"jin_xuan":2,"gong_zhi":9,"chen_ying":5,"bao_long":1,"pan_jun":12,"liu_biao":9,"wen_pin":2,"cai_mao":11,"kuai_yue":12,"kuai_liang":8,"liu_qi":9,"liu_zong":10,"cai_xun":1,"han_song":12,"wang_can":13,"yi_ji":11,"pei_qian":8,"cai_zhong":6,"cai_he":2,"wang_yun2":9,"fa_zheng":13,"liu_zhang":12,"zhang_ren":1,"li_yan":12,"huang_quan":11,"zhang_song":8,"wu_yi":3,"liu_ba":13,"wang_lian":9,"fei_shi":10,"du_qiong":11,"wu_lan":4,"lei_tong":2,"yin_mo":8,"yan_yan":7,"meng_da":1,"li_hui":12,"ma_chao":2,"ma_teng":14,"pang_de":1,"ma_dai":6,"yang_qiu":2,"cheng_yi":1,"zhang_heng":3,"ma_xiu":2,"ma_tie":4,"li_kan":5,"ma_wan":1,"yan_xing":7,"hou_xuan":2,"meng_huo":1,"zhu_rong":16,"meng_you":6,"yong_kai":2,"jinhuan_sanjie":3,"mangya_zhang":14,"wutugu":1,"dalai_dongzhu":4,"mulu":2,"tu_an":1,"xi_ni":7,"duo_si":2,"dongtu_na":6,"gao_ding":5,"e_huannan":1,"yang_feng_nanman":3,"sima_ke":2,"ahui_nan":1,"zhu_bao":4,"xiahou_ba":2,"kong_rong":9,"zheng_xuan":12,"fei_yi":12,"jiang_wan":13,"liu_shan":9,"liu_yan3":12,"zhang_miao":11,"zhang_chao":1,"kebi_neng":7,"taishi_ci":2,"wang_ping":1,"xu_huang":6,"hou_cheng":14,"zhang_he":2,"sima_yi":9,"wang_kuang":3,"liu_yu":8,"shi_xie":12,"han_sui":1,"mi_dang":4,"wang_lang":13,"wang_lang2":9,"cheng_lian":5,"guan_ning":12,"gongsun_du":11,"gongsun_kang":7,"gongsun_gong":2,"gongsun_yuan":1,"yue_ji":6,"cheli_ji":2,"lu_su":8,"zuo_ci":9,"wang_yun":12,"huangfu_song":14,"zhang_zhao":9,"hua_xin":12,"chen_gong":13,"bao_xin":3,"liu_dai":1,"qiao_mao":2,"hua_tuo":9,"chen_zhen":12,"liu_pi":1,"zhou_tai":4,"liu_yao":11,"zhang_ying":5,"yu_jin":2,"zang_ba":7,"jiang_wei":6,"wei_yan":1,"gan_ning":2,"zhang_xiu":3,"yan_baihu":1,"yu_ji":9,"xu_gong":10,"zhuge_liang":12,"pang_tong":8,"ma_liang":13,"ma_su":11,"sima_hui":8,"pang_degong":9,"ze_rong":2,"budu_gen":1,"han_fu":12,"xu_shu":13,"chen_qun":9,"deng_ai":4,"zhong_hui":11,"kong_zhou":12,"ta_dun":2,"tian_chou":8,"lou_ban":7,"yan_rou":1,"lu_zhi":13,"sun_fu":6,"zhang_hong":12,"yu_fan":9,"chen_wu":2,"lu_meng":1,"lu_fan":12,"jiang_qin":14,"sun_quan":9,"zhou_yu":11,"tai_shi_xiang":2,"ling_cao":3,"wu_guotai":16,"sun_ben":1,"sun_jian":2,"huang_gai":1,"huang_gai2":4,"wu_jing":2,"zhu_zhi":7,"sun_he2":6,"cheng_pu":5,"han_dang":1,"lv_dai":3,"chen_biao":2,"sun_yi":1,"pan_zhang":4,"xu_sheng":2,"yan_jun":8,"lu_kang":12,"ling_tong":7,"sun_shao":6,"sun_huan":1,"zhu_ran2":2,"tang_zi":3,"ding_feng2":14,"xue_zong":13,"sun_shangxi":15,"zhuge_ke":9,"sun_jun":1,"sun_chen":2,"deng_yin":12,"lv_ju":1,"liu_zuan":2,"zhu_ji":4,"lu_kai":9,"hua_he":11,"wan_yu":12,"sun_hao":1,"sun_jiao":5,"cheng_bing":8,"zhang_cheng2":9,"zhang_xiu2":13,"zhang_yan2":12,"he_qi":2,"gan_ze":11,"luo_tong":8,"zhongli_mu":7,"ding_feng":1,"lu_xun":9,"gu_yong":12,"bu_zhi":9,"zhuge_jin":12,"zhu_ran":6,"zhu_huan":3,"quan_cong":4,"zhu_ju":9,"wu_can":10,"lu_ji":13,"dong_xi":2,"tao_qian":12,"chen_deng":9,"chen_gui":11,"cao_bao":1,"mi_zhu":12,"mi_fang":2,"sun_qian":9,"guan_hai":14,"ma_xiang":1,"liao_hua":7,"zhang_jiao":8,"zhang_bao":2,"zhang_liang":6,"zhang_yan":1,"he_yi":3,"bo_cai":5,"meng_jie":13,"wang_xiu":12,"zang_hong":11,"guo_yuan":2,"yuan_tan":4,"yuan_shao":8,"chunyu_qiong":7,"cui_yan":9,"ying_shao":12,"gao_gan":1,"xu_you":12,"yan_liang":2,"wen_chou":1,"tian_feng":9,"ju_shou":13,"gao_lan":6,"shen_pei":10,"guo_tu":11,"xun_chen":12,"yuan_shang":2,"feng_ji":8,"ju_yi":3,"xin_ping":13,"lv_kuang":4,"lv_xiang":14,"ma_yan":1,"chen_lin":9,"jiang_yiqu":2,"chen_lan":1,"lei_bo2":7,"liu_xun":2,"yuan_shu":6,"ji_ling":5,"qiao_rui":1,"zhang_xun":3,"lei_bo":2,"yang_hong":11,"sun_ce":1,"zhang_lu":12,"yang_song":8,"yang_ren":4,"yang_ang":14};
+function portraitSrc(g){
+  const k = PORTRAIT_POOL[g.id];
+  return ASSETS["portrait." + g.id] || (k ? "assets/portrait/pool/p" + String(k).padStart(2,"0") + ".png" : ASSETS["portrait.default"]);
+}
 function portrait(g){
   const p = portraitSrc(g);
   if(p) return `<img class="px por" src="${p}" alt="${g.name}" style="border-color:${TIERC[g.t]}">`;
@@ -21486,7 +21495,7 @@ addEventListener("resize", () => {
   fitTestBar();          // 시험 바가 줄바꿈되면 높이가 바뀐다 — 하단 조작부를 다시 비켜 준다
 });
 </script>
-<script>window.__BUILD="0b8c68f7";</script>
+<script>window.__BUILD="51f9b513";</script>
 <script>
 /* PWA — 서비스워커(오프라인 시작) · 저장소 영속 요청. build_web.mjs 가 붙인다.
    v3.142 — 갱신 확인: 시작 · 포그라운드 복귀 때 registration.update() 와 version.txt(캐시 우회) 를 본다.
