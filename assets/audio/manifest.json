@@ -1,0 +1,276 @@
+{
+  "total_bytes": 6021030,
+  "count": 30,
+  "sounds": [
+    {
+      "id": "bgm_battle",
+      "file": "bgm_battle.mp3",
+      "category": "bgm",
+      "duration": 100.08,
+      "bytes": 1201885,
+      "loop": true,
+      "note": "src battle_b2.mp3 loop 100.08s xfade 3.0s corr 0.75"
+    },
+    {
+      "id": "bgm_map_calm",
+      "file": "bgm_map_calm.mp3",
+      "category": "bgm",
+      "duration": 117.02,
+      "bytes": 1405013,
+      "loop": true,
+      "note": "src map_calm_b1.mp3 loop 117.02s xfade 3.0s corr 0.67"
+    },
+    {
+      "id": "bgm_map_tense",
+      "file": "bgm_map_tense.mp3",
+      "category": "bgm",
+      "duration": 141.76,
+      "bytes": 1701869,
+      "loop": true,
+      "note": "src map_tense_b2.mp3 loop 141.76s xfade 3.0s corr 0.78"
+    },
+    {
+      "id": "bgm_title",
+      "file": "bgm_title.mp3",
+      "category": "bgm",
+      "duration": 110.29,
+      "bytes": 1324452,
+      "loop": true,
+      "note": "src title_1.mp3 loop 110.29s xfade 3.0s corr 0.43"
+    },
+    {
+      "id": "amb_market",
+      "file": "amb_market.mp3",
+      "category": "sfx",
+      "duration": 6.29,
+      "bytes": 50825,
+      "loop": true,
+      "note": "src chinese_market_1.wav loop 6.29s xfade 1.2s corr 0.51 (ambient)"
+    },
+    {
+      "id": "amb_wind",
+      "file": "amb_wind.mp3",
+      "category": "sfx",
+      "duration": 5.83,
+      "bytes": 47272,
+      "loop": true,
+      "note": "src wind_plains_3.wav loop 5.83s xfade 1.2s corr 0.44 (ambient)"
+    },
+    {
+      "id": "ev_open",
+      "file": "ev_open.mp3",
+      "category": "ui",
+      "duration": 0.8,
+      "bytes": 7058,
+      "loop": false,
+      "note": "src bell_scroll_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ev_pick",
+      "file": "ev_pick.mp3",
+      "category": "ui",
+      "duration": 0.39,
+      "bytes": 3714,
+      "loop": false,
+      "note": "src guqin_pluck_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ev_react",
+      "file": "ev_react.mp3",
+      "category": "ui",
+      "duration": 0.29,
+      "bytes": 3087,
+      "loop": false,
+      "note": "src fish_tap_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "jingle_lose",
+      "file": "jingle_lose.mp3",
+      "category": "sfx",
+      "duration": 8.1,
+      "bytes": 65392,
+      "loop": false,
+      "note": "PD 확정: 후보 A + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "jingle_month",
+      "file": "jingle_month.mp3",
+      "category": "sfx",
+      "duration": 1.49,
+      "bytes": 12700,
+      "loop": false,
+      "note": "src gong_strike_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "jingle_win",
+      "file": "jingle_win.mp3",
+      "category": "sfx",
+      "duration": 10.3,
+      "bytes": 83054,
+      "loop": false,
+      "note": "PD 확정: 후보 A + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_capture",
+      "file": "sfx_capture.mp3",
+      "category": "sfx",
+      "duration": 1.49,
+      "bytes": 12700,
+      "loop": false,
+      "note": "src war_horn_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_card",
+      "file": "sfx_card.mp3",
+      "category": "sfx",
+      "duration": 0.4,
+      "bytes": 3923,
+      "loop": false,
+      "note": "src bamboo_slip_3 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_cry",
+      "file": "sfx_cry.mp3",
+      "category": "sfx",
+      "duration": 1.49,
+      "bytes": 12700,
+      "loop": false,
+      "note": "src battle_cry_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_fall",
+      "file": "sfx_fall.mp3",
+      "category": "sfx",
+      "duration": 1.99,
+      "bytes": 16671,
+      "loop": false,
+      "note": "src fortress_fall_3 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_gate",
+      "file": "sfx_gate.mp3",
+      "category": "sfx",
+      "duration": 1.49,
+      "bytes": 12700,
+      "loop": false,
+      "note": "src gate_bash_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_guard",
+      "file": "sfx_guard.mp3",
+      "category": "sfx",
+      "duration": 0.39,
+      "bytes": 3714,
+      "loop": false,
+      "note": "src sword_block_3 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_hit_c",
+      "file": "sfx_hit_c.mp3",
+      "category": "sfx",
+      "duration": 0.89,
+      "bytes": 7894,
+      "loop": false,
+      "note": "src weapon_impact_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_hit_h",
+      "file": "sfx_hit_h.mp3",
+      "category": "sfx",
+      "duration": 0.59,
+      "bytes": 5386,
+      "loop": false,
+      "note": "src sword_clang_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_hit_l",
+      "file": "sfx_hit_l.mp3",
+      "category": "sfx",
+      "duration": 0.35,
+      "bytes": 3505,
+      "loop": false,
+      "note": "src sword_clash_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_unit_arc",
+      "file": "sfx_unit_arc.mp3",
+      "category": "sfx",
+      "duration": 0.5,
+      "bytes": 4550,
+      "loop": false,
+      "note": "src arrow_release_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_unit_cav",
+      "file": "sfx_unit_cav.mp3",
+      "category": "sfx",
+      "duration": 0.79,
+      "bytes": 7058,
+      "loop": false,
+      "note": "src horse_gallop_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "sfx_unit_inf",
+      "file": "sfx_unit_inf.mp3",
+      "category": "sfx",
+      "duration": 0.59,
+      "bytes": 5386,
+      "loop": false,
+      "note": "src armored_steps_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_cancel",
+      "file": "ui_cancel.mp3",
+      "category": "ui",
+      "duration": 0.23,
+      "bytes": 2460,
+      "loop": false,
+      "note": "src wood_thud_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_click",
+      "file": "ui_click.mp3",
+      "category": "ui",
+      "duration": 0.14,
+      "bytes": 1833,
+      "loop": false,
+      "note": "src bamboo_tick_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_move",
+      "file": "ui_move.mp3",
+      "category": "ui",
+      "duration": 0.14,
+      "bytes": 1833,
+      "loop": false,
+      "note": "src bamboo_click_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_notice",
+      "file": "ui_notice.mp3",
+      "category": "ui",
+      "duration": 0.59,
+      "bytes": 5386,
+      "loop": false,
+      "note": "src bell_chime_1 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_ok",
+      "file": "ui_ok.mp3",
+      "category": "ui",
+      "duration": 0.4,
+      "bytes": 3923,
+      "loop": false,
+      "note": "src guzheng_pluck_2 + chip acrusher8 mix0.7"
+    },
+    {
+      "id": "ui_prep_pick",
+      "file": "ui_prep_pick.mp3",
+      "category": "ui",
+      "duration": 0.3,
+      "bytes": 3087,
+      "loop": false,
+      "note": "src bamboo_pick_2 + chip acrusher8 mix0.7"
+    }
+  ]
+}
