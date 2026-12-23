@@ -1,114 +1,114 @@
 {
-  "total_bytes": 6021030,
+  "total_bytes": 5944626,
   "count": 30,
   "sounds": [
     {
       "id": "bgm_battle",
       "file": "bgm_battle.mp3",
       "category": "bgm",
-      "duration": 100.08,
-      "bytes": 1201885,
+      "duration": 104.2,
+      "bytes": 1251100,
       "loop": true,
-      "note": "src battle_b2.mp3 loop 100.08s xfade 3.0s corr 0.75"
+      "note": "PD 선곡: 8비트+중화풍 battle_r1p3_1 (Varco, 타이틀과 닮은 순 1위) loop M1_1 38.2s->142.4s xfade 4s, -20LUFS 96k stereo (docs/67 §18)"
     },
     {
       "id": "bgm_map_calm",
       "file": "bgm_map_calm.mp3",
       "category": "bgm",
-      "duration": 117.02,
-      "bytes": 1405013,
+      "duration": 126.78,
+      "bytes": 1522251,
       "loop": true,
-      "note": "src map_calm_b1.mp3 loop 117.02s xfade 3.0s corr 0.67"
+      "note": "PD 선곡: 8비트+중화풍 calm_r1p2_2 (Varco, 타이틀과 닮은 순 1위) loop M1_0 22.6s->149.38s xfade 4s, -20LUFS 96k stereo (docs/67 §18)"
     },
     {
       "id": "bgm_map_tense",
       "file": "bgm_map_tense.mp3",
       "category": "bgm",
-      "duration": 141.76,
-      "bytes": 1701869,
+      "duration": 70.82,
+      "bytes": 850799,
       "loop": true,
-      "note": "src map_tense_b2.mp3 loop 141.76s xfade 3.0s corr 0.78"
+      "note": "PD 선곡: 8비트+중화풍 tense_r1p3_2 (Varco, 타이틀과 닮은 순 1위) loop M1_0 32.4s->103.22s xfade 4s, -20LUFS 96k stereo (docs/67 §18)"
     },
     {
       "id": "bgm_title",
       "file": "bgm_title.mp3",
       "category": "bgm",
-      "duration": 110.29,
-      "bytes": 1324452,
+      "duration": 121.21,
+      "bytes": 1455168,
       "loop": true,
-      "note": "src title_1.mp3 loop 110.29s xfade 3.0s corr 0.43"
+      "note": "PD 선곡: 8비트+중화풍 ty3_1 (Varco, 비율지정형) loop M1_1 19.6s->140.81s xfade 4s, -20LUFS 96k stereo (docs/67 §18)"
     },
     {
       "id": "amb_market",
       "file": "amb_market.mp3",
       "category": "sfx",
-      "duration": 6.29,
-      "bytes": 50825,
+      "duration": 8.47,
+      "bytes": 68379,
       "loop": true,
-      "note": "src chinese_market_1.wav loop 6.29s xfade 1.2s corr 0.51 (ambient)"
+      "note": "final 선곡 #29: c2 amb_market_c2_loop.mp3 (gain +0.5dB) (docs/67 §13)"
     },
     {
       "id": "amb_wind",
       "file": "amb_wind.mp3",
       "category": "sfx",
-      "duration": 5.83,
-      "bytes": 47272,
+      "duration": 7.41,
+      "bytes": 59811,
       "loop": true,
-      "note": "src wind_plains_3.wav loop 5.83s xfade 1.2s corr 0.44 (ambient)"
+      "note": "final 선곡 #30: c2 amb_wind_c2_loop.mp3 (gain +1.9dB) (docs/67 §13)"
     },
     {
       "id": "ev_open",
       "file": "ev_open.mp3",
       "category": "ui",
       "duration": 0.8,
-      "bytes": 7058,
+      "bytes": 6939,
       "loop": false,
-      "note": "src bell_scroll_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #19: c1 ev_open_c1_trim.mp3 (gain -2.5dB) (docs/67 §13)"
     },
     {
       "id": "ev_pick",
       "file": "ev_pick.mp3",
       "category": "ui",
-      "duration": 0.39,
-      "bytes": 3714,
+      "duration": 0.6,
+      "bytes": 5267,
       "loop": false,
-      "note": "src guqin_pluck_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #20: c1 ev_pick_c1_trim.mp3 (gain +5.4dB) (docs/67 §13)"
     },
     {
       "id": "ev_react",
       "file": "ev_react.mp3",
       "category": "ui",
-      "duration": 0.29,
-      "bytes": 3087,
+      "duration": 0.3,
+      "bytes": 2968,
       "loop": false,
-      "note": "src fish_tap_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #21: c2 ev_react_c2_trim.mp3 (gain +6.4dB peak-limited) (docs/67 §13)"
     },
     {
       "id": "jingle_lose",
       "file": "jingle_lose.mp3",
       "category": "sfx",
-      "duration": 8.1,
-      "bytes": 65392,
+      "duration": 5.03,
+      "bytes": 40794,
       "loop": false,
-      "note": "PD 확정: 후보 A + chip acrusher8 mix0.7"
+      "note": "PD 선곡: 길게 뽑기 3 jingle_lose_x3 (docs/67 §15)"
     },
     {
       "id": "jingle_month",
       "file": "jingle_month.mp3",
       "category": "sfx",
-      "duration": 1.49,
-      "bytes": 12700,
+      "duration": 1.5,
+      "bytes": 12581,
       "loop": false,
-      "note": "src gong_strike_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #23: c2 month_c2_trim.mp3 (gain -1.0dB) (docs/67 §13)"
     },
     {
       "id": "jingle_win",
       "file": "jingle_win.mp3",
       "category": "sfx",
-      "duration": 10.3,
-      "bytes": 83054,
+      "duration": 4.24,
+      "bytes": 34524,
       "loop": false,
-      "note": "PD 확정: 후보 A + chip acrusher8 mix0.7"
+      "note": "final 선곡 #27: c1 jingle_win_c1_trim.mp3 (gain +0.2dB) (docs/67 §13)"
     },
     {
       "id": "sfx_capture",
@@ -117,16 +117,16 @@
       "duration": 1.49,
       "bytes": 12700,
       "loop": false,
-      "note": "src war_horn_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #25: chip final_chip/sfx_capture.mp3 (final_chip as is) (docs/67 §13)"
     },
     {
       "id": "sfx_card",
       "file": "sfx_card.mp3",
       "category": "sfx",
       "duration": 0.4,
-      "bytes": 3923,
+      "bytes": 3804,
       "loop": false,
-      "note": "src bamboo_slip_3 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #9: c2 card_c2_trim.mp3 (gain +1.1dB) (docs/67 §13)"
     },
     {
       "id": "sfx_cry",
@@ -135,43 +135,43 @@
       "duration": 1.49,
       "bytes": 12700,
       "loop": false,
-      "note": "src battle_cry_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #10: chip final_chip/sfx_cry.mp3 (final_chip as is) (docs/67 §13)"
     },
     {
       "id": "sfx_fall",
       "file": "sfx_fall.mp3",
       "category": "sfx",
-      "duration": 1.99,
-      "bytes": 16671,
+      "duration": 2.0,
+      "bytes": 16552,
       "loop": false,
-      "note": "src fortress_fall_3 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #26: v8 fall_2_trim.mp3 (gain -0.2dB) (docs/67 §13)"
     },
     {
       "id": "sfx_gate",
       "file": "sfx_gate.mp3",
       "category": "sfx",
-      "duration": 1.49,
-      "bytes": 12700,
+      "duration": 1.2,
+      "bytes": 10074,
       "loop": false,
-      "note": "src gate_bash_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #24: c2 gate_c2_trim.mp3 (gain +2.7dB) (docs/67 §13)"
     },
     {
       "id": "sfx_guard",
       "file": "sfx_guard.mp3",
       "category": "sfx",
-      "duration": 0.39,
-      "bytes": 3714,
+      "duration": 0.4,
+      "bytes": 3804,
       "loop": false,
-      "note": "src sword_block_3 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #8: v8 guard_2_trim.mp3 (gain +1.2dB) (docs/67 §13)"
     },
     {
       "id": "sfx_hit_c",
       "file": "sfx_hit_c.mp3",
       "category": "sfx",
-      "duration": 0.89,
-      "bytes": 7894,
+      "duration": 0.9,
+      "bytes": 7775,
       "loop": false,
-      "note": "src weapon_impact_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #7: c2 hit_c_c2_trim.mp3 (gain +4.8dB peak-limited) (docs/67 §13)"
     },
     {
       "id": "sfx_hit_h",
@@ -180,43 +180,43 @@
       "duration": 0.59,
       "bytes": 5386,
       "loop": false,
-      "note": "src sword_clang_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #6: chip final_chip/sfx_hit_h.mp3 (final_chip as is) (docs/67 §13)"
     },
     {
       "id": "sfx_hit_l",
       "file": "sfx_hit_l.mp3",
       "category": "sfx",
-      "duration": 0.35,
-      "bytes": 3505,
+      "duration": 0.5,
+      "bytes": 4640,
       "loop": false,
-      "note": "src sword_clash_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #5: c2 hit_l_c2_trim.mp3 (gain -1.5dB) (docs/67 §13)"
     },
     {
       "id": "sfx_unit_arc",
       "file": "sfx_unit_arc.mp3",
       "category": "sfx",
-      "duration": 0.5,
-      "bytes": 4550,
+      "duration": 0.6,
+      "bytes": 5267,
       "loop": false,
-      "note": "src arrow_release_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #13: c2 unit_arc_c2_trim.mp3 (gain -4.8dB) (docs/67 §13)"
     },
     {
       "id": "sfx_unit_cav",
       "file": "sfx_unit_cav.mp3",
       "category": "sfx",
-      "duration": 0.79,
-      "bytes": 7058,
+      "duration": 1.0,
+      "bytes": 8611,
       "loop": false,
-      "note": "src horse_gallop_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #12: c1 unit_cav_c1_trim.mp3 (gain +1.2dB) (docs/67 §13)"
     },
     {
       "id": "sfx_unit_inf",
       "file": "sfx_unit_inf.mp3",
       "category": "sfx",
-      "duration": 0.59,
-      "bytes": 5386,
+      "duration": 1.0,
+      "bytes": 8611,
       "loop": false,
-      "note": "src armored_steps_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #11: c1 unit_inf_c1_trim.mp3 (gain +3.4dB peak-limited) (docs/67 §13)"
     },
     {
       "id": "ui_cancel",
@@ -225,43 +225,43 @@
       "duration": 0.23,
       "bytes": 2460,
       "loop": false,
-      "note": "src wood_thud_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #16: chip final_chip/ui_cancel.mp3 (final_chip as is) (docs/67 §13)"
     },
     {
       "id": "ui_click",
       "file": "ui_click.mp3",
       "category": "ui",
-      "duration": 0.14,
-      "bytes": 1833,
+      "duration": 0.2,
+      "bytes": 2132,
       "loop": false,
-      "note": "src bamboo_tick_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #17: c1 ui_click_c1_trim.mp3 (gain +1.1dB) (docs/67 §13)"
     },
     {
       "id": "ui_move",
       "file": "ui_move.mp3",
       "category": "ui",
-      "duration": 0.14,
-      "bytes": 1833,
+      "duration": 0.15,
+      "bytes": 1714,
       "loop": false,
-      "note": "src bamboo_click_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #14: v8 ui_move_2_trim.mp3 (gain +7.6dB peak-limited) (docs/67 §13)"
     },
     {
       "id": "ui_notice",
       "file": "ui_notice.mp3",
       "category": "ui",
-      "duration": 0.59,
-      "bytes": 5386,
+      "duration": 0.8,
+      "bytes": 6939,
       "loop": false,
-      "note": "src bell_chime_1 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #22: c1 ui_notice_c1_trim.mp3 (gain -0.8dB) (docs/67 §13)"
     },
     {
       "id": "ui_ok",
       "file": "ui_ok.mp3",
       "category": "ui",
-      "duration": 0.4,
-      "bytes": 3923,
+      "duration": 0.6,
+      "bytes": 5267,
       "loop": false,
-      "note": "src guzheng_pluck_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #15: c1 ui_ok_c1_trim.mp3 (gain +3.9dB) (docs/67 §13)"
     },
     {
       "id": "ui_prep_pick",
@@ -270,7 +270,7 @@
       "duration": 0.3,
       "bytes": 3087,
       "loop": false,
-      "note": "src bamboo_pick_2 + chip acrusher8 mix0.7"
+      "note": "final 선곡 #18: chip final_chip/ui_prep_pick.mp3 (final_chip as is) (docs/67 §13)"
     }
   ]
 }
