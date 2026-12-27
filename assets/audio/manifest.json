@@ -1,6 +1,6 @@
 {
-  "total_bytes": 5944626,
-  "count": 30,
+  "total_bytes": 7690626,
+  "count": 46,
   "sounds": [
     {
       "id": "bgm_battle",
@@ -39,22 +39,31 @@
       "note": "PD 선곡: 8비트+중화풍 ty3_1 (Varco, 비율지정형) loop M1_1 19.6s->140.81s xfade 4s, -20LUFS 96k stereo (docs/67 §18)"
     },
     {
+      "id": "bgm_intro",
+      "file": "bgm_intro.mp3",
+      "category": "bgm",
+      "duration": 42.3,
+      "bytes": 508552,
+      "loop": false,
+      "note": "인트로 전용. VARCO 생성(task 654f0e91, 1번 A1) 앞 42.3s, 2.5s 페이드아웃, -20LUFS 96k stereo (docs/67 §20)"
+    },
+    {
       "id": "amb_market",
       "file": "amb_market.mp3",
       "category": "sfx",
-      "duration": 8.47,
-      "bytes": 68379,
+      "duration": 8.29,
+      "bytes": 66916,
       "loop": true,
-      "note": "final 선곡 #29: c2 amb_market_c2_loop.mp3 (gain +0.5dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "amb_wind",
       "file": "amb_wind.mp3",
       "category": "sfx",
-      "duration": 7.41,
-      "bytes": 59811,
+      "duration": 6.61,
+      "bytes": 53541,
       "loop": true,
-      "note": "final 선곡 #30: c2 amb_wind_c2_loop.mp3 (gain +1.9dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ev_open",
@@ -63,16 +72,16 @@
       "duration": 0.8,
       "bytes": 6939,
       "loop": false,
-      "note": "final 선곡 #19: c1 ev_open_c1_trim.mp3 (gain -2.5dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ev_pick",
       "file": "ev_pick.mp3",
       "category": "ui",
-      "duration": 0.6,
-      "bytes": 5267,
+      "duration": 0.37,
+      "bytes": 3595,
       "loop": false,
-      "note": "final 선곡 #20: c1 ev_pick_c1_trim.mp3 (gain +5.4dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ev_react",
@@ -81,7 +90,7 @@
       "duration": 0.3,
       "bytes": 2968,
       "loop": false,
-      "note": "final 선곡 #21: c2 ev_react_c2_trim.mp3 (gain +6.4dB peak-limited) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "jingle_lose",
@@ -90,7 +99,7 @@
       "duration": 5.03,
       "bytes": 40794,
       "loop": false,
-      "note": "PD 선곡: 길게 뽑기 3 jingle_lose_x3 (docs/67 §15)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "jingle_month",
@@ -99,7 +108,7 @@
       "duration": 1.5,
       "bytes": 12581,
       "loop": false,
-      "note": "final 선곡 #23: c2 month_c2_trim.mp3 (gain -1.0dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "jingle_win",
@@ -108,7 +117,7 @@
       "duration": 4.24,
       "bytes": 34524,
       "loop": false,
-      "note": "final 선곡 #27: c1 jingle_win_c1_trim.mp3 (gain +0.2dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_capture",
@@ -123,10 +132,10 @@
       "id": "sfx_card",
       "file": "sfx_card.mp3",
       "category": "sfx",
-      "duration": 0.4,
-      "bytes": 3804,
+      "duration": 0.21,
+      "bytes": 2341,
       "loop": false,
-      "note": "final 선곡 #9: c2 card_c2_trim.mp3 (gain +1.1dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_cry",
@@ -141,7 +150,7 @@
       "id": "sfx_fall",
       "file": "sfx_fall.mp3",
       "category": "sfx",
-      "duration": 2.0,
+      "duration": 2,
       "bytes": 16552,
       "loop": false,
       "note": "final 선곡 #26: v8 fall_2_trim.mp3 (gain -0.2dB) (docs/67 §13)"
@@ -153,7 +162,7 @@
       "duration": 1.2,
       "bytes": 10074,
       "loop": false,
-      "note": "final 선곡 #24: c2 gate_c2_trim.mp3 (gain +2.7dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_guard",
@@ -171,7 +180,7 @@
       "duration": 0.9,
       "bytes": 7775,
       "loop": false,
-      "note": "final 선곡 #7: c2 hit_c_c2_trim.mp3 (gain +4.8dB peak-limited) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_hit_h",
@@ -186,19 +195,19 @@
       "id": "sfx_hit_l",
       "file": "sfx_hit_l.mp3",
       "category": "sfx",
-      "duration": 0.5,
-      "bytes": 4640,
+      "duration": 0.35,
+      "bytes": 3386,
       "loop": false,
-      "note": "final 선곡 #5: c2 hit_l_c2_trim.mp3 (gain -1.5dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_unit_arc",
       "file": "sfx_unit_arc.mp3",
       "category": "sfx",
-      "duration": 0.6,
-      "bytes": 5267,
+      "duration": 0.37,
+      "bytes": 3595,
       "loop": false,
-      "note": "final 선곡 #13: c2 unit_arc_c2_trim.mp3 (gain -4.8dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_unit_cav",
@@ -207,7 +216,7 @@
       "duration": 1.0,
       "bytes": 8611,
       "loop": false,
-      "note": "final 선곡 #12: c1 unit_cav_c1_trim.mp3 (gain +1.2dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "sfx_unit_inf",
@@ -216,7 +225,7 @@
       "duration": 1.0,
       "bytes": 8611,
       "loop": false,
-      "note": "final 선곡 #11: c1 unit_inf_c1_trim.mp3 (gain +3.4dB peak-limited) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ui_cancel",
@@ -231,19 +240,19 @@
       "id": "ui_click",
       "file": "ui_click.mp3",
       "category": "ui",
-      "duration": 0.2,
-      "bytes": 2132,
+      "duration": 0.09,
+      "bytes": 1296,
       "loop": false,
-      "note": "final 선곡 #17: c1 ui_click_c1_trim.mp3 (gain +1.1dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ui_move",
       "file": "ui_move.mp3",
       "category": "ui",
-      "duration": 0.15,
-      "bytes": 1714,
+      "duration": 0.1,
+      "bytes": 1296,
       "loop": false,
-      "note": "final 선곡 #14: v8 ui_move_2_trim.mp3 (gain +7.6dB peak-limited) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ui_notice",
@@ -252,7 +261,7 @@
       "duration": 0.8,
       "bytes": 6939,
       "loop": false,
-      "note": "final 선곡 #22: c1 ui_notice_c1_trim.mp3 (gain -0.8dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ui_ok",
@@ -261,7 +270,7 @@
       "duration": 0.6,
       "bytes": 5267,
       "loop": false,
-      "note": "final 선곡 #15: c1 ui_ok_c1_trim.mp3 (gain +3.9dB) (docs/67 §13)"
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
     },
     {
       "id": "ui_prep_pick",
@@ -271,6 +280,141 @@
       "bytes": 3087,
       "loop": false,
       "note": "final 선곡 #18: chip final_chip/ui_prep_pick.mp3 (final_chip as is) (docs/67 §13)"
+    },
+    {
+      "id": "bgm_solemn",
+      "file": "bgm_solemn.mp3",
+      "category": "bgm",
+      "duration": 110,
+      "bytes": 1320757,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO 생성(task 3cf84b08, 1번) 앞 110s + 7s 페이드, -20LUFS 96k stereo (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_unify",
+      "file": "jingle_end_unify.mp3",
+      "category": "sfx",
+      "duration": 7.08,
+      "bytes": 57303,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_heg",
+      "file": "jingle_end_heg.mp3",
+      "category": "sfx",
+      "duration": 7.57,
+      "bytes": 61065,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_emp",
+      "file": "jingle_end_emp.mp3",
+      "category": "sfx",
+      "duration": 8.79,
+      "bytes": 70887,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 3 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_peace",
+      "file": "jingle_end_peace.mp3",
+      "category": "sfx",
+      "duration": 7.56,
+      "bytes": 61065,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_hist",
+      "file": "jingle_end_hist.mp3",
+      "category": "sfx",
+      "duration": 3.43,
+      "bytes": 28046,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_end_fear",
+      "file": "jingle_end_fear.mp3",
+      "category": "sfx",
+      "duration": 3.52,
+      "bytes": 28673,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_proclaim",
+      "file": "jingle_proclaim.mp3",
+      "category": "sfx",
+      "duration": 2.41,
+      "bytes": 19896,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "jingle_succ",
+      "file": "jingle_succ.mp3",
+      "category": "sfx",
+      "duration": 1.55,
+      "bytes": 12999,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "sfx_warn_prestige",
+      "file": "sfx_warn_prestige.mp3",
+      "category": "ui",
+      "duration": 4.21,
+      "bytes": 34315,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "sfx_warn_discord",
+      "file": "sfx_warn_discord.mp3",
+      "category": "ui",
+      "duration": 2.5,
+      "bytes": 20523,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "sfx_battle_start",
+      "file": "sfx_battle_start.mp3",
+      "category": "sfx",
+      "duration": 2.99,
+      "bytes": 24493,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "ui_panel_open",
+      "file": "ui_panel_open.mp3",
+      "category": "ui",
+      "duration": 1.0,
+      "bytes": 8611,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "sfx_recruit",
+      "file": "sfx_recruit.mp3",
+      "category": "sfx",
+      "duration": 1.5,
+      "bytes": 12581,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 1 + acrusher 8bit/7kHz (docs/67 §21)"
+    },
+    {
+      "id": "ui_seal",
+      "file": "ui_seal.mp3",
+      "category": "ui",
+      "duration": 0.41,
+      "bytes": 3804,
+      "loop": false,
+      "note": "8비트 일관성 교체: VARCO text_to_sound 후보 2 + acrusher 8bit/7kHz (docs/67 §21)"
     }
   ]
 }
